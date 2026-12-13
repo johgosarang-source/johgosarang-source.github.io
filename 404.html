@@ -741,12 +741,27 @@
   .day-tag {
     font-size: 11px;
     font-weight: 700;
-    padding: 2px 7px;
+    padding: 3px 8px;
     border-radius: 999px;
     background: rgba(0, 116, 228, 0.12);
     color: var(--accent-blue);
     white-space: nowrap;
     flex-shrink: 0;
+    border: none;
+    font-family: inherit;
+  }
+  .day-tag.editable { cursor: pointer; }
+  .day-tag.editable:active { opacity: 0.7; }
+  .todo-edit-days {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+    padding: 8px 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-top: 4px;
   }
   .day-tag.everyday {
     background: var(--surface);
@@ -1388,6 +1403,17 @@ function renderDayControls(kid) {
   });
 }
 
+let editingTodoKey = null;
+
+function updateTodoDays(kid, id, newDays) {
+  const list = getTodos(kid);
+  const target = list.find(x => x.id === id);
+  if (!target) return;
+  target.days = newDays.length ? newDays : [0,1,2,3,4,5,6];
+  saveTodos(kid, list);
+  renderAll();
+}
+
 function renderTodoList(ulId, kid, allowDelete, filterMode) {
   const ul = document.getElementById(ulId);
   const allList = getTodos(kid);
@@ -1408,20 +1434,76 @@ function renderTodoList(ulId, kid, allowDelete, filterMode) {
 
   list.forEach(item => {
     const isDone = done.includes(item.id);
-    const dayLabel = formatDays(item.days);
+    const curDays = (item.days && item.days.length) ? [...item.days] : [0,1,2,3,4,5,6];
+    const dayLabel = formatDays(curDays);
     const li = document.createElement("li");
     li.className = `todo-item ${isDone ? "done" : ""}`;
+    li.style.flexWrap = "wrap";
     li.innerHTML = `
       <div class="todo-check">${isDone ? "✓" : ""}</div>
       <div class="todo-text"></div>
-      <span class="day-tag ${dayLabel === "매일" ? "everyday" : ""}">${dayLabel}</span>
+      <button type="button" class="day-tag ${dayLabel === "매일" ? "everyday" : ""} ${allowDelete ? "editable" : ""}">${dayLabel}${allowDelete ? " ✎" : ""}</button>
       ${allowDelete ? `<button class="todo-del" title="삭제">✕</button>` : ""}
     `;
     li.querySelector(".todo-text").textContent = item.text;
     li.querySelector(".todo-check").addEventListener("click", () => toggleTodo(kid, item.id));
     li.querySelector(".todo-text").addEventListener("click", () => toggleTodo(kid, item.id));
+
     if (allowDelete) {
+      const tagBtn = li.querySelector(".day-tag");
+      tagBtn.addEventListener("click", () => {
+        const key = `${kid}:${item.id}`;
+        editingTodoKey = editingTodoKey === key ? null : key;
+        renderAll();
+      });
       li.querySelector(".todo-del").addEventListener("click", () => deleteTodo(kid, item.id));
+
+      if (editingTodoKey === `${kid}:${item.id}`) {
+        const editor = document.createElement("div");
+        editor.className = "todo-edit-days";
+        editor.style.width = "100%";
+
+        const allBtn = document.createElement("button");
+        allBtn.type = "button";
+        allBtn.className = `day-chip ${curDays.length === 7 ? "active" : ""}`;
+        allBtn.textContent = "매일";
+        allBtn.addEventListener("click", () => updateTodoDays(kid, item.id, [0,1,2,3,4,5,6]));
+        editor.appendChild(allBtn);
+
+        DAY_ORDER.forEach(d => {
+          const dBtn = document.createElement("button");
+          dBtn.type = "button";
+          const isOn = curDays.length < 7 && curDays.includes(d);
+          dBtn.className = `day-chip ${isOn ? "active" : ""}`;
+          dBtn.textContent = DAY_NAMES[d];
+          dBtn.addEventListener("click", () => {
+            let next;
+            if (curDays.length === 7) {
+              next = [d];
+            } else {
+              next = [...curDays];
+              const idx = next.indexOf(d);
+              if (idx === -1) next.push(d);
+              else next.splice(idx, 1);
+              if (next.length === 0) next = [0,1,2,3,4,5,6];
+            }
+            updateTodoDays(kid, item.id, next);
+          });
+          editor.appendChild(dBtn);
+        });
+
+        const closeBtn = document.createElement("button");
+        closeBtn.type = "button";
+        closeBtn.className = "btn sm ghost";
+        closeBtn.textContent = "완료";
+        closeBtn.style.marginLeft = "auto";
+        closeBtn.addEventListener("click", () => {
+          editingTodoKey = null;
+          renderAll();
+        });
+        editor.appendChild(closeBtn);
+        li.appendChild(editor);
+      }
     }
     ul.appendChild(li);
   });
