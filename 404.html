@@ -1459,7 +1459,8 @@ function renderLevelBoard(prefix, kid) {
 }
 
 function renderAll() {
-  document.getElementById("todayBadge").textContent = `${todayStr()} (${DAY_NAMES[todayDayNum()]})`;
+  const tb = document.getElementById("todayBadge");
+  if (tb) tb.textContent = `${todayStr()} (${DAY_NAMES[todayDayNum()]})`;
   const k2Name = getKid2Name();
   const k2NavBtn = document.getElementById("navKid2Btn");
   k2NavBtn.textContent = `🧒 ${k2Name} `;
@@ -1815,6 +1816,16 @@ async function updateWeather() {
 }
 updateWeather();
 setInterval(updateWeather, 10 * 60 * 1000);
+
+// Enter key support for adding todos
+["sy-todo-input", "k2-todo-input"].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) {
+    el.addEventListener("keydown", e => {
+      if (e.key === "Enter") addTodo(id === "sy-todo-input" ? "seoyoon" : "kid2");
+    });
+  }
+});
 
 // Init
 renderAll();
