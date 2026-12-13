@@ -909,38 +909,6 @@
 
   <!-- 2. 서윤 탭 -->
   <section class="tab-panel" id="tab-seoyoon">
-    <div class="card">
-      <div class="card-header">
-        <h2 class="card-title">🎮 서윤의 로블록스 레벨</h2>
-        <span class="badge gold" id="sy-lv-badge">Lv.1 · ⭐ 0</span>
-      </div>
-      <div id="sy-lv-name" style="font-size:15px;font-weight:700;margin-bottom:6px;">Lv.1 뉴비 블로커</div>
-      <div class="progress-wrap">
-        <div class="progress-label">
-          <span id="sy-next-txt">다음 레벨까지 10개</span>
-          <span id="sy-mod-txt">0 / 10</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="sy-lv-bar" style="width:0%"></div>
-        </div>
-      </div>
-      <div class="sticker-board" id="sy-sticker-board"></div>
-      <div class="level-road" id="sy-level-road"></div>
-    </div>
-
-    <div class="card">
-      <div class="card-header">
-        <h2 class="card-title">📰 오늘의 어린이 일간 신문</h2>
-        <span class="badge" id="sy-news-date">연동됨</span>
-      </div>
-      <div id="sy-news-box" style="font-size:13.5px;line-height:1.55;"></div>
-      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-        <button class="btn purple sm" onclick="switchTab('news')">📰 신문 전체 보기 →</button>
-        <a class="prompt-link" href="prompt:오늘자 서윤이 어린이 일간 신문 열어줘">📰 신문 전체·인쇄물 보기 요청</a>
-        <span style="font-size:12px;color:var(--text-muted);">* 신문 앱은 위쪽 '📰 일간 신문' 탭에서도 바로 열 수 있어요</span>
-      </div>
-    </div>
-
     <div class="grid-2">
       <!-- 서윤 퀴즈 -->
       <div class="card">
@@ -972,29 +940,42 @@
         <div class="day-pick-row" id="sy-day-pick"></div>
       </div>
     </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">📰 오늘의 어린이 일간 신문</h2>
+        <span class="badge" id="sy-news-date">연동됨</span>
+      </div>
+      <div id="sy-news-box" style="font-size:13.5px;line-height:1.55;"></div>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <button class="btn purple sm" onclick="switchTab('news')">📰 신문 전체 보기 →</button>
+        <a class="prompt-link" href="prompt:오늘자 서윤이 어린이 일간 신문 열어줘">📰 신문 전체·인쇄물 보기 요청</a>
+        <span style="font-size:12px;color:var(--text-muted);">* 신문 앱은 위쪽 '📰 일간 신문' 탭에서도 바로 열 수 있어요</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">🎮 서윤의 로블록스 레벨</h2>
+        <span class="badge gold" id="sy-lv-badge">Lv.1 · ⭐ 0</span>
+      </div>
+      <div id="sy-lv-name" style="font-size:15px;font-weight:700;margin-bottom:6px;">Lv.1 뉴비 블로커</div>
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span id="sy-next-txt">다음 레벨까지 10개</span>
+          <span id="sy-mod-txt">0 / 10</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="sy-lv-bar" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="sticker-board" id="sy-sticker-board"></div>
+      <div class="level-road" id="sy-level-road"></div>
+    </div>
   </section>
 
   <!-- 3. 서하 탭 -->
   <section class="tab-panel" id="tab-kid2">
-    <div class="card">
-      <div class="card-header">
-        <h2 class="card-title" id="k2-board-title">🎮 서하의 로블록스 레벨</h2>
-        <span class="badge gold" id="k2-lv-badge">Lv.1 · ⭐ 0</span>
-      </div>
-      <div id="k2-lv-name" style="font-size:15px;font-weight:700;margin-bottom:6px;">Lv.1 뉴비 블로커</div>
-      <div class="progress-wrap">
-        <div class="progress-label">
-          <span id="k2-next-txt">다음 레벨까지 10개</span>
-          <span id="k2-mod-txt">0 / 10</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="k2-lv-bar" style="width:0%"></div>
-        </div>
-      </div>
-      <div class="sticker-board" id="k2-sticker-board"></div>
-      <div class="level-road" id="k2-level-road"></div>
-    </div>
-
     <div class="grid-2">
       <!-- 서하 놀이 퀴즈 -->
       <div class="card">
@@ -1050,6 +1031,25 @@
           <span>▶</span>
         </a>
       </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title" id="k2-board-title">🎮 서하의 로블록스 레벨</h2>
+        <span class="badge gold" id="k2-lv-badge">Lv.1 · ⭐ 0</span>
+      </div>
+      <div id="k2-lv-name" style="font-size:15px;font-weight:700;margin-bottom:6px;">Lv.1 뉴비 블로커</div>
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span id="k2-next-txt">다음 레벨까지 10개</span>
+          <span id="k2-mod-txt">0 / 10</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="k2-lv-bar" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="sticker-board" id="k2-sticker-board"></div>
+      <div class="level-road" id="k2-level-road"></div>
     </div>
   </section>
 
