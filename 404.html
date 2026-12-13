@@ -158,6 +158,10 @@
     .nav-tabs { gap: 4px; padding: 7px 6px; }
     .nav-btn { font-size: 12px; padding: 9px 1px; gap: 2px; letter-spacing: -0.4px; }
   }
+  @media (max-width: 365px) {
+    .nav-btn { font-size: 11.5px; }
+    .nav-age { display: none; }
+  }
   .nav-btn.active {
     background: var(--accent-blue);
     color: #fff;
@@ -677,8 +681,8 @@
 <nav class="nav-wrap">
   <div class="nav-tabs">
     <button class="nav-btn active" data-tab="dash">📊 대시보드</button>
-    <button class="nav-btn seoyoon" data-tab="seoyoon">👧 서윤 (10세)</button>
-    <button class="nav-btn kid2" data-tab="kid2" id="navKid2Btn">🧒 서하 (6세)</button>
+    <button class="nav-btn seoyoon" data-tab="seoyoon">👧 서윤 <span class="nav-age">(10세)</span></button>
+    <button class="nav-btn kid2" data-tab="kid2" id="navKid2Btn">🧒 서하 <span class="nav-age">(6세)</span></button>
     <button class="nav-btn news" data-tab="news">📰 일간 신문</button>
   </div>
 </nav>
@@ -1222,7 +1226,12 @@ function renderLevelBoard(prefix, kid) {
 function renderAll() {
   document.getElementById("todayBadge").textContent = todayStr();
   const k2Name = getKid2Name();
-  document.getElementById("navKid2Btn").textContent = `🧒 ${k2Name} (6세)`;
+  const k2NavBtn = document.getElementById("navKid2Btn");
+  k2NavBtn.textContent = `🧒 ${k2Name} `;
+  const k2Age = document.createElement("span");
+  k2Age.className = "nav-age";
+  k2Age.textContent = "\u00A0(6세)";
+  k2NavBtn.appendChild(k2Age);
   document.getElementById("dash-kid2-title").textContent = `🧒 ${k2Name} (6세)`;
   document.getElementById("k2-board-title").textContent = `🎮 ${k2Name}의 로블록스 레벨`;
   document.getElementById("k2-todo-title").textContent = `✅ ${k2Name} 오늘의 할 일`;
