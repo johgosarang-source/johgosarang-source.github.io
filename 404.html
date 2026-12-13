@@ -803,6 +803,124 @@
     25% { transform: translateX(-6px); }
     75% { transform: translateX(6px); }
   }
+  /* 4-Column Family Pad Dashboard */
+  .dash-4col {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+  @media (min-width: 760px) {
+    .dash-4col {
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+  }
+  @media (min-width: 1060px) {
+    .dash-4col {
+      grid-template-columns: 235px 1fr 1fr 245px;
+      gap: 14px;
+    }
+  }
+  .side-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  /* Mini Calendar */
+  .cal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .cal-title {
+    font-family: 'Do Hyeon', sans-serif;
+    font-size: 16px;
+  }
+  .cal-nav {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+  .cal-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 7px;
+    padding: 2px 7px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    text-align: center;
+    font-size: 12px;
+  }
+  .cal-dow {
+    font-weight: 700;
+    font-size: 11px;
+    color: var(--text-muted);
+    padding: 3px 0;
+  }
+  .cal-dow.sun { color: #ef4444; }
+  .cal-dow.sat { color: #3b82f6; }
+  .cal-day {
+    padding: 5px 0;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+  .cal-day.sun { color: #ef4444; }
+  .cal-day.sat { color: #3b82f6; }
+  .cal-day.today {
+    background: var(--accent-blue);
+    color: #fff !important;
+    font-weight: 800;
+  }
+  .cal-day.other { opacity: 0.28; }
+
+  /* D-Day & Wish List */
+  .dday-item, .wish-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+  .dday-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 8px;
+    background: rgba(124, 58, 237, 0.14);
+    color: var(--accent-purple);
+    white-space: nowrap;
+  }
+  .dday-badge.soon {
+    background: rgba(239, 68, 68, 0.14);
+    color: #ef4444;
+  }
+  .wish-who {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .wish-who.sy { background: rgba(124, 58, 237, 0.14); color: var(--accent-purple); }
+  .wish-who.k2 { background: rgba(0, 176, 111, 0.14); color: var(--accent-green); }
+  .wish-item.bought { opacity: 0.55; text-decoration: line-through; }
+
   body:not(.parent-mode) .parent-only {
     display: none !important;
   }
@@ -875,7 +993,7 @@
       <img src="roblox_noob.png" alt="로블록스 캐릭터" class="hero-avatar">
       <div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <h1 class="hero-title">키즈 패드 스마트 대시보드</h1>
+          <h1 class="hero-title">🏠 서윤이 서하네 가족 대시보드</h1>
           <button type="button" class="parent-lock-btn" id="parentLockBtn" onclick="toggleParentMode()">🔒 엄마 모드</button>
         </div>
         <div class="hero-sub" id="heroGreeting">☀️ 오늘도 씩씩하게 등원·등교 완료하자!</div>
@@ -912,11 +1030,41 @@
 </nav>
 
 <main class="container">
-  <!-- 1. 엄마용 전체 대시보드 -->
+  <!-- 1. 엄마용 전체 대시보드 (4단 패밀리 패드 뷰) -->
   <section class="tab-panel active" id="tab-dash">
-    <div class="grid-2">
-      <!-- 서윤 요약 -->
-      <div class="card">
+    <div class="dash-4col">
+      <!-- 1열: 미니 달력 + D-Day -->
+      <div class="side-stack">
+        <div class="card" style="margin-bottom:0;padding:13px;">
+          <div class="cal-head">
+            <div class="cal-title" id="calTitle">2026년 12월</div>
+            <div class="cal-nav">
+              <button type="button" class="cal-btn" onclick="moveMonth(-1)">‹</button>
+              <button type="button" class="cal-btn" onclick="goTodayMonth()">오늘</button>
+              <button type="button" class="cal-btn" onclick="moveMonth(1)">›</button>
+            </div>
+          </div>
+          <div class="cal-grid" id="miniCalGrid"></div>
+        </div>
+
+        <div class="card" style="margin-bottom:0;padding:13px;">
+          <div class="card-header" style="margin-bottom:8px;">
+            <h2 class="card-title" style="font-size:16px;">📌 D-Day</h2>
+            <span class="badge" id="ddayCountBadge">0개</span>
+          </div>
+          <div id="ddayList"></div>
+          <div class="parent-only" style="margin-top:8px;display:flex;flex-direction:column;gap:6px;">
+            <input type="text" class="input-box" id="ddayTitleInput" placeholder="일정 (예: 후쿠오카 여행)" style="padding:7px 9px;font-size:12.5px;">
+            <div style="display:flex;gap:6px;">
+              <input type="date" class="input-box" id="ddayDateInput" style="padding:6px 8px;font-size:12px;">
+              <button type="button" class="btn purple sm" onclick="addDday()" style="white-space:nowrap;">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2열: 서윤 요약 -->
+      <div class="card" style="margin-bottom:0;">
         <div class="kid-banner seoyoon">
           <div>
             <div class="kid-banner-name">👧 서윤 (10세)</div>
@@ -938,13 +1086,13 @@
         </div>
         <ul class="todo-list" id="dash-seoyoon-todos"></ul>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px;">
-          <button class="btn ghost sm" onclick="switchTab('seoyoon')">서윤 퀴즈·스티커판 가기 →</button>
-          <button class="btn gold sm parent-only" onclick="giveBonus('seoyoon')">⭐ 칭찬 스티커 +1</button>
+          <button class="btn ghost sm" onclick="switchTab('seoyoon')">서윤 퀴즈·과제 가기 →</button>
+          <button class="btn gold sm parent-only" onclick="giveBonus('seoyoon')">⭐ +1</button>
         </div>
       </div>
 
-      <!-- 둘째 요약 -->
-      <div class="card">
+      <!-- 3열: 서하 요약 -->
+      <div class="card" style="margin-bottom:0;">
         <div class="kid-banner kid2">
           <div>
             <div class="kid-banner-name">
@@ -973,22 +1121,30 @@
         </div>
         <ul class="todo-list" id="dash-kid2-todos"></ul>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px;">
-          <button class="btn ghost sm" onclick="switchTab('kid2')">서하 놀이·스티커판 가기 →</button>
-          <button class="btn gold sm parent-only" onclick="giveBonus('kid2')">⭐ 칭찬 스티커 +1</button>
+          <button class="btn ghost sm" onclick="switchTab('kid2')">서하 놀이·과제 가기 →</button>
+          <button class="btn gold sm parent-only" onclick="giveBonus('kid2')">⭐ +1</button>
         </div>
       </div>
-    </div>
 
-    <div class="card">
-      <div class="card-header">
-        <h2 class="card-title">🏆 로블록스 레벨업 규칙</h2>
-        <span class="badge">자동 저장</span>
-      </div>
-      <div style="font-size:13.5px;color:var(--text-muted);line-height:1.6;">
-        • <b>오늘 할 일</b>을 하나 완료할 때마다 스티커 <b>+1개</b>!<br>
-        • <b>서윤이 공부 퀴즈</b> 10문제 중 7문제 이상 맞히면 스티커 <b>+1개</b>!<br>
-        • <b>서하 놀이 퀴즈</b> 5문제 다 풀면 스티커 <b>+1개</b>!<br>
-        • 스티커 <b>10개</b>를 모을 때마다 로블록스 레벨이 1씩 오르고, Lv.20을 넘으면 Lv.21 이상도 자동으로 열립니다!
+      <!-- 4열: 엄마·아빠 일정 -->
+      <div class="side-stack">
+        <div class="card" style="margin-bottom:0;padding:13px;">
+          <div class="card-header" style="margin-bottom:6px;">
+            <h2 class="card-title" style="font-size:16px;">📅 엄마·아빠 일정</h2>
+            <span class="badge" id="parentEventCountBadge">0개</span>
+          </div>
+          <div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">
+            가족 스케줄 · 중요한 일정을 함께 확인해요
+          </div>
+          <div id="parentEventList"></div>
+          <div class="parent-only" style="margin-top:8px;display:flex;flex-direction:column;gap:6px;">
+            <input type="text" class="input-box" id="parentEventTextInput" placeholder="일정 입력 (예: 김장, 병원 예약)" style="padding:7px 9px;font-size:12.5px;">
+            <div style="display:flex;gap:6px;">
+              <input type="text" class="input-box" id="parentEventTimeInput" placeholder="날짜/시간 (예: 토 14:00)" style="padding:6px 8px;font-size:12px;flex:1;">
+              <button type="button" class="btn purple sm" onclick="addParentEvent()" style="white-space:nowrap;">+ 추가</button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -1662,6 +1818,10 @@ function renderAll() {
     lockBtn.textContent = isParentMode ? "🔓 엄마 모드 (잠그기)" : "🔒 엄마 모드";
   }
 
+  renderCalendar();
+  renderDdays();
+  renderParentEvents();
+
   renderLevelBoard("sy", "seoyoon");
   renderLevelBoard("k2", "kid2");
   renderDailyNews();
@@ -1986,6 +2146,168 @@ setInterval(updateWeather, 10 * 60 * 1000);
     });
   }
 });
+
+// 미니 달력 · D-Day · 엄마아빠 일정
+let calYear = new Date().getFullYear();
+let calMonth = new Date().getMonth();
+
+function moveMonth(delta) {
+  calMonth += delta;
+  if (calMonth < 0) { calMonth = 11; calYear--; }
+  if (calMonth > 11) { calMonth = 0; calYear++; }
+  renderCalendar();
+}
+function goTodayMonth() {
+  const now = new Date();
+  calYear = now.getFullYear();
+  calMonth = now.getMonth();
+  renderCalendar();
+}
+function renderCalendar() {
+  const titleEl = document.getElementById("calTitle");
+  const grid = document.getElementById("miniCalGrid");
+  if (!titleEl || !grid) return;
+  titleEl.textContent = `${calYear}년 ${calMonth + 1}월`;
+
+  const now = new Date();
+  const todayY = now.getFullYear();
+  const todayM = now.getMonth();
+  const todayD = now.getDate();
+
+  const firstDay = new Date(calYear, calMonth, 1).getDay();
+  const lastDate = new Date(calYear, calMonth + 1, 0).getDate();
+  const prevLastDate = new Date(calYear, calMonth, 0).getDate();
+
+  let html = ["일","월","화","수","목","금","토"].map((d, i) =>
+    `<div class="cal-dow ${i===0?'sun':i===6?'sat':''}">${d}</div>`
+  ).join("");
+
+  for (let i = firstDay - 1; i >= 0; i--) {
+    html += `<div class="cal-day other">${prevLastDate - i}</div>`;
+  }
+  for (let d = 1; d <= lastDate; d++) {
+    const dow = (firstDay + d - 1) % 7;
+    const isToday = calYear === todayY && calMonth === todayM && d === todayD;
+    html += `<div class="cal-day ${dow===0?'sun':dow===6?'sat':''} ${isToday?'today':''}">${d}</div>`;
+  }
+  const totalCells = firstDay + lastDate;
+  const rem = (7 - (totalCells % 7)) % 7;
+  for (let i = 1; i <= rem; i++) {
+    html += `<div class="cal-day other">${i}</div>`;
+  }
+  grid.innerHTML = html;
+}
+
+const DEFAULT_DDAYS = [
+  { id: "dd1", title: "크리스마스 🎄", date: "2026-12-25" },
+  { id: "dd2", title: "새해 첫날 🌅", date: "2027-01-01" }
+];
+function getDdays() {
+  const raw = localStorage.getItem("family_ddays");
+  if (!raw) return DEFAULT_DDAYS;
+  try { return JSON.parse(raw); } catch { return DEFAULT_DDAYS; }
+}
+function saveDdays(list) { localStorage.setItem("family_ddays", JSON.stringify(list)); }
+function addDday() {
+  const t = document.getElementById("ddayTitleInput");
+  const d = document.getElementById("ddayDateInput");
+  if (!t.value.trim() || !d.value) return;
+  const list = getDdays();
+  list.push({ id: `dd_${Date.now()}`, title: t.value.trim(), date: d.value });
+  saveDdays(list);
+  t.value = ""; d.value = "";
+  renderDdays();
+  showToast("📌 D-Day가 추가되었어요!");
+}
+function deleteDday(id) {
+  saveDdays(getDdays().filter(x => x.id !== id));
+  renderDdays();
+}
+function renderDdays() {
+  const wrap = document.getElementById("ddayList");
+  const badge = document.getElementById("ddayCountBadge");
+  if (!wrap) return;
+  const list = getDdays();
+  if (badge) badge.textContent = `${list.length}개`;
+  const todayMid = new Date();
+  todayMid.setHours(0,0,0,0);
+
+  wrap.innerHTML = "";
+  if (list.length === 0) {
+    wrap.innerHTML = `<div style="font-size:12px;color:var(--text-muted);text-align:center;padding:8px 0;">등록된 D-Day가 없어요</div>`;
+    return;
+  }
+  list.forEach(item => {
+    const target = new Date(item.date + "T00:00:00");
+    const diff = Math.round((target - todayMid) / 86400000);
+    const dStr = diff === 0 ? "D-DAY" : diff > 0 ? `D-${diff}` : `D+${Math.abs(diff)}`;
+    const row = document.createElement("div");
+    row.className = "dday-item";
+    row.innerHTML = `
+      <div style="min-width:0;flex:1;">
+        <div style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></div>
+        <div style="font-size:11px;color:var(--text-muted);">${item.date}</div>
+      </div>
+      <span class="dday-badge ${diff >= 0 && diff <= 3 ? "soon" : ""}">${dStr}</span>
+      <button type="button" class="todo-del parent-only" title="삭제">✕</button>
+    `;
+    row.querySelector("div > div:first-child").textContent = item.title;
+    row.querySelector(".todo-del").addEventListener("click", () => deleteDday(item.id));
+    wrap.appendChild(row);
+  });
+}
+
+const DEFAULT_PARENT_EVENTS = [
+  { id: "pe1", text: "아침 8시 50분 전화영어 모닝콜", time: "월~금" }
+];
+function getParentEvents() {
+  const raw = localStorage.getItem("family_parent_events");
+  if (!raw) return DEFAULT_PARENT_EVENTS;
+  try { return JSON.parse(raw); } catch { return DEFAULT_PARENT_EVENTS; }
+}
+function saveParentEvents(list) { localStorage.setItem("family_parent_events", JSON.stringify(list)); }
+function addParentEvent() {
+  const txt = document.getElementById("parentEventTextInput");
+  const tm = document.getElementById("parentEventTimeInput");
+  if (!txt.value.trim()) return;
+  const list = getParentEvents();
+  list.push({ id: `pe_${Date.now()}`, text: txt.value.trim(), time: tm.value.trim() || "일정" });
+  saveParentEvents(list);
+  txt.value = ""; tm.value = "";
+  renderParentEvents();
+  showToast("📅 엄마·아빠 일정이 추가되었어요!");
+}
+function deleteParentEvent(id) {
+  saveParentEvents(getParentEvents().filter(x => x.id !== id));
+  renderParentEvents();
+}
+function renderParentEvents() {
+  const wrap = document.getElementById("parentEventList");
+  const badge = document.getElementById("parentEventCountBadge");
+  if (!wrap) return;
+  const list = getParentEvents();
+  if (badge) badge.textContent = `${list.length}개`;
+  wrap.innerHTML = "";
+  if (list.length === 0) {
+    wrap.innerHTML = `<div style="font-size:12px;color:var(--text-muted);text-align:center;padding:12px 0;">등록된 일정이 없어요</div>`;
+    return;
+  }
+  list.forEach(item => {
+    const row = document.createElement("div");
+    row.className = "wish-item";
+    row.innerHTML = `
+      <div style="min-width:0;flex:1;">
+        <div style="font-weight:700;"></div>
+        <div style="font-size:11px;color:var(--text-muted);"></div>
+      </div>
+      <button type="button" class="todo-del parent-only" title="삭제">✕</button>
+    `;
+    row.querySelector("div > div:first-child").textContent = item.text;
+    row.querySelector("div > div:last-child").textContent = item.time;
+    row.querySelector(".todo-del").addEventListener("click", () => deleteParentEvent(item.id));
+    wrap.appendChild(row);
+  });
+}
 
 // 엄마 모드 PIN 잠금 로직 (0519)
 const PARENT_PIN = "0519";
