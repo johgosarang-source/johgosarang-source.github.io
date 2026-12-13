@@ -59,17 +59,18 @@
 
   /* Roblox Stud Header */
   .hero {
-    background: linear-gradient(135deg, #0b2545 0%, #163e72 60%, #1c5396 100%);
+    background: linear-gradient(135deg, #091a33 0%, #102e56 60%, #16437a 100%);
     color: #fff;
-    padding: 18px 16px 14px;
+    padding: 16px 18px;
     position: relative;
     overflow: hidden;
+    border-bottom: 2px solid rgba(255,255,255,0.08);
   }
   .hero::before {
     content: "";
     position: absolute;
     inset: 0;
-    background-image: radial-gradient(rgba(255,255,255,0.11) 24%, transparent 25%);
+    background-image: radial-gradient(rgba(255,255,255,0.09) 24%, transparent 25%);
     background-size: 22px 22px;
     pointer-events: none;
   }
@@ -78,11 +79,69 @@
     margin: 0 auto;
     position: relative;
     z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 768px) {
+    .hero-inner {
+      grid-template-columns: 1.2fr 1fr;
+      align-items: center;
+    }
+  }
+  @media (min-width: 1024px) {
+    .hero-inner {
+      grid-template-columns: 1.4fr 1.6fr;
+    }
+  }
+  .hero-left {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 0 8px;
+    gap: 14px;
+    min-width: 0;
+  }
+  .hero-widgets {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .widget-card {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 14px;
+    padding: 10px 14px;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  @media (max-width: 560px) {
+    .hero-widgets { grid-template-columns: 1fr; gap: 8px; }
+    .widget-time { font-size: 22px; }
+  }
+  .widget-date {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.85);
+    margin-top: 3px;
+    font-weight: 600;
+  }
+  .widget-weather-main {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Do Hyeon', 'Jua', sans-serif;
+    font-size: 22px;
+    line-height: 1.1;
+  }
+  .widget-weather-sub {
+    font-size: 11.5px;
+    color: rgba(255, 255, 255, 0.88);
+    margin-top: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .hero-title-wrap {
     display: flex;
@@ -729,14 +788,31 @@
 
 <header class="hero">
   <div class="hero-inner">
-    <div class="hero-title-wrap">
+    <div class="hero-left">
       <img src="roblox_noob.png" alt="로블록스 캐릭터" class="hero-avatar">
       <div>
-        <h1 class="hero-title">로블록스 키즈 퀘스트</h1>
-        <div class="hero-sub">공부하고 할 일 끝내면 스티커가 쏙! 레벨업 보드</div>
+        <h1 class="hero-title">키즈 패드 스마트 대시보드</h1>
+        <div class="hero-sub" id="heroGreeting">☀️ 오늘도 씩씩하게 등원·등교 완료하자!</div>
       </div>
     </div>
-    <div class="hero-date" id="todayBadge"></div>
+    <div class="hero-widgets">
+      <!-- 실시간 시계 위젯 -->
+      <div class="widget-card">
+        <div class="widget-time" id="liveClock">--:--:--</div>
+        <div class="widget-date" id="liveDate">2026.12.13 (일)</div>
+      </div>
+      <!-- 오늘 날씨 & 미세먼지 위젯 -->
+      <div class="widget-card">
+        <div class="widget-weather-main" id="weatherMain">
+          <span id="weatherIcon">☁️</span>
+          <span id="weatherTemp">6°C</span>
+          <span style="font-size:12px;font-weight:400;opacity:0.85;font-family:'Pretendard',sans-serif;" id="weatherMinMax">2° / 8°</span>
+        </div>
+        <div class="widget-sub" id="weatherAir" style="font-size:11.5px;color:rgba(255,255,255,0.9);margin-top:4px;">
+          🍃 미세먼지 좋음 · 초미세 보통
+        </div>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -1678,6 +1754,67 @@ if (location.hostname.endsWith("github.io")) {
     });
   });
 }
+
+// Live Clock & Time-based Greeting
+function updateClock() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  const dayName = DAY_NAMES[now.getDay()];
+  const hh = String(now.getHours()).padStart(2, "0");
+  const mm = String(now.getMinutes()).padStart(2, "0");
+  const ss = String(now.getSeconds()).padStart(2, "0");
+
+  const liveClockEl = document.getElementById("liveClock");
+  const liveDateEl = document.getElementById("liveDate");
+  if (liveClockEl) liveClockEl.textContent = `${hh}:${mm}:${ss}`;
+  if (liveDateEl) liveDateEl.textContent = `${y}.${m}.${d} (${dayName}요일)`;
+
+  const greetingEl = document.getElementById("heroGreeting");
+  if (greetingEl) {
+    const hr = now.getHours();
+    if (hr >= 6 && hr < 9) greetingEl.textContent = "☀️ 활기찬 아침! 씩씩하게 등원·등교 완료하자!";
+    else if (hr >= 9 && hr < 17) greetingEl.textContent = "🎒 신나는 하루! 오늘의 공부·놀이 퀘스트 도전!";
+    else if (hr >= 17 && hr < 21) greetingEl.textContent = "🌙 즐거운 저녁! 오늘 할 일 끝내고 스티커 받기!";
+    else greetingEl.textContent = "✨ 오늘 하루도 최고였어! 양치하고 푹 쉬어요 💤";
+  }
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// Live Weather (Client-side Open-Meteo API for Seoul with fallback)
+async function updateWeather() {
+  try {
+    const res = await fetch("https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.9780&current_weather=true&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FSeoul");
+    if (!res.ok) throw new Error("Weather fetch failed");
+    const data = await res.json();
+    const cur = data.current_weather;
+    const temp = Math.round(cur.temperature);
+    const code = cur.weathercode;
+    const minT = Math.round(data.daily.temperature_2m_min[0]);
+    const maxT = Math.round(data.daily.temperature_2m_max[0]);
+
+    let icon = "☀️";
+    if (code === 1 || code === 2 || code === 3) icon = "⛅";
+    else if (code >= 45 && code <= 48) icon = "🌫️";
+    else if (code >= 51 && code <= 67) icon = "🌧️";
+    else if (code >= 71 && code <= 77) icon = "❄️";
+    else if (code >= 80 && code <= 82) icon = "🌦️";
+    else if (code >= 95) icon = "⛈️";
+
+    const iconEl = document.getElementById("weatherIcon");
+    const tempEl = document.getElementById("weatherTemp");
+    const minMaxEl = document.getElementById("weatherMinMax");
+    if (iconEl) iconEl.textContent = icon;
+    if (tempEl) tempEl.textContent = `${temp}°C`;
+    if (minMaxEl) minMaxEl.textContent = `${minT}° / ${maxT}°`;
+  } catch (e) {
+    // 기본 서울 겨울 날씨 유지
+  }
+}
+updateWeather();
+setInterval(updateWeather, 10 * 60 * 1000);
 
 // Init
 renderAll();
