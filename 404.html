@@ -543,8 +543,8 @@
     color: #fff;
   }
   .stud-slot img.slot-char {
-    width: 28px;
-    height: 28px;
+    width: 44px;
+    height: 44px;
     object-fit: contain;
     transition: all 0.2s ease;
   }
@@ -563,12 +563,12 @@
   }
   .level-road {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
     gap: 8px;
     margin-top: 10px;
   }
   .level-chip {
-    padding: 8px 6px;
+    padding: 9px 6px;
     border-radius: 12px;
     background: var(--surface-2);
     border: 1px solid var(--border);
@@ -576,7 +576,10 @@
     text-align: center;
     opacity: 0.52;
     filter: grayscale(60%);
+    cursor: pointer;
+    transition: transform 0.12s ease;
   }
+  .level-chip:active { transform: scale(0.96); }
   .level-chip.unlocked {
     opacity: 1;
     filter: none;
@@ -1891,7 +1894,16 @@ function renderLevelBoard(prefix, kid) {
     const isUnlocked = l <= lv;
     const chip = document.createElement("div");
     chip.className = `level-chip ${l < lv ? "unlocked" : l === lv ? "current" : ""}`;
-    chip.innerHTML = `<div style="font-size:20px;">${isUnlocked ? lInfo.icon : "🔒"}</div><div style="font-weight:700;">Lv.${l}</div><div style="font-size:10.5px;opacity:0.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${isUnlocked ? lInfo.name : "잠금"}</div>`;
+    chip.innerHTML = `<div style="font-size:22px;">${isUnlocked ? lInfo.icon : "🔒"}</div><div style="font-weight:700;margin-top:2px;">Lv.${l}</div><div style="font-size:11px;opacity:0.95;line-height:1.25;word-break:keep-all;">${isUnlocked ? lInfo.name : "잠금"}</div>`;
+    chip.addEventListener("click", () => {
+      if (isUnlocked) {
+        const statusTxt = l === lv ? "현재 도전 중인 레벨이에요!" : "이미 달성한 레벨이에요! 🎉";
+        showToast(`${lInfo.icon} Lv.${l} ${lInfo.name} — ${statusTxt}`);
+      } else {
+        const need = (l - 1) * STICKERS_PER_LEVEL - stickers;
+        showToast(`🔒 Lv.${l} (${lInfo.name})까지 스티커 ${need}개 남았어요!`);
+      }
+    });
     road.appendChild(chip);
   }
 }
