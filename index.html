@@ -869,6 +869,16 @@
   }
   .cal-dow.sun { color: #ef4444; }
   .cal-dow.sat { color: #3b82f6; }
+  .todo-group-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--text-muted);
+    margin: 10px 0 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .todo-group-title:first-child { margin-top: 2px; }
   .cal-day {
     padding: 4px 0 6px;
     border-radius: 8px;
@@ -1209,6 +1219,10 @@
         <div class="day-bar" id="sy-day-filter"></div>
         <ul class="todo-list" id="sy-todo-list"></ul>
         <div class="add-todo-row parent-only">
+          <select id="sy-todo-cat" class="input-box" style="flex:0 0 102px;padding:8px 6px;font-size:12.5px;">
+            <option value="study">📚 공부</option>
+            <option value="habit">🏠 생활 습관</option>
+          </select>
           <input type="text" class="input-box" id="sy-todo-input" placeholder="새 과제 입력 (예: 한자 6급 복습)">
           <button class="btn purple" onclick="addTodo('seoyoon')">추가</button>
         </div>
@@ -1276,6 +1290,10 @@
         <div class="day-bar" id="k2-day-filter"></div>
         <ul class="todo-list" id="k2-todo-list"></ul>
         <div class="add-todo-row parent-only">
+          <select id="k2-todo-cat" class="input-box" style="flex:0 0 102px;padding:8px 6px;font-size:12.5px;">
+            <option value="study">📚 공부</option>
+            <option value="habit">🏠 생활 습관</option>
+          </select>
           <input type="text" class="input-box" id="k2-todo-input" placeholder="새 과제 입력 (예: 알파벳 J~M 쓰기)">
           <button class="btn green" onclick="addTodo('kid2')">추가</button>
         </div>
@@ -1418,21 +1436,28 @@ function isForDay(item, dayNum) {
 
 const DEFAULT_TODOS = {
   seoyoon: [
-    { id: "sy1", text: "어린이 일간 신문 읽기", days: [0,1,2,3,4,5,6] },
-    { id: "sy2", text: "공부 퀘스트 10문제 풀기", days: [0,1,2,3,4,5,6] },
-    { id: "sy3", text: "한자 6급 복습하기", days: [1,3,5] },
-    { id: "sy4", text: "영어 단어·듣기 연습", days: [2,4] },
-    { id: "sy5", text: "책 읽고 독서록 한 줄 쓰기", days: [6,0] },
-    { id: "sy6", text: "자기 전 양치·가방 챙기기", days: [0,1,2,3,4,5,6] }
+    { id: "sy6", text: "자기 전 양치·가방 챙기기", days: [0,1,2,3,4,5,6], cat: "habit" },
+    { id: "sy1", text: "어린이 일간 신문 읽기", days: [0,1,2,3,4,5,6], cat: "study" },
+    { id: "sy2", text: "공부 퀘스트 10문제 풀기", days: [0,1,2,3,4,5,6], cat: "study" },
+    { id: "sy3", text: "한자 6급 복습하기", days: [1,3,5], cat: "study" },
+    { id: "sy4", text: "영어 단어·듣기 연습", days: [2,4], cat: "study" },
+    { id: "sy5", text: "책 읽고 독서록 한 줄 쓰기", days: [6,0], cat: "study" }
   ],
   kid2: [
-    { id: "k1", text: "스스로 밥 먹고 양치하기", days: [0,1,2,3,4,5,6] },
-    { id: "k2", text: "알파벳 놀이(J~Z) 하기", days: [1,3,5] },
-    { id: "k3", text: "더하기·빼기 5문제 풀기", days: [2,4] },
-    { id: "k4", text: "영어 동요 부르며 그림책 읽기", days: [6,0] },
-    { id: "k5", text: "장난감 제자리에 정리하기", days: [0,1,2,3,4,5,6] }
+    { id: "k1", text: "스스로 밥 먹고 양치하기", days: [0,1,2,3,4,5,6], cat: "habit" },
+    { id: "k5", text: "장난감 제자리에 정리하기", days: [0,1,2,3,4,5,6], cat: "habit" },
+    { id: "k2", text: "알파벳 놀이(J~Z) 하기", days: [1,3,5], cat: "study" },
+    { id: "k3", text: "더하기·빼기 5문제 풀기", days: [2,4], cat: "study" },
+    { id: "k4", text: "영어 동요 부르며 그림책 읽기", days: [6,0], cat: "study" }
   ]
 };
+
+function getTodoCat(item) {
+  if (item.cat === "habit" || item.cat === "study") return item.cat;
+  const t = item.text || "";
+  if (/양치|밥|정리|가방|세수|옷|손|신발|이불/.test(t)) return "habit";
+  return "study";
+}
 
 const todoFilter = { seoyoon: "today", kid2: "today" };
 const todoPickDays = { seoyoon: [0,1,2,3,4,5,6], kid2: [0,1,2,3,4,5,6] };
@@ -1589,15 +1614,17 @@ function toggleTodo(kid, id) {
 
 function addTodo(kid) {
   const inp = document.getElementById(kid === "seoyoon" ? "sy-todo-input" : "k2-todo-input");
+  const catSel = document.getElementById(kid === "seoyoon" ? "sy-todo-cat" : "k2-todo-cat");
   const text = inp.value.trim();
   if (!text) return;
   const list = getTodos(kid);
   const days = [...todoPickDays[kid]];
-  list.push({ id: `${kid}_${Date.now()}`, text, days: days.length ? days : [0,1,2,3,4,5,6] });
+  const cat = catSel ? catSel.value : "study";
+  list.push({ id: `${kid}_${Date.now()}`, text, days: days.length ? days : [0,1,2,3,4,5,6], cat });
   saveTodos(kid, list);
   inp.value = "";
   renderAll();
-  showToast(`새 과제(${formatDays(days)})가 추가되었어요!`);
+  showToast(`새 ${cat === "habit" ? "생활 습관" : "공부"}(${formatDays(days)})이 추가되었어요!`);
 }
 
 function deleteTodo(kid, id) {
@@ -1665,13 +1692,18 @@ function renderDayControls(kid) {
 
 let editingTodoKey = null;
 
-function updateTodoDays(kid, id, newDays) {
+function updateTodoItem(kid, id, newText, newCat, newDays) {
   const list = getTodos(kid);
   const target = list.find(x => x.id === id);
   if (!target) return;
-  target.days = newDays.length ? newDays : [0,1,2,3,4,5,6];
+  if (typeof newText === "string" && newText.trim()) target.text = newText.trim();
+  if (newCat === "habit" || newCat === "study") target.cat = newCat;
+  if (Array.isArray(newDays)) target.days = newDays.length ? newDays : [0,1,2,3,4,5,6];
   saveTodos(kid, list);
   renderAll();
+}
+function updateTodoDays(kid, id, newDays) {
+  updateTodoItem(kid, id, null, null, newDays);
 }
 
 function renderTodoList(ulId, kid, allowDelete, filterMode) {
@@ -1692,80 +1724,126 @@ function renderTodoList(ulId, kid, allowDelete, filterMode) {
     return;
   }
 
-  list.forEach(item => {
-    const isDone = done.includes(item.id);
-    const curDays = (item.days && item.days.length) ? [...item.days] : [0,1,2,3,4,5,6];
-    const dayLabel = formatDays(curDays);
-    const li = document.createElement("li");
-    li.className = `todo-item ${isDone ? "done" : ""}`;
-    li.style.flexWrap = "wrap";
-    li.innerHTML = `
-      <div class="todo-check">${isDone ? "✓" : ""}</div>
-      <div class="todo-text"></div>
-      <button type="button" class="day-tag ${dayLabel === "매일" ? "everyday" : ""} ${allowDelete ? "editable" : ""}">${dayLabel}${allowDelete ? " ✎" : ""}</button>
-      ${allowDelete ? `<button class="todo-del" title="삭제">✕</button>` : ""}
-    `;
-    li.querySelector(".todo-text").textContent = item.text;
-    li.querySelector(".todo-check").addEventListener("click", () => toggleTodo(kid, item.id));
-    li.querySelector(".todo-text").addEventListener("click", () => toggleTodo(kid, item.id));
+  const groups = [
+    { key: "habit", title: "🏠 생활 습관", items: list.filter(i => getTodoCat(i) === "habit") },
+    { key: "study", title: "📚 공부 · 과제", items: list.filter(i => getTodoCat(i) === "study") }
+  ];
 
-    if (allowDelete) {
-      const tagBtn = li.querySelector(".day-tag");
-      tagBtn.addEventListener("click", () => {
-        const key = `${kid}:${item.id}`;
-        editingTodoKey = editingTodoKey === key ? null : key;
-        renderAll();
-      });
-      li.querySelector(".todo-del").addEventListener("click", () => deleteTodo(kid, item.id));
+  groups.forEach(grp => {
+    if (grp.items.length === 0) return;
+    const hdr = document.createElement("li");
+    hdr.className = "todo-group-title";
+    const doneCnt = grp.items.filter(i => done.includes(i.id)).length;
+    hdr.innerHTML = `<span>${grp.title}</span><span>${doneCnt}/${grp.items.length}</span>`;
+    ul.appendChild(hdr);
 
-      if (editingTodoKey === `${kid}:${item.id}`) {
-        const editor = document.createElement("div");
-        editor.className = "todo-edit-days";
-        editor.style.width = "100%";
+    grp.items.forEach(item => {
+      const isDone = done.includes(item.id);
+      const curDays = (item.days && item.days.length) ? [...item.days] : [0,1,2,3,4,5,6];
+      const dayLabel = formatDays(curDays);
+      const li = document.createElement("li");
+      li.className = `todo-item ${isDone ? "done" : ""}`;
+      li.style.flexWrap = "wrap";
+      li.innerHTML = `
+        <div class="todo-check">${isDone ? "✓" : ""}</div>
+        <div class="todo-text"></div>
+        <button type="button" class="day-tag ${dayLabel === "매일" ? "everyday" : ""} ${allowDelete ? "editable" : ""}">${dayLabel}${allowDelete ? " ✎" : ""}</button>
+        ${allowDelete ? `<button class="todo-del" title="삭제">✕</button>` : ""}
+      `;
+      li.querySelector(".todo-text").textContent = item.text;
+      li.querySelector(".todo-check").addEventListener("click", () => toggleTodo(kid, item.id));
+      li.querySelector(".todo-text").addEventListener("click", () => toggleTodo(kid, item.id));
 
-        const allBtn = document.createElement("button");
-        allBtn.type = "button";
-        allBtn.className = `day-chip ${curDays.length === 7 ? "active" : ""}`;
-        allBtn.textContent = "매일";
-        allBtn.addEventListener("click", () => updateTodoDays(kid, item.id, [0,1,2,3,4,5,6]));
-        editor.appendChild(allBtn);
-
-        DAY_ORDER.forEach(d => {
-          const dBtn = document.createElement("button");
-          dBtn.type = "button";
-          const isOn = curDays.length < 7 && curDays.includes(d);
-          dBtn.className = `day-chip ${isOn ? "active" : ""}`;
-          dBtn.textContent = DAY_NAMES[d];
-          dBtn.addEventListener("click", () => {
-            let next;
-            if (curDays.length === 7) {
-              next = [d];
-            } else {
-              next = [...curDays];
-              const idx = next.indexOf(d);
-              if (idx === -1) next.push(d);
-              else next.splice(idx, 1);
-              if (next.length === 0) next = [0,1,2,3,4,5,6];
-            }
-            updateTodoDays(kid, item.id, next);
-          });
-          editor.appendChild(dBtn);
-        });
-
-        const closeBtn = document.createElement("button");
-        closeBtn.type = "button";
-        closeBtn.className = "btn sm ghost";
-        closeBtn.textContent = "완료";
-        closeBtn.style.marginLeft = "auto";
-        closeBtn.addEventListener("click", () => {
-          editingTodoKey = null;
+      if (allowDelete) {
+        const tagBtn = li.querySelector(".day-tag");
+        tagBtn.addEventListener("click", () => {
+          const key = `${kid}:${item.id}`;
+          editingTodoKey = editingTodoKey === key ? null : key;
           renderAll();
         });
-        editor.appendChild(closeBtn);
-        li.appendChild(editor);
+        li.querySelector(".todo-del").addEventListener("click", () => deleteTodo(kid, item.id));
+
+        if (editingTodoKey === `${kid}:${item.id}`) {
+          const editor = document.createElement("div");
+          editor.className = "todo-edit-days";
+          editor.style.width = "100%";
+
+          const editRow = document.createElement("div");
+          editRow.style.cssText = "display:flex;gap:5px;width:100%;margin-bottom:4px;";
+          const textInp = document.createElement("input");
+          textInp.type = "text";
+          textInp.className = "input-box";
+          textInp.value = item.text;
+          textInp.style.cssText = "padding:5px 8px;font-size:12.5px;flex:1;";
+
+          const catEditSel = document.createElement("select");
+          catEditSel.className = "input-box";
+          catEditSel.style.cssText = "padding:5px 6px;font-size:12px;flex:0 0 94px;";
+          catEditSel.innerHTML = `<option value="habit">🏠 생활</option><option value="study">📚 공부</option>`;
+          catEditSel.value = getTodoCat(item);
+
+          const saveBtn = document.createElement("button");
+          saveBtn.type = "button";
+          saveBtn.className = "btn purple sm";
+          saveBtn.textContent = "저장";
+          const commitEdit = () => {
+            updateTodoItem(kid, item.id, textInp.value, catEditSel.value, null);
+            editingTodoKey = null;
+            renderAll();
+            showToast("✏️ 과제 내용이 수정되었어요!");
+          };
+          saveBtn.addEventListener("click", commitEdit);
+          textInp.addEventListener("keydown", e => { if (e.key === "Enter") commitEdit(); });
+
+          editRow.appendChild(catEditSel);
+          editRow.appendChild(textInp);
+          editRow.appendChild(saveBtn);
+          editor.appendChild(editRow);
+
+          const allBtn = document.createElement("button");
+          allBtn.type = "button";
+          allBtn.className = `day-chip ${curDays.length === 7 ? "active" : ""}`;
+          allBtn.textContent = "매일";
+          allBtn.addEventListener("click", () => updateTodoDays(kid, item.id, [0,1,2,3,4,5,6]));
+          editor.appendChild(allBtn);
+
+          DAY_ORDER.forEach(d => {
+            const dBtn = document.createElement("button");
+            dBtn.type = "button";
+            const isOn = curDays.length < 7 && curDays.includes(d);
+            dBtn.className = `day-chip ${isOn ? "active" : ""}`;
+            dBtn.textContent = DAY_NAMES[d];
+            dBtn.addEventListener("click", () => {
+              let next;
+              if (curDays.length === 7) {
+                next = [d];
+              } else {
+                next = [...curDays];
+                const idx = next.indexOf(d);
+                if (idx === -1) next.push(d);
+                else next.splice(idx, 1);
+                if (next.length === 0) next = [0,1,2,3,4,5,6];
+              }
+              updateTodoDays(kid, item.id, next);
+            });
+            editor.appendChild(dBtn);
+          });
+
+          const closeBtn = document.createElement("button");
+          closeBtn.type = "button";
+          closeBtn.className = "btn sm ghost";
+          closeBtn.textContent = "닫기";
+          closeBtn.style.marginLeft = "auto";
+          closeBtn.addEventListener("click", () => {
+            editingTodoKey = null;
+            renderAll();
+          });
+          editor.appendChild(closeBtn);
+          li.appendChild(editor);
+        }
       }
-    }
-    ul.appendChild(li);
+      ul.appendChild(li);
+    });
   });
 }
 
@@ -2202,30 +2280,72 @@ function selectCalDate(ymd) {
   selectedCalDate = ymd;
   renderCalendar();
 }
+function parseYmd(ymd) {
+  const [y, m, d] = ymd.split("-").map(Number);
+  return new Date(y, m - 1, d);
+}
+function formatYmd(dt) {
+  return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+}
+const REPEAT_LABELS = { none: "1회", daily: "매일", weekly: "매주", monthly: "매달", yearly: "매년" };
+
+function matchesEventOnDate(ev, targetYmd) {
+  if (!ev.date) return false;
+  if (ev.date === targetYmd) return true;
+  const rep = ev.repeat || "none";
+  if (rep === "none") return false;
+  if (targetYmd < ev.date) return false; // 시작일 이전에는 표시 안 함
+  const start = parseYmd(ev.date);
+  const tgt = parseYmd(targetYmd);
+  if (rep === "daily") return true;
+  if (rep === "weekly") return start.getDay() === tgt.getDay();
+  if (rep === "monthly") return start.getDate() === tgt.getDate();
+  if (rep === "yearly") return start.getMonth() === tgt.getMonth() && start.getDate() === tgt.getDate();
+  return false;
+}
+
+function getNextOccurrenceIn7Days(ev, todayMid) {
+  if (!ev.date) return null;
+  const rep = ev.repeat || "none";
+  if (rep === "daily") return null; // 매일 반복은 D-Day 목록 도배 방지
+  for (let i = 0; i <= 7; i++) {
+    const dt = new Date(todayMid.getTime() + i * 86400000);
+    const ymd = formatYmd(dt);
+    if (matchesEventOnDate(ev, ymd)) {
+      return { ymd, diff: i };
+    }
+  }
+  return null;
+}
+
 function getEventsForDate(ymd) {
-  const ddays = getDdays().filter(x => x.date === ymd).map(x => ({
-    kind: "dday", id: x.id, text: `📌 ${x.title}`
+  const ddays = getDdays().filter(x => matchesEventOnDate({ date: x.date, repeat: x.repeat || "none" }, ymd)).map(x => ({
+    kind: "dday", id: x.id, text: `📌 ${x.title}`, repeat: x.repeat || "none"
   }));
-  const pevs = getParentEvents().filter(x => x.date === ymd).map(x => ({
-    kind: "parent", id: x.id, text: `📅 ${x.text}`
+  const pevs = getParentEvents().filter(x => matchesEventOnDate(x, ymd)).map(x => ({
+    kind: "parent", id: x.id, text: `📅 ${x.text}`, repeat: x.repeat || "none"
   }));
   return [...ddays, ...pevs];
 }
 function addCalDateEvent() {
   const inp = document.getElementById("calAddInput");
+  const repSel = document.getElementById("calRepeatSelect");
   if (!inp || !inp.value.trim()) return;
+  const rep = repSel ? repSel.value : "none";
   const list = getParentEvents();
   list.push({
     id: `pe_${Date.now()}`,
     text: inp.value.trim(),
-    time: selectedCalDate,
-    date: selectedCalDate
+    time: rep === "none" ? selectedCalDate : `${selectedCalDate} (${REPEAT_LABELS[rep]})`,
+    date: selectedCalDate,
+    repeat: rep
   });
   saveParentEvents(list);
   inp.value = "";
   renderCalendar();
+  renderDdays();
   renderParentEvents();
-  showToast(`📅 ${selectedCalDate} 일정이 저장되었어요!`);
+  showToast(`📅 ${selectedCalDate} 일정(${REPEAT_LABELS[rep]})이 저장되었어요!`);
 }
 function renderCalSelectedBox() {
   const box = document.getElementById("calSelectedBox");
@@ -2242,17 +2362,29 @@ function renderCalSelectedBox() {
   if (evs.length === 0) {
     html += `<div style="color:var(--text-muted);font-size:12px;padding:3px 0;">저장된 일정이 없어요</div>`;
   } else {
-    html += evs.map(ev => `
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 7px;border-radius:7px;background:var(--surface-2);margin-bottom:4px;">
-        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${ev.text.replace(/</g,"&lt;")}</span>
+    html += evs.map(ev => {
+      const repTag = ev.repeat && ev.repeat !== "none" ? `<span style="font-size:10.5px;padding:1px 5px;border-radius:6px;background:rgba(124,58,237,0.12);color:var(--accent-purple);font-weight:700;flex-shrink:0;">🔁 ${REPEAT_LABELS[ev.repeat]}</span>` : "";
+      return `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:5px;padding:4px 7px;border-radius:7px;background:var(--surface-2);margin-bottom:4px;">
+        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;">${ev.text.replace(/</g,"&lt;")}</span>
+        ${repTag}
         <button type="button" class="todo-del parent-only" onclick="${ev.kind === "dday" ? `deleteDday('${ev.id}')` : `deleteParentEvent('${ev.id}')`}" title="삭제" style="font-size:12px;">✕</button>
-      </div>
-    `).join("");
+      </div>`;
+    }).join("");
   }
 
-  html += `<div class="parent-only" style="display:flex;gap:4px;margin-top:6px;">
+  html += `<div class="parent-only" style="display:flex;flex-direction:column;gap:4px;margin-top:6px;">
     <input type="text" class="input-box" id="calAddInput" placeholder="이 날 일정 추가" style="padding:5px 8px;font-size:12px;">
-    <button type="button" class="btn purple sm" onclick="addCalDateEvent()">+</button>
+    <div style="display:flex;gap:4px;">
+      <select id="calRepeatSelect" class="input-box" style="padding:4px 6px;font-size:11.5px;flex:1;">
+        <option value="none">반복 안 함 (1회)</option>
+        <option value="daily">🔁 매일 반복</option>
+        <option value="weekly">🔁 매주 반복</option>
+        <option value="monthly">🔁 매달 반복</option>
+        <option value="yearly">🔁 매년 반복</option>
+      </select>
+      <button type="button" class="btn purple sm" onclick="addCalDateEvent()">+</button>
+    </div>
   </div>`;
 
   box.innerHTML = html;
@@ -2331,32 +2463,59 @@ function renderDdays() {
   const wrap = document.getElementById("ddayList");
   const badge = document.getElementById("ddayCountBadge");
   if (!wrap) return;
-  const list = getDdays();
-  if (badge) badge.textContent = `${list.length}개`;
   const todayMid = new Date();
   todayMid.setHours(0,0,0,0);
 
+  // 직접 등록한 D-Day + 다이어리(엄마아빠 일정) 중 7일 이내 다가오는 일정 합치기
+  const ddayItems = getDdays().map(item => {
+    const target = new Date(item.date + "T00:00:00");
+    const diff = Math.round((target - todayMid) / 86400000);
+    return { kind: "dday", id: item.id, title: item.title, date: item.date, diff, repeat: item.repeat || "none" };
+  });
+
+  const calSoonItems = [];
+  getParentEvents().forEach(ev => {
+    if (!ev.date) return;
+    const occ = getNextOccurrenceIn7Days(ev, todayMid);
+    if (occ) {
+      calSoonItems.push({
+        kind: "parent",
+        id: ev.id,
+        title: ev.text,
+        date: occ.ymd,
+        diff: occ.diff,
+        repeat: ev.repeat || "none"
+      });
+    }
+  });
+
+  const combined = [...ddayItems, ...calSoonItems].sort((a, b) => a.diff - b.diff);
+  if (badge) badge.textContent = `${combined.length}개`;
+
   wrap.innerHTML = "";
-  if (list.length === 0) {
+  if (combined.length === 0) {
     wrap.innerHTML = `<div style="font-size:12px;color:var(--text-muted);text-align:center;padding:8px 0;">등록된 D-Day가 없어요</div>`;
     return;
   }
-  list.forEach(item => {
-    const target = new Date(item.date + "T00:00:00");
-    const diff = Math.round((target - todayMid) / 86400000);
+  combined.forEach(item => {
+    const diff = item.diff;
     const dStr = diff === 0 ? "D-DAY" : diff > 0 ? `D-${diff}` : `D+${Math.abs(diff)}`;
+    const repLabel = item.repeat && item.repeat !== "none" ? ` · 🔁${REPEAT_LABELS[item.repeat]}` : "";
     const row = document.createElement("div");
     row.className = "dday-item";
     row.innerHTML = `
       <div style="min-width:0;flex:1;">
         <div style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></div>
-        <div style="font-size:11px;color:var(--text-muted);">${item.date}</div>
+        <div style="font-size:11px;color:var(--text-muted);">${item.date}${repLabel}</div>
       </div>
       <span class="dday-badge ${diff >= 0 && diff <= 3 ? "soon" : ""}">${dStr}</span>
       <button type="button" class="todo-del parent-only" title="삭제">✕</button>
     `;
-    row.querySelector("div > div:first-child").textContent = item.title;
-    row.querySelector(".todo-del").addEventListener("click", () => deleteDday(item.id));
+    row.querySelector("div > div:first-child").textContent = item.kind === "parent" ? `🗓️ ${item.title}` : item.title;
+    row.querySelector(".todo-del").addEventListener("click", () => {
+      if (item.kind === "dday") deleteDday(item.id);
+      else deleteParentEvent(item.id);
+    });
     wrap.appendChild(row);
   });
 }
@@ -2384,6 +2543,7 @@ function addParentEvent() {
 function deleteParentEvent(id) {
   saveParentEvents(getParentEvents().filter(x => x.id !== id));
   renderParentEvents();
+  renderDdays();
   renderCalendar();
 }
 function renderParentEvents() {
