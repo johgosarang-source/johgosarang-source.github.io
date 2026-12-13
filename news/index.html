@@ -1,569 +1,464 @@
 <!DOCTYPE html>
 <html lang="ko" data-wide>
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>서윤이의 어린이 일간 신문</title>
-  <style>
-    :root {
-      --bg: #FAF8F2;
-      --paper: #FFFFFF;
-      --navy: #1B2A4A;
-      --navy-soft: #EBF0F7;
-      --ink: #111111;
-      --muted: #4A5568;
-      --line: #CBD5E1;
-      --accent: #2D5A9E;
-      --gold: #D97706;
-      --dict-bg: #FFFBEB;
-      --dict-border: #F59E0B;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>서윤이의 어린이 일간 신문</title>
+<style>
+  :root {
+    --navy: #0f294a;
+    --navy-light: #1e4273;
+    --ink: #111827;
+    --muted: #4b5563;
+    --bg: #f8f7f3;
+    --paper: #ffffff;
+    --line: #d6d3c9;
+    --accent: #dbeafe;
+    --word-bg: #fef3c7;
+    --word-line: #d97706;
+    --roblox: #2563eb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    line-height: 1.65;
+    padding: 12px 12px calc(32px + env(safe-area-inset-bottom));
+  }
+  .paper {
+    max-width: 980px;
+    margin: 0 auto;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 8px 28px rgba(15, 41, 74, 0.08);
+    overflow: hidden;
+  }
+  .masthead {
+    padding: 20px 22px 16px;
+    border-bottom: 3px double var(--navy);
+    background: linear-gradient(180deg, #f3f6fb 0%, #ffffff 100%);
+  }
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--navy-light);
+    font-weight: 700;
+  }
+  .paper-title {
+    margin: 8px 0 4px;
+    font-size: clamp(26px, 5vw, 38px);
+    font-weight: 900;
+    color: var(--navy);
+    letter-spacing: -0.02em;
+    font-family: "Do Hyeon", "Jua", "Pretendard", sans-serif;
+  }
+  .cheer-banner {
+    margin-top: 12px;
+    background: #eff6ff;
+    border-left: 4px solid var(--navy);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 14.5px;
+    color: var(--navy);
+  }
+  .cheer-banner strong { color: var(--navy); }
+  .mission-line {
+    margin-top: 4px;
+    color: #1e3a8a;
+    font-weight: 700;
+  }
+  .hint-bar {
+    padding: 8px 22px;
+    background: #fffbeb;
+    border-bottom: 1px solid #fde68a;
+    font-size: 13px;
+    color: #92400e;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  @media (min-width: 760px) {
+    .grid {
+      grid-template-columns: 1fr 1fr;
     }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      padding: 12px 12px calc(24px + env(safe-area-inset-bottom));
-      background: var(--bg);
-      color: var(--ink);
-      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
-      line-height: 1.62;
-      -webkit-text-size-adjust: 100%;
+    .col-left {
+      border-right: 1px solid var(--line);
     }
-
-    .paper {
-      max-width: 980px;
-      margin: 0 auto;
-      background: var(--paper);
-      border: 2px solid var(--navy);
-      border-radius: 10px;
-      padding: 18px 18px 22px;
-      box-shadow: 0 6px 24px rgba(27, 42, 74, 0.08);
+  }
+  .article {
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--line);
+  }
+  .cat-badge {
+    display: inline-block;
+    background: var(--navy);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+    margin-bottom: 7px;
+  }
+  .article h2 {
+    margin: 0 0 10px;
+    font-size: 19px;
+    line-height: 1.35;
+    color: var(--navy);
+    font-weight: 800;
+  }
+  .article p {
+    margin: 0;
+    font-size: 15.5px;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+  .photo-box {
+    margin: 12px 0 8px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+    background: #f9fafb;
+  }
+  .photo-box img {
+    display: block;
+    width: 100%;
+    max-height: 240px;
+    object-fit: cover;
+  }
+  .photo-box img.contain {
+    object-fit: contain;
+    max-height: 260px;
+    background: #fff;
+  }
+  .caption {
+    padding: 6px 10px;
+    font-size: 12px;
+    color: var(--muted);
+    background: #f9fafb;
+    border-top: 1px solid #f1f5f9;
+  }
+  .mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 13.5px;
+  }
+  .mini-table th, .mini-table td {
+    border: 1px solid #cbd5e1;
+    padding: 6px 8px;
+    text-align: left;
+  }
+  .mini-table th {
+    background: #f1f5f9;
+    color: var(--navy);
+    font-weight: 800;
+  }
+  .dict-word {
+    background: var(--word-bg);
+    border-bottom: 2px dashed var(--word-line);
+    padding: 0 3px;
+    border-radius: 4px;
+    font-weight: 700;
+    color: #92400e;
+    cursor: pointer;
+    display: inline-block;
+  }
+  .dict-word:active { transform: scale(0.97); }
+  .bottom-strip {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 18px 22px;
+    background: #f8fafc;
+  }
+  @media (min-width: 760px) {
+    .bottom-strip {
+      grid-template-columns: 1.25fr 1fr;
     }
-
-    /* 제호(Masthead) */
-    .masthead {
-      border-bottom: 3px double var(--navy);
-      padding-bottom: 10px;
-      margin-bottom: 12px;
-      text-align: center;
-    }
-
-    .masthead-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 6px;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .issue-badge {
-      background: var(--navy);
-      color: #FFFFFF;
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 11px;
-    }
-
-    h1.paper-title {
-      margin: 2px 0 6px;
-      font-family: 'Jua', 'Do Hyeon', 'Pretendard', sans-serif;
-      font-size: clamp(24px, 5vw, 36px);
-      color: var(--navy);
-      letter-spacing: -0.5px;
-      line-height: 1.15;
-    }
-
-    .cheer-box {
-      background: var(--navy-soft);
-      border-left: 4px solid var(--navy);
-      border-radius: 6px;
-      padding: 9px 12px;
-      margin-top: 8px;
-      text-align: left;
-      font-size: 13.5px;
-    }
-
-    .cheer-line {
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 2px;
-    }
-
-    .mission-line {
-      color: var(--ink);
-      font-size: 13px;
-    }
-
-    .mission-tag {
-      display: inline-block;
-      background: var(--navy);
-      color: #FFF;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 4px;
-      margin-right: 5px;
-    }
-
-    /* 2단 신문 그리드 */
-    .columns {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-
-    @media (min-width: 720px) {
-      .columns {
-        grid-template-columns: 1fr 1fr;
-        gap: 20px;
-        position: relative;
-      }
-      .col-left {
-        border-right: 1px solid var(--line);
-        padding-right: 18px;
-      }
-    }
-
-    .article {
-      padding-bottom: 14px;
-      margin-bottom: 14px;
-      border-bottom: 1px dashed var(--line);
-    }
-
-    .article:last-child {
-      border-bottom: none;
-      margin-bottom: 0;
-      padding-bottom: 0;
-    }
-
-    .cat-tag {
-      display: inline-block;
-      background: var(--navy);
-      color: #FFFFFF;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 4px;
-      margin-bottom: 5px;
-    }
-
-    .article h2 {
-      margin: 2px 0 8px;
-      font-family: 'Do Hyeon', 'Jua', 'Pretendard', sans-serif;
-      font-size: 18px;
-      line-height: 1.3;
-      color: var(--navy);
-    }
-
-    .article-img-wrap {
-      margin: 0 0 8px;
-      border-radius: 6px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      background: #F1F5F9;
-    }
-
-    .article-img-wrap img {
-      display: block;
-      width: 100%;
-      max-height: 195px;
-      object-fit: cover;
-    }
-
-    .img-caption {
-      font-size: 11px;
-      color: var(--muted);
-      padding: 4px 8px;
-      background: #F8FAFC;
-      border-top: 1px solid #E2E8F0;
-    }
-
-    .article p {
-      margin: 0 0 7px;
-      font-size: 14.5px;
-      color: var(--ink);
-      word-break: keep-all;
-    }
-
-    /* 미니 사전 단어 버튼 */
-    .dict-word {
-      appearance: none;
-      border: none;
-      background: var(--dict-bg);
-      color: var(--navy);
-      font: inherit;
-      font-weight: 700;
-      padding: 0 4px;
-      border-radius: 4px;
-      border-bottom: 2px solid var(--dict-border);
-      cursor: pointer;
-    }
-
-    .dict-word:active {
-      transform: scale(0.97);
-    }
-
-    /* 표 */
-    table.mini-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 8px;
-      font-size: 12.5px;
-    }
-
-    table.mini-table th {
-      background: var(--navy);
-      color: #FFFFFF;
-      padding: 5px 7px;
-      text-align: left;
-      font-weight: 700;
-    }
-
-    table.mini-table td {
-      padding: 5px 7px;
-      border-bottom: 1px solid var(--line);
-      color: var(--ink);
-    }
-
-    table.mini-table tr:nth-child(even) td {
-      background: #F8FAFC;
-    }
-
-    /* 하단 한자·속담 + 로블록스 코너 */
-    .bottom-section {
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 2px solid var(--navy);
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    @media (min-width: 720px) {
-      .bottom-section {
-        grid-template-columns: 1.2fr 1fr 0.7fr;
-        align-items: stretch;
-      }
-    }
-
-    .corner-box {
-      border: 1.5px solid var(--navy);
-      border-radius: 8px;
-      padding: 11px 12px;
-      background: #F8FAFC;
-    }
-
-    .corner-title {
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--navy);
-      margin-bottom: 5px;
-    }
-
-    .hanja-big {
-      font-family: 'Hahmlet', serif;
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 4px;
-    }
-
-    .hanja-huneum {
-      font-size: 12.5px;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 5px;
-    }
-
-    .corner-desc {
-      font-size: 13px;
-      color: var(--ink);
-      margin: 0;
-    }
-
-    .roblox-box {
-      border: 1.5px dashed var(--accent);
-      border-radius: 8px;
-      padding: 10px;
-      background: #EFF6FF;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .roblox-box img {
-      width: 66px;
-      height: auto;
-      flex-shrink: 0;
-    }
-
-    .roblox-speech {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--navy);
-      line-height: 1.4;
-    }
-
-    /* 미니 사전 모달 */
-    .dict-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.45);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 16px 16px calc(20px + env(safe-area-inset-bottom));
-      z-index: 50;
-    }
-
-    .dict-backdrop.open {
-      display: flex;
-    }
-
-    .dict-sheet {
-      width: 100%;
-      max-width: 460px;
-      background: #FFFFFF;
-      border: 2px solid var(--navy);
-      border-radius: 14px;
-      padding: 16px 18px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
-    }
-
-    .dict-sheet-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-
-    .dict-sheet-word {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--navy);
-    }
-
-    .dict-close {
-      border: none;
-      background: #E2E8F0;
-      color: var(--navy);
-      font-weight: 700;
-      border-radius: 8px;
-      padding: 5px 10px;
-      cursor: pointer;
-    }
-
-    .dict-sheet-meaning {
-      font-size: 14.5px;
-      color: var(--ink);
-      margin: 0 0 12px;
-      line-height: 1.55;
-    }
-
-    .dict-link {
-      display: inline-block;
-      background: var(--navy);
-      color: #FFFFFF;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 8px 12px;
-      border-radius: 8px;
-    }
-
-    .footer-note {
-      margin-top: 12px;
-      text-align: center;
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-
-    /* A4 인쇄 스타일 */
-    @media print {
-      @page { size: A4 portrait; margin: 10mm; }
-      body { background: #FFF; padding: 0; }
-      .paper { border: 1.5px solid var(--navy); box-shadow: none; padding: 10px; }
-      .columns { grid-template-columns: 1fr 1fr; gap: 14px; }
-      .col-left { border-right: 1px solid var(--line); padding-right: 12px; }
-      .bottom-section { grid-template-columns: 1.2fr 1fr 0.7fr; }
-      .dict-backdrop { display: none !important; }
-    }
-  </style>
+  }
+  .box-card {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .box-card h3 {
+    margin: 0 0 8px;
+    font-size: 15.5px;
+    color: var(--navy);
+  }
+  .hanja-big {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .hanja-detail {
+    font-size: 13.5px;
+    color: #1e40af;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .roblox-corner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: linear-gradient(135deg, #eff6ff 0%, #fef9c3 100%);
+    border: 1.5px solid #93c5fd;
+  }
+  .roblox-corner img {
+    width: 82px;
+    height: auto;
+    flex-shrink: 0;
+  }
+  .speech {
+    font-size: 14px;
+    color: var(--navy);
+    font-weight: 600;
+  }
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 99;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    width: 100%;
+    max-width: 460px;
+    background: #fff;
+    border-radius: 16px;
+    padding: 18px 20px calc(18px + env(safe-area-inset-bottom));
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+  }
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .modal-title {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+  .close-btn {
+    border: none;
+    background: #f1f5f9;
+    color: #334155;
+    border-radius: 999px;
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .dict-link {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 8px 12px;
+    background: #03c75a;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+</style>
 </head>
 <body>
-  <main class="paper">
-    <header class="masthead">
-      <div class="masthead-meta">
-        <span class="issue-badge">제2호</span>
-        <span>2026년 12월 13일 일요일</span>
-        <span>만 9살 서윤이 전용</span>
-      </div>
-      <h1 class="paper-title">📰 서윤이의 어린이 일간 신문</h1>
-      <div class="cheer-box">
-        <div class="cheer-line">🌟 오늘의 응원: 서윤아, 포근하고 즐거운 일요일 아침이야! 오늘도 호기심 가득한 하루 보내자!</div>
-        <div class="mission-line"><span class="mission-tag">오늘의 미션</span>기사 속 노란색 단어 3개를 눌러 뜻을 확인하고, 가족에게 오늘의 속담을 들려주세요!</div>
-      </div>
-    </header>
+<div class="paper">
+  <header class="masthead">
+    <div class="meta-row">
+      <span>2026년 12월 14일 월요일 · 제3호</span>
+      <span>초등 어린이를 위한 맞춤 일간 신문</span>
+    </div>
+    <h1 class="paper-title">서윤이의 어린이 일간 신문</h1>
+    <div class="cheer-banner">
+      <div><strong>오늘의 응원:</strong> 서윤아, 새로운 한 주가 시작됐어! 오늘도 웃으면서 힘차게 출발해 보자!</div>
+      <div class="mission-line">오늘의 작은 미션: 뉴스 6개를 읽고 마음에 남는 한 문장을 가족에게 들려주기!</div>
+    </div>
+  </header>
 
-    <div class="columns">
-      <!-- 왼쪽 단 -->
-      <section class="col-left">
-        <article class="article">
-          <span class="cat-tag">시사</span>
-          <h2>케이팝 그룹 TXT, 유엔 연단에서 “아이들 목소리 들어달라”</h2>
-          <div class="article-img-wrap">
-            <img src="news_current.jpg" alt="유엔 총회장에서 연설하는 투모로우바이투게더" />
-            <div class="img-caption">유엔 총회장에서 연설하는 투모로우바이투게더(TXT). (사진=연합뉴스)</div>
-          </div>
-          <p>케이팝 그룹 투모로우바이투게더(TXT)가 미국 뉴욕 유엔본부에서 열린 유니세프 <button class="dict-word" data-word="창립">창립</button> 80주년 기념식 <button class="dict-word" data-word="연단">연단</button>에 올랐어요. 유니세프는 1946년 전쟁에 지친 어린이들을 돕기 위해 만들어진 국제기구예요. 다섯 멤버는 약 5분 동안 영어로 연설하며 아이들의 마음을 돌보는 일이 중요하다고 강조했어요. 멤버 연준은 “도움을 요청하는 것은 약한 게 아니라 용기 있는 행동”이라며 마음 건강에 대한 <button class="dict-word" data-word="편견">편견</button>을 없애자고 말했어요.</p>
-        </article>
+  <div class="hint-bar">
+    노란색 밑줄 단어를 톡 누르면 쉬운 뜻과 국어사전이 열려요!
+  </div>
 
-        <article class="article">
-          <span class="cat-tag">경제</span>
-          <h2>기름값, 리터당 60원 내렸어요… 휘발유 1,724원·경유 1,713원</h2>
-          <div class="article-img-wrap">
-            <img src="chart_export.png" alt="13차 석유 최고가격 인하 비교 그래프" />
-            <div class="img-caption">정부 12차·13차 석유 공급가격 상한 비교 (자료=산업통상부)</div>
-          </div>
-          <p>정부가 12월 12일부터 2주 동안 적용하는 13차 석유 <button class="dict-word" data-word="최고가격">최고가격</button>을 리터당 60원씩 내렸어요. 이에 따라 정유사가 주유소에 넘기는 가격 <button class="dict-word" data-word="상한">상한</button>은 휘발유 1,724원, 경유 1,713원, 등유 1,320원으로 낮아졌어요. 세계 기름값이 조금 내려간 데다 겨울철 난방비와 택배·화물차 부담을 덜어 주기 위한 결정이에요. 주유소에 남아 있던 기름이 먼저 팔린 뒤 며칠 지나면 실제 주유소 가격도 내려갈 거예요.</p>
-        </article>
+  <div class="grid">
+    <div class="col-left">
+      <article class="article">
+        <span class="cat-badge">시사</span>
+        <h2>이재명 대통령, 세계 지도자 모이는 G20 회의 출발</h2>
+        <div class="photo-box">
+          <img src="news_current.jpg" alt="공군 1호기에 올라 인사하는 이재명 대통령 부부">
+          <div class="caption">미국 G20 정상회의로 출발하는 이재명 대통령 부부. (사진=연합뉴스)</div>
+        </div>
+        <p>
+          이재명 대통령이 13일 미국 마이애미에서 열리는 G20 <span class="dict-word" data-word="정상회의">정상회의</span>에 참석하기 위해 출국했어요. 14일과 15일 이틀 동안 세계 여러 나라 지도자들이 모여 경제 성장과 에너지를 함께 의논해요. 이 대통령은 첫날 회의에서 성장 방안을 발표하고, 다음 <span class="dict-word" data-word="의장국">의장국</span> 자리도 넘겨받을 예정이에요. 회의가 끝난 뒤에는 남아메리카의 페루도 방문한답니다.
+        </p>
+      </article>
 
-        <article class="article">
-          <span class="cat-tag">과학</span>
-          <h2>8년 만에 둘로 갈라진 수성 탐사선 ‘베피콜롬보’</h2>
-          <div class="article-img-wrap">
-            <img src="news_science.jpg" alt="수성 궤도선과 탐사선 상상도" />
-            <div class="img-caption">수성 궤도를 도는 탐사선 '베피콜롬보' 상상도. (자료=ESA 제공)</div>
-          </div>
-          <p>유럽과 일본이 함께 만든 수성 탐사선 ‘베피콜롬보’가 12월 10일 수성 상공 8,847km에서 두 대로 성공적으로 갈라졌어요. 2018년 지구를 떠난 뒤 무려 8년 동안 약 100억 km를 한 몸으로 날아 도착한 거예요. 수성 둘레 <button class="dict-word" data-word="궤도">궤도</button>에서 탐사선 2대가 동시에 움직이는 것은 인류 역사상 처음이랍니다. 두 탐사선은 내년 4월부터 수성의 <button class="dict-word" data-word="자기장">자기장</button>과 땅속 광물을 함께 조사할 예정이에요.</p>
-          <table class="mini-table">
-            <thead><tr><th>탐사선 이름</th><th>맡은 임무</th></tr></thead>
-            <tbody>
-              <tr><td>미오 (Mio · 일본)</td><td>수성의 자기장·태양풍 관측 (약 9시간 18분마다 1바퀴)</td></tr>
-              <tr><td>MPO (유럽)</td><td>수성 표면 정밀 지도·광물 조사 (약 2시간 18분마다 1바퀴)</td></tr>
-            </tbody>
-          </table>
-        </article>
-      </section>
+      <article class="article">
+        <span class="cat-badge">경제</span>
+        <h2>물가 오르는 속도 석 달째 꺾여… 채소·김장 물가 안정</h2>
+        <div class="photo-box">
+          <img class="contain" src="chart_export.png" alt="한국 소비자물가 상승률 추이 그래프">
+          <div class="caption">올해 8~11월 소비자물가 상승률 추이 (자료=OECD·농식품부)</div>
+        </div>
+        <p>
+          우리나라의 <span class="dict-word" data-word="소비자물가">소비자물가</span> 상승률이 8월 3.1%에서 11월 2.7%로 석 달 연속 내려갔어요. 특히 먹거리와 <span class="dict-word" data-word="농산물">농산물</span> 가격이 내려가면서 장바구니 부담이 한결 줄었어요. 배추와 무 같은 채소류 가격이 지난해보다 13.4%나 내려갔고, 정부도 김장 할인 행사를 도왔어요. 그래프를 보면 물가가 차근차근 안정되는 모습을 한눈에 볼 수 있어요.
+        </p>
+      </article>
 
-      <!-- 오른쪽 단 -->
-      <section class="col-right">
-        <article class="article">
-          <span class="cat-tag">문화</span>
-          <h2>우주 사진 200만 장을 배운 AI가 그린 우주 전시 개막</h2>
-          <div class="article-img-wrap">
-            <img src="news_culture.jpg" alt="레픽 아나돌 개인전 인피니티 룸 우주" />
-            <div class="img-caption">작품 '인피니티 룸: 우주'를 관람하는 모습. (사진=연합뉴스)</div>
-          </div>
-          <p>미디어 아티스트 레픽 아나돌의 개인전 ‘기계 기억: 우주’가 12일 서울 여의도 퐁피두센터 한화에서 열렸어요. 미국 항공우주국(NASA)이 60여 년 동안 찍은 우주 사진 200만 장 이상을 <button class="dict-word" data-word="인공지능">인공지능</button>이 공부해 새로운 우주 그림을 만들었어요. 6m 높이 화면과 거울로 꾸민 방 안에 서면 마치 우주 한가운데 들어온 기분이 들어요. 관람객이 직접 공을 굴려 사진을 고르면 <button class="dict-word" data-word="가상 공간">가상 공간</button>이 바뀌고, 몸을 움직이면 2,000만 개의 빛 입자가 따라 움직인답니다.</p>
-        </article>
-
-        <article class="article">
-          <span class="cat-tag">역사</span>
-          <h2>3,000년 전 청동기시대 집터 유물, 대전서 처음 한자리에</h2>
-          <div class="article-img-wrap" style="background: #FFFFFF; text-align: center;">
-            <img src="news_history.jpg" alt="대전선사박물관 노은동 청동기시대의 집 특별전 포스터" style="object-fit: contain; max-height: 220px;" />
-            <div class="img-caption">대전선사박물관 특별전 '노은동, 청동기시대의 집' 포스터. (자료=대전시)</div>
-          </div>
-          <p>대전선사박물관이 3,000년 전 옛사람들의 살림살이를 보여 주는 특별전 ‘노은동, 청동기시대의 집’을 내년 5월 30일까지 열어요. 박물관 바로 옆 노은동 <button class="dict-word" data-word="유적">유적</button>에서는 1993년 공사 중에 청동기시대 집자리 14곳이 발견됐어요. 이 땅은 1999년 대전시 <button class="dict-word" data-word="기념물">기념물</button>로 지정되어 원래 자리 그대로 잘 지켜지고 있어요. 당시 사람들이 쓰던 민무늬토기와 반달돌칼, 돌도끼 같은 귀한 유물들이 이번에 처음 한자리에 모였답니다.</p>
-        </article>
-
-        <article class="article">
-          <span class="cat-tag">스포츠</span>
-          <h2>프로농구 정관장 3연승 단독 선두… 5명이 두 자릿수 득점</h2>
-          <div class="article-img-wrap">
-            <img src="news_sports.jpg" alt="12일 열린 프로농구 경기 모습" />
-            <div class="img-caption">12일 열린 프로농구 경기 모습. (사진=KBL 제공)</div>
-          </div>
-          <p>12일 열린 프로농구 경기에서 선두 안양 정관장이 고양 소노를 81대 76으로 이기며 3연승을 달렸어요. 한승희 선수가 3점 슛 4개를 포함해 19점을 넣는 등 선수 5명이 고르게 활약해 15승 5패로 단독 1위를 지켰어요. 같은 날 창원 LG는 울산 현대모비스를 94대 81로 꺾었고, 원주 DB는 2위 서울 삼성을 92대 73으로 눌렀어요. 상위권 팀들의 순위 다툼이 갈수록 흥미진진해지고 있어요.</p>
-          <table class="mini-table">
-            <thead><tr><th>12일 경기</th><th>점수</th><th>승리 팀</th></tr></thead>
-            <tbody>
-              <tr><td>안양 정관장 vs 고양 소노</td><td>81 - 76</td><td>안양 정관장</td></tr>
-              <tr><td>창원 LG vs 울산 현대모비스</td><td>94 - 81</td><td>창원 LG</td></tr>
-              <tr><td>서울 삼성 vs 원주 DB</td><td>73 - 92</td><td>원주 DB</td></tr>
-            </tbody>
-          </table>
-        </article>
-      </section>
+      <article class="article">
+        <span class="cat-badge">과학</span>
+        <h2>소행성 ‘베누’ 흙에서 생명체 핵심 재료 모두 찾았다</h2>
+        <div class="photo-box">
+          <img src="news_science.png" alt="소행성 베누 시료 채취 상상도">
+          <div class="caption">탐사선이 소행성 베누에서 흙을 모으는 상상도. (자료=NASA 제공)</div>
+        </div>
+        <p>
+          미국 항공우주국(NASA)이 <span class="dict-word" data-word="소행성">소행성</span> ‘베누’에서 가져온 흙에서 생명체를 만드는 중요한 인 화합물을 찾아냈어요. 우주 탐사선이 2023년에 지구로 가져온 <span class="dict-word" data-word="시료">시료</span>를 분석했더니 몸속 에너지와 유전자에 꼭 필요한 물질이 나온 거예요. 지구 밖 우주에서 두 물질이 함께 발견된 것은 이번이 처음이에요. 과학자들은 생명의 시작을 푸는 큰 열쇠를 찾았다며 기뻐했어요.
+        </p>
+      </article>
     </div>
 
-    <!-- 하단 코너: 사자성어 + 속담 + 로블록스 캐릭터 -->
-    <section class="bottom-section">
-      <div class="corner-box">
-        <div class="corner-title">📜 오늘의 사자성어</div>
-        <div class="hanja-big">易地思之 (역지사지)</div>
-        <div class="hanja-huneum">易 바꿀 역 · 地 땅 지 · 思 생각할 사 · 之 갈 지</div>
-        <p class="corner-desc">다른 사람의 처지와 입장을 바꾸어 생각해 본다는 뜻이에요. 친구의 마음을 먼저 헤아릴 줄 아는 멋진 어린이가 되어요!</p>
-      </div>
+    <div class="col-right">
+      <article class="article">
+        <span class="cat-badge">문화</span>
+        <h2>500년 나무 그림에 AI 빛 입힌 ‘겨울 트리 축제’ 19일 개막</h2>
+        <div class="photo-box">
+          <img src="news_culture.jpg" alt="김포 애기봉평화생태공원 전경">
+          <div class="caption">크리스마스 빛 축제가 열리는 김포 애기봉평화생태공원. (사진=김포시 제공)</div>
+        </div>
+        <p>
+          경기도 김포 애기봉평화생태공원에서 12월 19일 ‘빅트리 앤 라이트’ 축제가 막을 올려요. 500년 넘게 자란 <span class="dict-word" data-word="보호수">보호수</span>를 그린 작품에 인공지능(AI) 기술을 더해 커다란 크리스마스 미디어 트리로 꾸몄어요. 개막일에는 어린이 대표가 평화 메시지를 읽고, 마술쇼와 캐럴 공연도 펼쳐져요. 27일까지 트리 만들기 체험과 산타 이벤트도 열려요.
+        </p>
+      </article>
 
-      <div class="corner-box">
-        <div class="corner-title">💬 오늘의 속담</div>
-        <div class="hanja-big" style="font-size: 17px;">백지장도 맞들면 낫다</div>
-        <p class="corner-desc">아주 가벼운 종이 한 장도 혼자 드는 것보다 둘이 함께 들면 훨씬 쉽다는 말이에요. 서로 힘을 합치면 어려운 일도 거뜬해요!</p>
-      </div>
+      <article class="article">
+        <span class="cat-badge">역사</span>
+        <h2>유네스코, 태릉 옆 ‘조선왕릉 지키기 평가’ 긍정 검토</h2>
+        <div class="photo-box">
+          <img src="news_history.jpg" alt="태릉 현장을 살피는 전문가들">
+          <div class="caption">전문가들이 조선왕릉인 태릉 주변 현장을 살펴보는 모습. (사진=국가유산청 제공)</div>
+        </div>
+        <p>
+          유네스코가 서울 태릉 옆 부지에 아파트를 짓는 계획이 <span class="dict-word" data-word="세계유산">세계유산</span>인 조선왕릉에 어떤 영향을 주는지 살핀 <span class="dict-word" data-word="영향평가">영향평가</span>에 긍정적인 검토 의견을 보냈어요. 태릉과 강릉은 조선 시대 왕과 왕비의 무덤으로, 2009년 세계유산에 올랐어요. 전문가들이 지난 6월 직접 현장을 둘러본 뒤, 문화유산을 잘 지킬 수 있는지 함께 점검한 거예요. 앞으로도 우리 유산을 지키기 위한 보완이 이어질 거예요.
+        </p>
+      </article>
 
-      <div class="roblox-box">
-        <img src="roblox_noob.png" alt="로블록스 캐릭터" />
-        <div class="roblox-speech">“서윤아! 일요일 신문도 재밌지? 노란 단어를 누르면 미니 사전이 열려!”</div>
-      </div>
-    </section>
-
-    <div class="footer-note">노란색 밑줄 단어를 누르면 뜻과 국어사전 링크를 볼 수 있어요 · 매일 아침 7:30 업데이트</div>
-  </main>
-
-  <!-- 미니 사전 모달 -->
-  <div class="dict-backdrop" id="dictModal" role="dialog" aria-modal="true">
-    <div class="dict-sheet">
-      <div class="dict-sheet-head">
-        <span class="dict-sheet-word" id="dictTitle">단어</span>
-        <button class="dict-close" id="dictClose">닫기</button>
-      </div>
-      <p class="dict-sheet-meaning" id="dictMeaning"></p>
-      <a class="dict-link" id="dictLink" href="https://ko.dict.naver.com" target="_blank" rel="noopener">네이버 국어사전에서 더 보기 →</a>
+      <article class="article">
+        <span class="cat-badge">스포츠</span>
+        <h2>프로배구 대한항공 2연승·정관장 5연패 탈출!</h2>
+        <div class="photo-box">
+          <img src="news_sports.jpg" alt="프로배구 경기 장면">
+          <div class="caption">13일 열린 프로배구 경기 모습. (사진=연합뉴스)</div>
+        </div>
+        <p>
+          13일 열린 프로배구 경기에서 대한항공이 OK저축은행을 세트 점수 3대 0으로 이기며 2연승을 달렸어요. 케트진스키 선수가 혼자 23점을 올리며 공격을 이끌었어요. 여자부에서는 대전 정관장이 강한 서브와 높은 <span class="dict-word" data-word="블로킹">블로킹</span>을 앞세워 GS칼텍스를 3대 1로 꺾고 5연패에서 벗어났어요. 아래 표에서 13일 경기 결과를 한눈에 확인해 보세요!
+        </p>
+        <table class="mini-table">
+          <thead>
+            <tr>
+              <th>13일 경기</th>
+              <th>세트 점수</th>
+              <th>승리 팀</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>대한항공 vs OK저축은행</td>
+              <td>3 - 0</td>
+              <td>대한항공</td>
+            </tr>
+            <tr>
+              <td>정관장 vs GS칼텍스</td>
+              <td>3 - 1</td>
+              <td>정관장</td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
     </div>
   </div>
 
-  <script>
-    const DICT = {
-      "창립": "나라나 회사, 단체 같은 것을 처음으로 만들어 세우는 것을 말해요.",
-      "연단": "여러 사람 앞에서 연설이나 강연을 하기 위해 올라가는 조금 높은 단이에요.",
-      "편견": "충분히 알아보지도 않고 한쪽으로 치우쳐서 잘못 생각하는 고정된 생각이에요.",
-      "최고가격": "물건값이 너무 오르지 않도록 나라에서 정해 놓은 가장 높은 가격 기준이에요.",
-      "상한": "더 이상 올라갈 수 없도록 정해 둔 가장 높은 선이나 한계예요.",
-      "궤도": "행성이나 인공위성, 탐사선 등이 다른 천체의 둘레를 빙글빙글 도는 정해진 길이에요.",
-      "자기장": "자석이나 지구, 행성 주변에 눈에 보이지 않게 뻗어 있는 자석 같은 힘의 공간이에요.",
-      "인공지능": "사람처럼 스스로 배우고 생각하고 판단할 수 있도록 만든 컴퓨터 프로그램(AI)이에요.",
-      "가상 공간": "실제로 만질 수는 없지만 컴퓨터 화면이나 기술로 진짜처럼 만들어 낸 공간이에요.",
-      "유적": "옛날 사람들이 살면서 남긴 집터나 무덤, 성벽 같은 흔적들이 남아 있는 곳이에요.",
-      "기념물": "역사적이나 학술적으로 가치가 커서 오래오래 아끼고 보존하도록 지정한 문화유산이에요."
-    };
+  <section class="bottom-strip">
+    <div class="box-card">
+      <h3>오늘의 사자성어 & 속담</h3>
+      <div class="hanja-big">有備無患 (유비무환)</div>
+      <div class="hanja-detail">有 있을 유 · 備 갖출 비 · 無 없을 무 · 患 근심 환</div>
+      <div style="font-size:14px;margin-bottom:10px;">미리 준비가 잘 되어 있으면 나중에 걱정할 일이 없다는 뜻이에요.</div>
+      <div style="border-top:1px dashed #cbd5e1;padding-top:10px;font-size:14px;">
+        <strong>오늘의 속담 — 작은 고추가 맵다:</strong> 겉보기엔 작아 보여도 알차고 야무진 힘을 가졌다는 말이에요.
+      </div>
+    </div>
 
-    const modal = document.getElementById('dictModal');
-    const titleEl = document.getElementById('dictTitle');
-    const meaningEl = document.getElementById('dictMeaning');
-    const linkEl = document.getElementById('dictLink');
-    const closeBtn = document.getElementById('dictClose');
+    <div class="box-card roblox-corner">
+      <img src="roblox_noob.png" alt="로블록스 친구">
+      <div class="speech">
+        “서윤아! 월요일 아침 신문도 완벽하게 읽었네! 모르는 단어는 꼭 톡 눌러서 뜻도 보고 가자!”
+      </div>
+    </div>
+  </section>
+</div>
 
-    document.querySelectorAll('.dict-word').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const w = btn.dataset.word;
-        titleEl.textContent = "📖 " + w;
-        meaningEl.textContent = DICT[w] || "";
-        linkEl.href = "https://ko.dict.naver.com/#/search?query=" + encodeURIComponent(w);
-        modal.classList.add('open');
-      });
-    });
+<div class="modal-backdrop" id="dictModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title" id="modalWord">단어</div>
+      <button class="close-btn" id="closeModal">✕</button>
+    </div>
+    <div id="modalDesc" style="font-size:15px;color:#1f2937;line-height:1.6;"></div>
+    <a class="dict-link" id="modalLink" href="https://ko.dict.naver.com/" target="_blank" rel="noopener noreferrer">네이버 국어사전에서 더 보기</a>
+  </div>
+</div>
 
-    closeBtn.addEventListener('click', () => modal.classList.remove('open'));
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) modal.classList.remove('open');
-    });
-  </script>
+<script>
+const DICT = {
+  "정상회의": "여러 나라의 대통령이나 총리 같은 최고 대표들이 모여 중요한 일을 의논하는 회의예요.",
+  "의장국": "국제 회의를 대표해 이끌고 순서를 진행하는 맡은 나라예요.",
+  "소비자물가": "우리가 평소 마트나 가게에서 사는 물건과 서비스의 평균 가격 수준이에요.",
+  "농산물": "농사를 지어서 얻는 채소, 과일, 쌀 같은 먹거리예요.",
+  "소행성": "태양 둘레를 도는 크기가 아주 작은 암석 천체예요.",
+  "시료": "과학 실험이나 연구를 위해 아주 조금 채취해 모은 물질이에요.",
+  "보호수": "나이가 많고 귀해서 나라나 고장이 특별히 아끼고 지키는 나무예요.",
+  "세계유산": "온 인류가 함께 아끼고 지키기로 유네스코가 정한 소중한 문화·자연유산이에요.",
+  "영향평가": "새 건물을 짓기 전에 주변 환경이나 문화유산에 어떤 영향을 주는지 미리 살피는 조사예요.",
+  "블로킹": "배구에서 상대편이 공격해 넘기는 공을 네트 앞에서 높이 뛰어 손으로 막아내는 기술이에요."
+};
+
+const modal = document.getElementById("dictModal");
+const modalWord = document.getElementById("modalWord");
+const modalDesc = document.getElementById("modalDesc");
+const modalLink = document.getElementById("modalLink");
+
+document.querySelectorAll(".dict-word").forEach(el => {
+  el.addEventListener("click", () => {
+    const w = el.dataset.word;
+    modalWord.textContent = w;
+    modalDesc.textContent = DICT[w] || "국어사전에서 뜻을 확인해 보세요!";
+    modalLink.href = "https://ko.dict.naver.com/#/search?query=" + encodeURIComponent(w);
+    modal.classList.add("open");
+  });
+});
+
+document.getElementById("closeModal").addEventListener("click", () => modal.classList.remove("open"));
+modal.addEventListener("click", (e) => {
+  if (e.target === modal) modal.classList.remove("open");
+});
+</script>
 </body>
 </html>
