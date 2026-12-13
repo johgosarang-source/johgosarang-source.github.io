@@ -2585,13 +2585,15 @@ function renderParentEvents() {
     row.className = "wish-item";
     row.innerHTML = `
       <div style="min-width:0;flex:1;">
-        <div style="font-weight:700;"></div>
-        <div style="font-size:11px;color:var(--text-muted);"></div>
+        <div class="pe-text" style="font-weight:700;"></div>
+        <div class="pe-time" style="font-size:11px;color:var(--text-muted);"></div>
       </div>
       <button type="button" class="todo-del parent-only" title="삭제">✕</button>
     `;
-    row.querySelector("div > div:first-child").textContent = item.text;
-    row.querySelector("div > div:last-child").textContent = item.time;
+    const peText = row.querySelector(".pe-text");
+    const peTime = row.querySelector(".pe-time");
+    if (peText) peText.textContent = item.text;
+    if (peTime) peTime.textContent = item.time;
     row.querySelector(".todo-del").addEventListener("click", () => deleteParentEvent(item.id));
     wrap.appendChild(row);
   });
