@@ -738,6 +738,74 @@
     font-weight: 600;
   }
   .song-link:active { opacity: 0.8; }
+  .parent-lock-btn {
+    border: 1px solid rgba(255,255,255,0.35);
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+  .parent-lock-btn.unlocked {
+    background: #10b981;
+    border-color: #059669;
+    color: #fff;
+  }
+  .pin-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .pin-modal.show { display: flex; }
+  .pin-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px 20px;
+    max-width: 320px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 12px 36px rgba(0,0,0,0.4);
+    color: var(--text);
+  }
+  .pin-input {
+    width: 160px;
+    text-align: center;
+    font-size: 28px;
+    letter-spacing: 10px;
+    padding: 10px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    margin: 8px auto 0;
+    display: block;
+  }
+  .pin-input.wrong {
+    border-color: #ef4444;
+    animation: shake 0.3s;
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+  body:not(.parent-mode) .parent-only {
+    display: none !important;
+  }
   .day-tag {
     font-size: 11px;
     font-weight: 700;
@@ -806,7 +874,10 @@
     <div class="hero-left">
       <img src="roblox_noob.png" alt="로블록스 캐릭터" class="hero-avatar">
       <div>
-        <h1 class="hero-title">키즈 패드 스마트 대시보드</h1>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <h1 class="hero-title">키즈 패드 스마트 대시보드</h1>
+          <button type="button" class="parent-lock-btn" id="parentLockBtn" onclick="toggleParentMode()">🔒 엄마 모드</button>
+        </div>
         <div class="hero-sub" id="heroGreeting">☀️ 오늘도 씩씩하게 등원·등교 완료하자!</div>
       </div>
     </div>
@@ -868,7 +939,7 @@
         <ul class="todo-list" id="dash-seoyoon-todos"></ul>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px;">
           <button class="btn ghost sm" onclick="switchTab('seoyoon')">서윤 퀴즈·스티커판 가기 →</button>
-          <button class="btn gold sm" onclick="giveBonus('seoyoon')">⭐ 칭찬 스티커 +1</button>
+          <button class="btn gold sm parent-only" onclick="giveBonus('seoyoon')">⭐ 칭찬 스티커 +1</button>
         </div>
       </div>
 
@@ -878,7 +949,7 @@
           <div>
             <div class="kid-banner-name">
               <span id="dash-kid2-title">🧒 서하 (6세)</span>
-              <button onclick="toggleNameEdit()" style="border:none;background:rgba(255,255,255,0.2);color:#fff;border-radius:6px;padding:2px 7px;font-size:11px;cursor:pointer;">이름 수정</button>
+              <button class="parent-only" onclick="toggleNameEdit()" style="border:none;background:rgba(255,255,255,0.2);color:#fff;border-radius:6px;padding:2px 7px;font-size:11px;cursor:pointer;">이름 수정</button>
             </div>
             <div class="kid-banner-lv" id="dash-kid2-lv">Lv.1 뉴비 블로커</div>
           </div>
@@ -903,7 +974,7 @@
         <ul class="todo-list" id="dash-kid2-todos"></ul>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px;">
           <button class="btn ghost sm" onclick="switchTab('kid2')">서하 놀이·스티커판 가기 →</button>
-          <button class="btn gold sm" onclick="giveBonus('kid2')">⭐ 칭찬 스티커 +1</button>
+          <button class="btn gold sm parent-only" onclick="giveBonus('kid2')">⭐ 칭찬 스티커 +1</button>
         </div>
       </div>
     </div>
@@ -948,11 +1019,11 @@
         </div>
         <div class="day-bar" id="sy-day-filter"></div>
         <ul class="todo-list" id="sy-todo-list"></ul>
-        <div class="add-todo-row">
+        <div class="add-todo-row parent-only">
           <input type="text" class="input-box" id="sy-todo-input" placeholder="새 과제 입력 (예: 한자 6급 복습)">
           <button class="btn purple" onclick="addTodo('seoyoon')">추가</button>
         </div>
-        <div class="day-pick-row" id="sy-day-pick"></div>
+        <div class="day-pick-row parent-only" id="sy-day-pick"></div>
       </div>
     </div>
 
@@ -1015,11 +1086,11 @@
         </div>
         <div class="day-bar" id="k2-day-filter"></div>
         <ul class="todo-list" id="k2-todo-list"></ul>
-        <div class="add-todo-row">
+        <div class="add-todo-row parent-only">
           <input type="text" class="input-box" id="k2-todo-input" placeholder="새 과제 입력 (예: 알파벳 J~M 쓰기)">
           <button class="btn green" onclick="addTodo('kid2')">추가</button>
         </div>
-        <div class="day-pick-row" id="k2-day-pick"></div>
+        <div class="day-pick-row parent-only" id="k2-day-pick"></div>
       </div>
     </div>
 
@@ -1581,8 +1652,15 @@ function renderAll() {
   renderDayControls("kid2");
   renderTodoList("dash-seoyoon-todos", "seoyoon", false, "today");
   renderTodoList("dash-kid2-todos", "kid2", false, "today");
-  renderTodoList("sy-todo-list", "seoyoon", true, todoFilter.seoyoon);
-  renderTodoList("k2-todo-list", "kid2", true, todoFilter.kid2);
+  renderTodoList("sy-todo-list", "seoyoon", isParentMode, todoFilter.seoyoon);
+  renderTodoList("k2-todo-list", "kid2", isParentMode, todoFilter.kid2);
+
+  document.body.classList.toggle("parent-mode", isParentMode);
+  const lockBtn = document.getElementById("parentLockBtn");
+  if (lockBtn) {
+    lockBtn.className = `parent-lock-btn ${isParentMode ? "unlocked" : ""}`;
+    lockBtn.textContent = isParentMode ? "🔓 엄마 모드 (잠그기)" : "🔒 엄마 모드";
+  }
 
   renderLevelBoard("sy", "seoyoon");
   renderLevelBoard("k2", "kid2");
@@ -1909,10 +1987,76 @@ setInterval(updateWeather, 10 * 60 * 1000);
   }
 });
 
+// 엄마 모드 PIN 잠금 로직 (0519)
+const PARENT_PIN = "0519";
+let isParentMode = false;
+
+function toggleParentMode() {
+  if (isParentMode) {
+    isParentMode = false;
+    showToast("🔒 아이들 모드로 잠겼어요!");
+    renderAll();
+  } else {
+    openPinModal();
+  }
+}
+
+function openPinModal() {
+  const modal = document.getElementById("pinModal");
+  const inp = document.getElementById("pinInput");
+  inp.value = "";
+  inp.classList.remove("wrong");
+  modal.classList.add("show");
+  setTimeout(() => inp.focus(), 120);
+}
+
+function closePinModal() {
+  document.getElementById("pinModal").classList.remove("show");
+}
+
+function verifyPin() {
+  const inp = document.getElementById("pinInput");
+  if (inp.value === PARENT_PIN) {
+    isParentMode = true;
+    closePinModal();
+    showToast("🔓 엄마 모드 해제! 과제를 추가·수정할 수 있어요");
+    renderAll();
+  } else {
+    inp.value = "";
+    inp.classList.add("wrong");
+    setTimeout(() => inp.classList.remove("wrong"), 500);
+    showToast("❌ 비밀번호가 틀렸어요!");
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const pinInp = document.getElementById("pinInput");
+  if (pinInp) {
+    pinInp.addEventListener("input", (e) => {
+      if (e.target.value.length === 4) verifyPin();
+    });
+    pinInp.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") verifyPin();
+    });
+  }
+});
+
 // Init
 renderAll();
 startQuiz("seoyoon", "all");
 startQuiz("kid2", "all");
 </script>
+<div class="pin-modal" id="pinModal">
+  <div class="pin-box">
+    <div style="font-size:32px;margin-bottom:6px;">🔒</div>
+    <div style="font-family:'Do Hyeon',sans-serif;font-size:21px;margin-bottom:4px;">엄마 모드 비밀번호</div>
+    <div style="font-size:12.5px;color:var(--text-muted);margin-bottom:12px;">비밀번호 4자리를 입력해 주세요</div>
+    <input type="password" id="pinInput" maxlength="4" pattern="[0-9]*" inputmode="numeric" class="pin-input" placeholder="••••">
+    <div style="display:flex;gap:8px;margin-top:16px;justify-content:center;">
+      <button type="button" class="btn ghost sm" onclick="closePinModal()">취소</button>
+      <button type="button" class="btn purple sm" onclick="verifyPin()">확인</button>
+    </div>
+  </div>
+</div>
 </body>
 </html>
