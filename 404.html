@@ -1970,34 +1970,34 @@ function renderDailyNews() {
 
 // ================= QUIZ BANKS =================
 const SY_BANK = [
-  // 한자 (한국어문회 6급 수준 배정한자 & 한자어)
-  { subj: "hanja", q: "[한자 6급] '國(나라 국)'과 반대되거나 짝을 이루는 '외국(外國)'에서 '外'의 훈음은?", opts: ["바깥 외", "안 내", "가운데 중"], a: 0, exp: "外(바깥 외) + 國(나라 국) = 우리나라 밖의 나라, 외국!" },
-  { subj: "hanja", q: "[한자 6급] '正(바를 정)'이 들어간 올바른 한자어는?", opts: ["정직(正直)", "방학(放學)", "자연(自然)"], a: 0, exp: "正(바를 정) + 直(곧을 직) = 마음이 바르고 곧은 '정직'이에요!" },
-  { subj: "hanja", q: "[한자 6급] '春·夏·秋·冬' 중 '가을'을 뜻하는 한자는?", opts: ["春", "夏", "秋"], a: 2, exp: "春(봄 춘), 夏(여름 하), 秋(가을 추), 冬(겨울 동)!" },
-  { subj: "hanja", q: "[한자 6급] '先(먼저 선)'과 반대되는 뜻을 가진 6급 한자는?", opts: ["後(뒤 후)", "前(앞 전)", "同(한가지 동)"], a: 0, exp: "먼저(先)의 반대는 뒤(後)! '선후(先後)'라고 해요." },
-  { subj: "hanja", q: "[한자 6급] '左(왼 좌)'의 반대 방향을 뜻하는 한자는?", opts: ["東(동녘 동)", "右(오른 우)", "南(남녘 남)"], a: 1, exp: "왼쪽(左)과 오른쪽(右)을 합쳐 '좌우(左右)'라고 해요!" },
-  { subj: "hanja", q: "[한자 6급] '明(밝을 명)'의 훈음으로 알맞은 것은?", opts: ["어두울 암", "밝을 명", "맑을 청"], a: 1, exp: "해(日)와 달(月)이 만나 밝다는 뜻의 '밝을 명(明)'이에요." },
-  { subj: "hanja", q: "[한자 6급] '交通(교통)'이나 '출입(出入)'에서 '出'과 반대되는 한자는?", opts: ["入(들 입)", "立(설 립)", "來(올 래)"], a: 0, exp: "나갈 출(出)의 반대는 들어갈 입(入)이에요!" },
-  { subj: "hanja", q: "[한자 6급] '語(말씀 어)'가 들어간 단어 '國語(국어)'의 뜻은?", opts: ["나라의 역사", "나라의 말", "나라의 지도"], a: 1, exp: "國(나라 국) + 語(말씀 어) = 우리나라의 말, 국어!" },
-  { subj: "hanja", q: "[한자 6급] '電(번개 전)'이 쓰이는 낱말로 알맞은 것은?", opts: ["전화(電話)", "학교(學校)", "산천(山川)"], a: 0, exp: "전기·번개 전(電)은 전화(電話), 전기(電氣)에 쓰여요." },
-  { subj: "hanja", q: "[한자 6급] '休(쉴 휴)'의 모양은 어떤 모습에서 나왔을까요?", opts: ["사람(亻)이 나무(木)에 기대어 쉬는 모습", "불(火)이 타오르는 모습", "물(水)이 흐르는 모습"], a: 0, exp: "사람 인(亻) + 나무 목(木) = 나무 그늘에서 쉬다, '쉴 휴(休)'!" },
-  { subj: "hanja", q: "[한자 6급] '重(무거울 중)'이 들어간 '체중(體重)'은 무엇일까요?", opts: ["몸의 키", "몸의 무게", "몸의 온도"], a: 1, exp: "體(몸 체) + 重(무거울 중) = 몸무게!" },
-  { subj: "hanja", q: "[한자 6급] '育(기를 육)'이 들어간 '교육(敎育)'의 뜻은?", opts: ["가르치고 기름", "놀고 쉼", "읽고 씀"], a: 0, exp: "가르칠 교(敎) + 기를 육(育) = 교육!" },
-  { subj: "hanja", q: "[한자 6급] '海(바다 해)'와 '山(뫼 산)'이 들어간 '해산물'은 어디에서 날까요?", opts: ["산에서만", "바다에서", "하늘에서"], a: 1, exp: "海(바다 해) + 産(낳을 산) + 物(물건 물) = 바다에서 나는 먹을거리!" },
-  { subj: "hanja", q: "[한자 6급] '安(편안 안)'과 '全(온전 전)'이 만나면 무슨 단어가 될까요?", opts: ["안전(安全)", "안녕(安寧)", "안심(安心)"], a: 0, exp: "편안 안(安) + 온전할 전(全) = 다치지 않고 무사한 '안전'!" },
-  { subj: "hanja", q: "[한자 6급] '温故知新(온고지신)'에서 '新'의 훈음은?", opts: ["옛 고", "알 지", "새 신"], a: 2, exp: "새 신(新)! 옛것을 익혀 새것을 안다는 뜻이에요." },
-  { subj: "hanja", q: "[한자 6급] '易地思之(역지사지)'는 어떤 마음가짐일까요?", opts: ["포기하지 않는 마음", "상대방 입장에서 생각해 보기", "시간을 아끼기"], a: 1, exp: "처지를 바꾸어(易地) 생각해 본다(思之)는 뜻이에요." },
+  // 한자 (한국어문회 6급 수준 — 문제에 음·뜻 힌트 없이 한자만 제시!)
+  { subj: "hanja", q: "[한자 6급] 다음 한자의 훈음으로 알맞은 것은?\n\n【 外 】", opts: ["바깥 외", "안 내", "가운데 중"], a: 0, exp: "外(바깥 외)! '외국(外國)' 할 때 쓰여요." },
+  { subj: "hanja", q: "[한자 6급] 다음 한자의 훈음으로 알맞은 것은?\n\n【 正 】", opts: ["바를 정", "어두울 암", "높을 고"], a: 0, exp: "正(바를 정)! 마음이 바르고 곧다는 '정직(正直)'에 쓰여요." },
+  { subj: "hanja", q: "[한자 6급] 사계절 중 '가을'을 뜻하는 한자는?", opts: ["春", "夏", "秋"], a: 2, exp: "春(봄 춘), 夏(여름 하), 秋(가을 추), 冬(겨울 동)!" },
+  { subj: "hanja", q: "[한자 6급] '先'과 반대되는 뜻을 가진 한자는?", opts: ["後", "同", "中"], a: 0, exp: "先(먼저 선)의 반대는 後(뒤 후)! '선후(先後)'라고 해요." },
+  { subj: "hanja", q: "[한자 6급] '左'의 반대 방향을 뜻하는 한자는?", opts: ["東", "右", "南"], a: 1, exp: "左(왼 좌)의 반대는 右(오른 우)! 합쳐서 '좌우(左右)'!" },
+  { subj: "hanja", q: "[한자 6급] 다음 한자의 훈음으로 알맞은 것은?\n\n【 明 】", opts: ["어두울 암", "밝을 명", "맑을 청"], a: 1, exp: "해(日)와 달(月)이 만나 밝다는 뜻의 '밝을 명(明)'이에요." },
+  { subj: "hanja", q: "[한자 6급] '出'과 반대되는 뜻을 가진 한자는?", opts: ["入", "立", "來"], a: 0, exp: "나갈 출(出)의 반대는 들어갈 입(入)이에요! '출입(出入)'" },
+  { subj: "hanja", q: "[한자 6급] 다음 한자의 훈음으로 알맞은 것은?\n\n【 語 】", opts: ["글월 문", "말씀 어", "배울 학"], a: 1, exp: "語(말씀 어)! '국어(國語)', '영어(英語)'에 쓰여요." },
+  { subj: "hanja", q: "[한자 6급] 다음 한자의 훈음으로 알맞은 것은?\n\n【 電 】", opts: ["번개 전", "비 우", "구름 운"], a: 0, exp: "電(번개 전)은 전화(電話), 전기(電氣)에 쓰여요." },
+  { subj: "hanja", q: "[한자 6급] 다음 한자의 훈음으로 알맞은 것은?\n\n【 休 】", opts: ["일할 노", "쉴 휴", "갈 거"], a: 1, exp: "사람(亻)이 나무(木)에 기대어 쉬는 모습에서 나온 '쉴 휴(休)'!" },
+  { subj: "hanja", q: "[한자 6급] 다음 한자의 훈음으로 알맞은 것은?\n\n【 重 】", opts: ["가벼울 경", "무거울 중", "클 대"], a: 1, exp: "重(무거울 중)! '체중(體重)' 할 때 쓰여요." },
+  { subj: "hanja", q: "[한자 6급] 다음 한자의 훈음으로 알맞은 것은?\n\n【 育 】", opts: ["기를 육", "가르칠 교", "읽을 독"], a: 0, exp: "育(기를 육)! 가르칠 교(敎)와 합쳐 '교육(敎育)'이 돼요." },
+  { subj: "hanja", q: "[한자 6급] 다음 한자의 훈음으로 알맞은 것은?\n\n【 海 】", opts: ["강 강", "바다 해", "뫼 산"], a: 1, exp: "海(바다 해)! '해수욕장', '해산물'에 쓰여요." },
+  { subj: "hanja", q: "[한자 6급] '安全'에서 앞 글자 '安'의 훈음은?", opts: ["편안 안", "높을 고", "새 신"], a: 0, exp: "편안 안(安) + 온전할 전(全) = 다치지 않고 무사한 '안전'!" },
+  { subj: "hanja", q: "[한자 6급] '溫故知新'에서 마지막 글자 '新'의 훈음은?", opts: ["옛 고", "알 지", "새 신"], a: 2, exp: "새 신(新)! 옛것을 익혀 새것을 안다는 뜻이에요." },
+  { subj: "hanja", q: "[한자 6급] 다음 한자의 훈음으로 알맞은 것은?\n\n【 強 】", opts: ["약할 약", "강할 강", "빠를 속"], a: 1, exp: "強(강할 강)! 튼튼하고 힘이 세다는 뜻이에요." },
 
-  // 영어 (초등 3~4학년 실전)
-  { subj: "eng", q: "'나는 1월에 여행할 거야'를 영어로 바르게 쓰면?", opts: ["We are going to trip in January.", "We are going to travel in January.", "We are going travel in January."], a: 1, exp: "going to 뒤에는 동사원형 travel이 와야 해요!" },
-  { subj: "eng", q: "호텔에서 '짐을 여기에 맡길 수 있나요?'는?", opts: ["Can I leave my bags here?", "What time is breakfast?", "I have a reservation."], a: 0, exp: "leave my bags here = 내 가방들을 여기에 두다(맡기다)!" },
-  { subj: "eng", q: "'늦은 체크아웃 되나요?'를 영어로 하면?", opts: ["Can I get a late check-out?", "Can I check in early?", "Where is the elevator?"], a: 0, exp: "late check-out = 늦은 체크아웃!" },
-  { subj: "eng", q: "'나는 빵을 먹고 싶어'에서 '먹고 싶다'는?", opts: ["I want bread.", "I want to eat bread.", "I want eating bread."], a: 1, exp: "'~하고 싶다'는 want to + 동사원형(eat)을 써요!" },
+  // 영어 (초등 3~4학년 눈높이 기초 생활 영어)
   { subj: "eng", q: "다음 중 '도서관'을 뜻하는 영어 단어는?", opts: ["Library", "Hospital", "Bakery"], a: 0, exp: "Library는 도서관, Hospital은 병원, Bakery는 빵집이에요." },
-  { subj: "eng", q: "'오늘 날씨 어때?'를 영어로 묻는 말은?", opts: ["What time is it?", "How is the weather today?", "How old are you?"], a: 1, exp: "How is the weather today? = 오늘 날씨 어때?" },
-  { subj: "eng", q: "'서두르지 마!'를 영어로 말하면?", opts: ["Don't worry!", "Don't hurry!", "Be quiet!"], a: 1, exp: "hurry가 '서두르다', Don't hurry는 '서두르지 마!'예요." },
-  { subj: "eng", q: "'I am proud of you.'는 무슨 뜻일까요?", opts: ["네가 자랑스러워.", "너를 기다릴게.", "네가 보고 싶어."], a: 0, exp: "proud of ~ = ~를 자랑스러워하는!" },
+  { subj: "eng", q: "아침에 일어나서 건네는 인사로 알맞은 것은?", opts: ["Good morning!", "Good night!", "See you!"], a: 0, exp: "아침 인사는 Good morning! 밤 인사는 Good night!" },
+  { subj: "eng", q: "'오늘 날씨 어때?'를 영어로 묻는 말은?", opts: ["What time is it?", "How is the weather?", "How old are you?"], a: 1, exp: "How is the weather? = 오늘 날씨 어때?" },
+  { subj: "eng", q: "'나는 사과를 좋아해'를 영어로 바르게 말하면?", opts: ["I like apples.", "I have apples.", "I am apples."], a: 0, exp: "like는 '~를 좋아하다'예요! I like apples." },
+  { subj: "eng", q: "'고마워요!'에 대한 대답으로 '천만에요'는?", opts: ["I'm sorry.", "You're welcome.", "Excuse me."], a: 1, exp: "Thank you! → You're welcome!(천만에요!)" },
+  { subj: "eng", q: "다음 중 '친구'를 뜻하는 영어 단어는?", opts: ["Teacher", "Friend", "Family"], a: 1, exp: "Friend = 친구, Teacher = 선생님, Family = 가족!" },
   { subj: "eng", q: "'내일 봐!'를 영어로 가장 자연스럽게 말하면?", opts: ["See you yesterday!", "See you tomorrow!", "Nice to meet you!"], a: 1, exp: "tomorrow는 내일! See you tomorrow!" },
+  { subj: "eng", q: "'지금 몇 시예요?'를 영어로 하면?", opts: ["What time is it?", "What day is it?", "Where are you?"], a: 0, exp: "What time is it? = 지금 몇 시예요?" },
+  { subj: "eng", q: "다음 중 '아침 식사'를 뜻하는 단어는?", opts: ["Breakfast", "Lunch", "Dinner"], a: 0, exp: "Breakfast(아침), Lunch(점심), Dinner(저녁)!" },
   { subj: "eng", q: "다음 중 과일이 아닌 단어는?", opts: ["Grape", "Peach", "Carrot"], a: 2, exp: "Carrot(당근)은 채소예요!" },
 
   // 상식·과학
@@ -2102,13 +2102,18 @@ function renderQuiz(kid) {
       <span>문제 ${st.idx + 1} / ${st.list.length}</span>
       <span>맞힌 개수: ${st.score}</span>
     </div>
-    <p class="quiz-q ${isKid2 ? "big" : ""}">${item.q}</p>
+    <p class="quiz-q ${isKid2 ? "big" : ""}" style="white-space:pre-line;">${item.q}</p>
     <div class="quiz-options ${isKid2 ? "cols-3" : ""}" id="${kid}-opts"></div>
     <div class="quiz-feedback" id="${kid}-fb"></div>
-    <div style="margin-top:12px;text-align:right;display:none;" id="${kid}-next-wrap">
-      <button class="btn ${isKid2 ? 'green' : 'purple'}" onclick="nextQuiz('${kid}')">${st.idx + 1 === st.list.length ? "결과 보기 🏆" : "다음 문제 →"}</button>
+    <div style="margin-top:12px;text-align:right;display:none;position:relative;z-index:10;" id="${kid}-next-wrap">
+      <button type="button" class="btn ${isKid2 ? 'green' : 'purple'}" id="${kid}-next-btn">${st.idx + 1 === st.list.length ? "결과 보기 🏆" : "다음 문제 →"}</button>
     </div>
   `;
+
+  const nextBtn = document.getElementById(`${kid}-next-btn`);
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => nextQuiz(kid));
+  }
 
   const optsWrap = document.getElementById(`${kid}-opts`);
   item.opts.forEach((optText, i) => {
