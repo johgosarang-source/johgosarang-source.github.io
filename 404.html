@@ -133,24 +133,30 @@
     max-width: 1040px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 6px;
-    padding: 8px 12px;
+    padding: 8px 10px;
   }
   .nav-btn {
     border: none;
     background: transparent;
     color: var(--text-muted);
     font-family: 'Jua', 'Pretendard', sans-serif;
-    font-size: 15px;
-    padding: 10px 6px;
+    font-size: 14px;
+    padding: 10px 3px;
     border-radius: 12px;
     cursor: pointer;
     transition: all 0.15s ease;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 5px;
+    gap: 4px;
+    white-space: nowrap;
+    min-width: 0;
+  }
+  @media (max-width: 400px) {
+    .nav-tabs { gap: 4px; padding: 7px 6px; }
+    .nav-btn { font-size: 12px; padding: 9px 1px; gap: 2px; letter-spacing: -0.4px; }
   }
   .nav-btn.active {
     background: var(--accent-blue);
@@ -164,6 +170,43 @@
   .nav-btn.active.kid2 {
     background: #059669;
     box-shadow: 0 3px 0 #047857;
+  }
+  .nav-btn.active.news {
+    background: #b45309;
+    box-shadow: 0 3px 0 #7c2d12;
+  }
+
+  /* 일간 신문 패널 */
+  .news-frame {
+    width: 100%;
+    height: 78vh;
+    border: none;
+    border-radius: 14px;
+    background: #fff;
+    display: block;
+  }
+  .news-head-actions {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .news-fallback {
+    display: none;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--text-muted);
+    background: var(--surface-2);
+    border: 1px dashed var(--border);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .news-fallback.show { display: block; }
+  .news-fallback a, .news-fallback .fake-link {
+    color: var(--accent-blue);
+    font-weight: 700;
+    text-decoration: underline;
   }
 
   /* Main Container */
@@ -636,6 +679,7 @@
     <button class="nav-btn active" data-tab="dash">📊 대시보드</button>
     <button class="nav-btn seoyoon" data-tab="seoyoon">👧 서윤 (10세)</button>
     <button class="nav-btn kid2" data-tab="kid2" id="navKid2Btn">🧒 서하 (6세)</button>
+    <button class="nav-btn news" data-tab="news">📰 일간 신문</button>
   </div>
 </nav>
 
@@ -749,8 +793,9 @@
       </div>
       <div id="sy-news-box" style="font-size:13.5px;line-height:1.55;"></div>
       <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <button class="btn purple sm" onclick="switchTab('news')">📰 신문 전체 보기 →</button>
         <a class="prompt-link" href="prompt:오늘자 서윤이 어린이 일간 신문 열어줘">📰 신문 전체·인쇄물 보기 요청</a>
-        <span style="font-size:12px;color:var(--text-muted);">* 신문 앱은 상단/하단 탭 목록에서도 바로 열 수 있어요</span>
+        <span style="font-size:12px;color:var(--text-muted);">* 신문 앱은 위쪽 '📰 일간 신문' 탭에서도 바로 열 수 있어요</span>
       </div>
     </div>
 
@@ -858,6 +903,25 @@
           <span>👣 Seven Steps (1~7 숫자 송)</span>
           <span>▶</span>
         </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 일간 신문 탭 -->
+  <section class="tab-panel" id="tab-news">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">📰 서윤이의 어린이 일간 신문</h2>
+        <div class="news-head-actions">
+          <span class="badge" id="news-issue-badge">제2호 · 12/13</span>
+          <a class="btn ghost sm" id="newsOpenBtn" href="news/index.html" target="_blank" rel="noopener">새 창으로 크게 보기 ↗</a>
+        </div>
+      </div>
+      <iframe class="news-frame" id="newsFrame" title="서윤이의 어린이 일간 신문" src="about:blank"></iframe>
+      <div class="news-fallback" id="newsFallback">
+        <div style="font-size:16px;font-weight:700;color:var(--text);margin-bottom:6px;">📰 신문은 피클 앱에서 열 수 있어요</div>
+        지금 보고 있는 화면에는 신문 파일이 함께 들어 있지 않아요.<br>
+        소소에게 <a class="fake-link" href="prompt:오늘자 서윤이 어린이 일간 신문 보여줘">“오늘자 서윤이 어린이 일간 신문 보여줘”</a>라고 말하면 오늘 신문을 바로 열어 드려요.
       </div>
     </div>
   </section>
@@ -974,10 +1038,59 @@ function switchTab(name) {
   document.querySelectorAll(".tab-panel").forEach(p => {
     p.classList.toggle("active", p.id === `tab-${name}`);
   });
+  if (name === "news") ensureNewsPanel();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 document.querySelectorAll(".nav-btn").forEach(b => {
   b.addEventListener("click", () => switchTab(b.dataset.tab));
+});
+
+// 일간 신문 탭: 신문 파일(news/index.html)이 있으면 그 안에서, 없으면 안내 문구를 보여 줍니다.
+let newsPanelTried = false;
+function ensureNewsPanel() {
+  if (newsPanelTried) return;
+  newsPanelTried = true;
+  const frame = document.getElementById("newsFrame");
+  const fallback = document.getElementById("newsFallback");
+  const openBtn = document.getElementById("newsOpenBtn");
+  let settled = false;
+  const showFallback = () => {
+    if (settled) return;
+    settled = true;
+    frame.style.display = "none";
+    if (openBtn) openBtn.style.display = "none";
+    fallback.classList.add("show");
+  };
+  try {
+    fetch("news/index.html", { method: "HEAD", cache: "no-store" })
+      .then(r => {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        settled = true;
+        frame.style.display = "block";
+        if (openBtn) openBtn.style.display = "";
+        fallback.classList.remove("show");
+        frame.src = "news/index.html";
+      })
+      .catch(showFallback);
+  } catch (e) {
+    showFallback();
+  }
+  setTimeout(showFallback, 6000);
+}
+
+// 신문이 열리면 호수·날짜 배지를 오늘자 신문 내용으로 바꿉니다.
+document.getElementById("newsFrame").addEventListener("load", function () {
+  try {
+    const doc = this.contentDocument;
+    if (!doc) return;
+    const issue = doc.querySelector(".issue-badge");
+    const meta = doc.querySelectorAll(".masthead-meta span");
+    const dateTxt = meta && meta.length > 1 ? meta[1].textContent.trim() : "";
+    const m = dateTxt.match(/(\d{1,2})월\s*(\d{1,2})일/);
+    const short = m ? `${Number(m[1])}/${Number(m[2])}` : "";
+    const badge = document.getElementById("news-issue-badge");
+    if (issue) badge.textContent = short ? `${issue.textContent.trim()} · ${short}` : issue.textContent.trim();
+  } catch (e) { /* 다른 출처로 열렸을 때는 기본 문구 유지 */ }
 });
 
 function toggleNameEdit() {
