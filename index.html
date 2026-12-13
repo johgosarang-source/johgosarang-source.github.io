@@ -74,7 +74,7 @@
     pointer-events: none;
   }
   .hero-inner {
-    max-width: 1040px;
+    max-width: 100%;
     margin: 0 auto;
     position: relative;
     z-index: 1;
@@ -82,6 +82,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+    padding: 0 8px;
   }
   .hero-title-wrap {
     display: flex;
@@ -130,12 +131,12 @@
     z-index: 20;
   }
   .nav-tabs {
-    max-width: 1040px;
+    max-width: 100%;
     margin: 0 auto;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 6px;
-    padding: 8px 10px;
+    gap: 8px;
+    padding: 8px 16px;
   }
   .nav-btn {
     border: none;
@@ -225,9 +226,9 @@
 
   /* Main Container */
   .container {
-    max-width: 1040px;
+    max-width: 100%;
     margin: 0 auto;
-    padding: 14px 12px 0;
+    padding: 16px 16px 0;
   }
   .tab-panel { display: none; }
   .tab-panel.active { display: block; }
@@ -238,7 +239,14 @@
     gap: 14px;
   }
   @media (min-width: 760px) {
-    .grid-2 { grid-template-columns: 1fr 1fr; }
+    .container { padding: 18px 24px 0; }
+    .grid-2 { grid-template-columns: 1fr 1fr; gap: 18px; }
+    .todo-item { padding: 13px 15px; }
+    .todo-check { width: 28px; height: 28px; font-size: 17px; }
+    .todo-text { font-size: 16px; }
+    .kid-banner { padding: 16px 18px; }
+    .kid-banner-name { font-size: 22px; }
+    .kid-banner-stickers { font-size: 22px; }
   }
 
   .card {
