@@ -679,6 +679,50 @@
     font-weight: 600;
   }
   .song-link:active { opacity: 0.8; }
+  .day-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(0, 116, 228, 0.12);
+    color: var(--accent-blue);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .day-tag.everyday {
+    background: var(--surface);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+  .day-bar {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .day-chip {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .day-chip.active {
+    background: var(--accent-blue);
+    color: #fff;
+    border-color: var(--accent-blue);
+  }
+  .day-pick-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
 </style>
 </head>
 <body>
@@ -723,7 +767,7 @@
         </div>
         <div class="progress-wrap">
           <div class="progress-label">
-            <span>오늘 할 일</span>
+            <span id="dash-seoyoon-daylabel">오늘 할 일</span>
             <span id="dash-seoyoon-prog-txt">0 / 0</span>
           </div>
           <div class="progress-track">
@@ -758,7 +802,7 @@
         </div>
         <div class="progress-wrap" style="margin-top:8px;">
           <div class="progress-label">
-            <span>오늘 할 일</span>
+            <span id="dash-kid2-daylabel">오늘 할 일</span>
             <span id="dash-kid2-prog-txt">0 / 0</span>
           </div>
           <div class="progress-track">
@@ -840,14 +884,16 @@
       <!-- 서윤 할 일 관리 -->
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">✅ 서윤 오늘의 할 일</h2>
+          <h2 class="card-title">✅ 서윤 요일별 과제·할 일</h2>
           <span class="badge" id="sy-todo-badge">0/0</span>
         </div>
+        <div class="day-bar" id="sy-day-filter"></div>
         <ul class="todo-list" id="sy-todo-list"></ul>
         <div class="add-todo-row">
-          <input type="text" class="input-box" id="sy-todo-input" placeholder="새 할 일 추가 (예: 줄넘기 100개)">
+          <input type="text" class="input-box" id="sy-todo-input" placeholder="새 과제 입력 (예: 한자 6급 복습)">
           <button class="btn purple" onclick="addTodo('seoyoon')">추가</button>
         </div>
+        <div class="day-pick-row" id="sy-day-pick"></div>
       </div>
     </div>
   </section>
@@ -892,14 +938,16 @@
       <!-- 서하 할 일 관리 -->
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title" id="k2-todo-title">✅ 서하 오늘의 할 일</h2>
+          <h2 class="card-title" id="k2-todo-title">✅ 서하 요일별 과제·할 일</h2>
           <span class="badge" id="k2-todo-badge">0/0</span>
         </div>
+        <div class="day-bar" id="k2-day-filter"></div>
         <ul class="todo-list" id="k2-todo-list"></ul>
         <div class="add-todo-row">
-          <input type="text" class="input-box" id="k2-todo-input" placeholder="새 할 일 추가 (예: 비타민 먹기)">
+          <input type="text" class="input-box" id="k2-todo-input" placeholder="새 과제 입력 (예: 알파벳 J~M 쓰기)">
           <button class="btn green" onclick="addTodo('kid2')">추가</button>
         </div>
+        <div class="day-pick-row" id="k2-day-pick"></div>
       </div>
     </div>
 
@@ -999,22 +1047,44 @@ function todayStr() {
   return `${y}-${m}-${day}`;
 }
 
+const DAY_NAMES = ["일", "월", "화", "수", "목", "금", "토"];
+const DAY_ORDER = [1, 2, 3, 4, 5, 6, 0]; // 월~일 표시 순서
+
+function todayDayNum() {
+  return new Date().getDay();
+}
+
+function formatDays(days) {
+  if (!days || days.length === 0 || days.length === 7) return "매일";
+  const ordered = DAY_ORDER.filter(d => days.includes(d));
+  return ordered.map(d => DAY_NAMES[d]).join("·");
+}
+
+function isForDay(item, dayNum) {
+  if (!item.days || item.days.length === 0 || item.days.length === 7) return true;
+  return item.days.includes(dayNum);
+}
+
 const DEFAULT_TODOS = {
   seoyoon: [
-    { id: "sy1", text: "어린이 일간 신문 읽기" },
-    { id: "sy2", text: "공부 퀘스트 10문제 풀기" },
-    { id: "sy3", text: "책 20분 읽기" },
-    { id: "sy4", text: "가방·책상 스스로 정리" },
-    { id: "sy5", text: "자기 전 양치하기" }
+    { id: "sy1", text: "어린이 일간 신문 읽기", days: [0,1,2,3,4,5,6] },
+    { id: "sy2", text: "공부 퀘스트 10문제 풀기", days: [0,1,2,3,4,5,6] },
+    { id: "sy3", text: "한자 6급 복습하기", days: [1,3,5] },
+    { id: "sy4", text: "영어 단어·듣기 연습", days: [2,4] },
+    { id: "sy5", text: "책 읽고 독서록 한 줄 쓰기", days: [6,0] },
+    { id: "sy6", text: "자기 전 양치·가방 챙기기", days: [0,1,2,3,4,5,6] }
   ],
   kid2: [
-    { id: "k1", text: "스스로 밥 맛있게 먹기" },
-    { id: "k2", text: "장난감 제자리에 정리하기" },
-    { id: "k3", text: "알파벳·숫자 놀이 하기" },
-    { id: "k4", text: "그림책 1권 읽기" },
-    { id: "k5", text: "치카치카 양치하기" }
+    { id: "k1", text: "스스로 밥 먹고 양치하기", days: [0,1,2,3,4,5,6] },
+    { id: "k2", text: "알파벳 놀이(J~Z) 하기", days: [1,3,5] },
+    { id: "k3", text: "더하기·빼기 5문제 풀기", days: [2,4] },
+    { id: "k4", text: "영어 동요 부르며 그림책 읽기", days: [6,0] },
+    { id: "k5", text: "장난감 제자리에 정리하기", days: [0,1,2,3,4,5,6] }
   ]
 };
+
+const todoFilter = { seoyoon: "today", kid2: "today" };
+const todoPickDays = { seoyoon: [0,1,2,3,4,5,6], kid2: [0,1,2,3,4,5,6] };
 
 // State Helpers (Read-only on init, write only on user action)
 function getStickers(kid) {
@@ -1171,11 +1241,12 @@ function addTodo(kid) {
   const text = inp.value.trim();
   if (!text) return;
   const list = getTodos(kid);
-  list.push({ id: `${kid}_${Date.now()}`, text });
+  const days = [...todoPickDays[kid]];
+  list.push({ id: `${kid}_${Date.now()}`, text, days: days.length ? days : [0,1,2,3,4,5,6] });
   saveTodos(kid, list);
   inp.value = "";
   renderAll();
-  showToast("새 할 일이 추가되었어요!");
+  showToast(`새 과제(${formatDays(days)})가 추가되었어요!`);
 }
 
 function deleteTodo(kid, id) {
@@ -1186,18 +1257,88 @@ function deleteTodo(kid, id) {
   renderAll();
 }
 
-function renderTodoList(ulId, kid, allowDelete) {
+function renderDayControls(kid) {
+  const prefix = kid === "seoyoon" ? "sy" : "k2";
+  const filterWrap = document.getElementById(`${prefix}-day-filter`);
+  const pickWrap = document.getElementById(`${prefix}-day-pick`);
+  if (!filterWrap || !pickWrap) return;
+
+  const curFilter = todoFilter[kid];
+  filterWrap.innerHTML = "";
+  const filterOpts = [
+    { val: "today", label: `오늘(${DAY_NAMES[todayDayNum()]})` },
+    { val: "all", label: "전체" },
+    ...DAY_ORDER.map(d => ({ val: d, label: DAY_NAMES[d] }))
+  ];
+  filterOpts.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.className = `day-chip ${curFilter === opt.val ? "active" : ""}`;
+    btn.textContent = opt.label;
+    btn.addEventListener("click", () => {
+      todoFilter[kid] = opt.val;
+      renderAll();
+    });
+    filterWrap.appendChild(btn);
+  });
+
+  pickWrap.innerHTML = `<span style="font-size:12px;color:var(--text-muted);font-weight:700;">요일:</span>`;
+  const picked = todoPickDays[kid];
+  const allBtn = document.createElement("button");
+  allBtn.className = `day-chip ${picked.length === 7 ? "active" : ""}`;
+  allBtn.textContent = "매일";
+  allBtn.addEventListener("click", () => {
+    todoPickDays[kid] = [0,1,2,3,4,5,6];
+    renderDayControls(kid);
+  });
+  pickWrap.appendChild(allBtn);
+
+  DAY_ORDER.forEach(d => {
+    const btn = document.createElement("button");
+    const isOn = picked.length < 7 && picked.includes(d);
+    btn.className = `day-chip ${isOn ? "active" : ""}`;
+    btn.textContent = DAY_NAMES[d];
+    btn.addEventListener("click", () => {
+      if (todoPickDays[kid].length === 7) {
+        todoPickDays[kid] = [d];
+      } else {
+        const idx = todoPickDays[kid].indexOf(d);
+        if (idx === -1) todoPickDays[kid].push(d);
+        else todoPickDays[kid].splice(idx, 1);
+        if (todoPickDays[kid].length === 0) todoPickDays[kid] = [0,1,2,3,4,5,6];
+      }
+      renderDayControls(kid);
+    });
+    pickWrap.appendChild(btn);
+  });
+}
+
+function renderTodoList(ulId, kid, allowDelete, filterMode) {
   const ul = document.getElementById(ulId);
-  const list = getTodos(kid);
+  const allList = getTodos(kid);
   const done = getDoneIds(kid);
+  const todayD = todayDayNum();
+
+  const list = allList.filter(item => {
+    if (filterMode === "all") return true;
+    if (filterMode === "today") return isForDay(item, todayD);
+    return isForDay(item, filterMode);
+  });
+
   ul.innerHTML = "";
+  if (list.length === 0) {
+    ul.innerHTML = `<li style="text-align:center;color:var(--text-muted);font-size:13.5px;padding:14px 0;">이 요일에 등록된 과제가 없어요!</li>`;
+    return;
+  }
+
   list.forEach(item => {
     const isDone = done.includes(item.id);
+    const dayLabel = formatDays(item.days);
     const li = document.createElement("li");
     li.className = `todo-item ${isDone ? "done" : ""}`;
     li.innerHTML = `
       <div class="todo-check">${isDone ? "✓" : ""}</div>
       <div class="todo-text"></div>
+      <span class="day-tag ${dayLabel === "매일" ? "everyday" : ""}">${dayLabel}</span>
       ${allowDelete ? `<button class="todo-del" title="삭제">✕</button>` : ""}
     `;
     li.querySelector(".todo-text").textContent = item.text;
@@ -1242,7 +1383,7 @@ function renderLevelBoard(prefix, kid) {
 }
 
 function renderAll() {
-  document.getElementById("todayBadge").textContent = todayStr();
+  document.getElementById("todayBadge").textContent = `${todayStr()} (${DAY_NAMES[todayDayNum()]})`;
   const k2Name = getKid2Name();
   const k2NavBtn = document.getElementById("navKid2Btn");
   k2NavBtn.textContent = `🧒 ${k2Name} `;
@@ -1252,30 +1393,37 @@ function renderAll() {
   k2NavBtn.appendChild(k2Age);
   document.getElementById("dash-kid2-title").textContent = `🧒 ${k2Name} (6세)`;
   document.getElementById("k2-board-title").textContent = `🎮 ${k2Name}의 로블록스 레벨`;
-  document.getElementById("k2-todo-title").textContent = `✅ ${k2Name} 오늘의 할 일`;
+  document.getElementById("k2-todo-title").textContent = `✅ ${k2Name} 요일별 과제·할 일`;
 
+  const todayD = todayDayNum();
   ["seoyoon", "kid2"].forEach(kid => {
     const stickers = getStickers(kid);
     const { lv, info } = getLevelInfo(stickers);
-    const todos = getTodos(kid);
+    const todayTodos = getTodos(kid).filter(item => isForDay(item, todayD));
     const done = getDoneIds(kid);
-    const pct = todos.length ? Math.round((done.length / todos.length) * 100) : 0;
+    const doneToday = todayTodos.filter(item => done.includes(item.id)).length;
+    const pct = todayTodos.length ? Math.round((doneToday / todayTodos.length) * 100) : 0;
 
+    document.getElementById(`dash-${kid}-daylabel`).textContent = `📅 오늘(${DAY_NAMES[todayD]}요일) 과제·할 일`;
     document.getElementById(`dash-${kid}-lv`).textContent = `${info.icon} Lv.${lv} ${info.name}`;
     document.getElementById(`dash-${kid}-stickers`).textContent = `⭐ ${stickers}`;
-    document.getElementById(`dash-${kid}-prog-txt`).textContent = `${done.length} / ${todos.length} (${pct}%)`;
+    document.getElementById(`dash-${kid}-prog-txt`).textContent = `${doneToday} / ${todayTodos.length} (${pct}%)`;
     document.getElementById(`dash-${kid}-prog-bar`).style.width = `${pct}%`;
   });
 
-  const syTodos = getTodos("seoyoon"), syDone = getDoneIds("seoyoon");
-  document.getElementById("sy-todo-badge").textContent = `${syDone.length}/${syTodos.length}`;
-  const k2Todos = getTodos("kid2"), k2Done = getDoneIds("kid2");
-  document.getElementById("k2-todo-badge").textContent = `${k2Done.length}/${k2Todos.length}`;
+  const syToday = getTodos("seoyoon").filter(item => isForDay(item, todayD));
+  const syDone = getDoneIds("seoyoon");
+  document.getElementById("sy-todo-badge").textContent = `${syToday.filter(i => syDone.includes(i.id)).length}/${syToday.length}`;
+  const k2Today = getTodos("kid2").filter(item => isForDay(item, todayD));
+  const k2Done = getDoneIds("kid2");
+  document.getElementById("k2-todo-badge").textContent = `${k2Today.filter(i => k2Done.includes(i.id)).length}/${k2Today.length}`;
 
-  renderTodoList("dash-seoyoon-todos", "seoyoon", false);
-  renderTodoList("dash-kid2-todos", "kid2", false);
-  renderTodoList("sy-todo-list", "seoyoon", true);
-  renderTodoList("k2-todo-list", "kid2", true);
+  renderDayControls("seoyoon");
+  renderDayControls("kid2");
+  renderTodoList("dash-seoyoon-todos", "seoyoon", false, "today");
+  renderTodoList("dash-kid2-todos", "kid2", false, "today");
+  renderTodoList("sy-todo-list", "seoyoon", true, todoFilter.seoyoon);
+  renderTodoList("k2-todo-list", "kid2", true, todoFilter.kid2);
 
   renderLevelBoard("sy", "seoyoon");
   renderLevelBoard("k2", "kid2");
