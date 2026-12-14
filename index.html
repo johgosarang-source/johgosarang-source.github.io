@@ -2157,16 +2157,61 @@ function shuffle(arr) {
 }
 
 const quizState = {
-  seoyoon: { subj: "all", list: [], idx: 0, score: 0, answered: false },
-  kid2: { subj: "all", list: [], idx: 0, score: 0, answered: false }
+  seoyoon: { subj: "all", list: [], idx: 0, score: 0, answered: false, isReplay: false },
+  kid2: { subj: "all", list: [], idx: 0, score: 0, answered: false, isReplay: false }
 };
 
+function isQuizDoneToday(kid) {
+  return localStorage.getItem(`${kid}_quiz_done_${todayStr()}`) === "1";
+}
+function setQuizDoneToday(kid) {
+  localStorage.setItem(`${kid}_quiz_done_${todayStr()}`, "1");
+}
+function getSavedQuizList(kid) {
+  const raw = localStorage.getItem(`${kid}_quiz_list_${todayStr()}`);
+  if (!raw) return null;
+  try { return JSON.parse(raw); } catch { return null; }
+}
+function saveQuizList(kid, list) {
+  localStorage.setItem(`${kid}_quiz_list_${todayStr()}`, JSON.stringify(list));
+}
+
+function renderQuizDoneScreen(kid) {
+  const box = document.getElementById(kid === "seoyoon" ? "sy-quiz-box" : "k2-quiz-box");
+  box.innerHTML = `
+    <div style="text-align:center;padding:14px 4px;">
+      <div style="font-size:44px;">🏆</div>
+      <h3 style="font-family:'Do Hyeon',sans-serif;font-size:22px;margin:8px 0;">
+        오늘의 퀘스트 완료!
+      </h3>
+      <p style="font-size:14px;color:var(--text-muted);margin:0 0 14px;">
+        오늘 스티커를 이미 받았어요 ⭐ 내일 새로운 퀘스트가 열려요!
+      </p>
+      <button type="button" class="btn ghost" onclick="replaySameQuiz('${kid}')">같은 문제 다시 풀기 (복습)</button>
+    </div>
+  `;
+}
+
+function replaySameQuiz(kid) {
+  const saved = getSavedQuizList(kid);
+  const bank = kid === "seoyoon" ? SY_BANK : K2_BANK;
+  const count = kid === "seoyoon" ? 10 : 5;
+  const list = (saved && saved.length) ? saved : shuffle(bank).slice(0, count);
+  quizState[kid] = { subj: quizState[kid].subj || "all", list, idx: 0, score: 0, answered: false, isReplay: true };
+  renderQuiz(kid);
+}
+
 function startQuiz(kid, subj) {
+  if (isQuizDoneToday(kid)) {
+    quizState[kid].subj = subj;
+    renderQuizDoneScreen(kid);
+    return;
+  }
   const bank = kid === "seoyoon" ? SY_BANK : K2_BANK;
   const count = kid === "seoyoon" ? 10 : 5;
   const pool = subj === "all" ? bank : bank.filter(q => q.subj === subj);
   const picked = shuffle(pool).slice(0, Math.min(count, pool.length));
-  quizState[kid] = { subj, list: picked, idx: 0, score: 0, answered: false };
+  quizState[kid] = { subj, list: picked, idx: 0, score: 0, answered: false, isReplay: false };
   renderQuiz(kid);
 }
 
@@ -2176,18 +2221,34 @@ function renderQuiz(kid) {
   if (st.idx >= st.list.length) {
     const total = st.list.length;
     const pass = kid === "seoyoon" ? st.score >= 7 : true;
-    box.innerHTML = `
-      <div style="text-align:center;padding:12px 4px;">
-        <div style="font-size:44px;">${pass ? "🎉" : "💪"}</div>
-        <h3 style="font-family:'Do Hyeon',sans-serif;font-size:22px;margin:8px 0;">
-          ${total}문제 중 ${st.score}문제 정답!
-        </h3>
-        <p style="font-size:14px;color:var(--text-muted);margin:0 0 14px;">
-          ${pass ? "멋져요! 로블록스 스티커 1개가 자동으로 추가되었어요! ⭐" : "아쉽지만 7문제 이상 맞히면 스티커를 받아요! 다시 도전해 볼까요?"}
-        </p>
-        <button class="btn ${kid === 'seoyoon' ? 'purple' : 'green'}" onclick="startQuiz('${kid}', '${st.subj}')">새 문제 다시 풀기</button>
-      </div>
-    `;
+    const doneToday = isQuizDoneToday(kid);
+    if (doneToday || st.isReplay) {
+      box.innerHTML = `
+        <div style="text-align:center;padding:12px 4px;">
+          <div style="font-size:44px;">${pass ? "🏆" : "💪"}</div>
+          <h3 style="font-family:'Do Hyeon',sans-serif;font-size:22px;margin:8px 0;">
+            ${total}문제 중 ${st.score}문제 정답!
+          </h3>
+          <p style="font-size:14px;color:var(--text-muted);margin:0 0 14px;">
+            ${st.isReplay ? "복습 완료! (오늘 스티커는 이미 받아서 더 올라가지 않아요 ⭐)" : "오늘의 퀘스트를 완료해서 스티커 1개를 받았어요! ⭐"}
+          </p>
+          <button type="button" class="btn ghost" onclick="replaySameQuiz('${kid}')">같은 문제 다시 풀기 (복습)</button>
+        </div>
+      `;
+    } else {
+      box.innerHTML = `
+        <div style="text-align:center;padding:12px 4px;">
+          <div style="font-size:44px;">💪</div>
+          <h3 style="font-family:'Do Hyeon',sans-serif;font-size:22px;margin:8px 0;">
+            ${total}문제 중 ${st.score}문제 정답!
+          </h3>
+          <p style="font-size:14px;color:var(--text-muted);margin:0 0 14px;">
+            아쉽지만 7문제 이상 맞히면 스티커를 받아요! 다시 도전해 볼까요?
+          </p>
+          <button type="button" class="btn ${kid === 'seoyoon' ? 'purple' : 'green'}" onclick="startQuiz('${kid}', '${st.subj}')">새 문제 다시 풀기</button>
+        </div>
+      `;
+    }
     return;
   }
 
@@ -2248,15 +2309,20 @@ function nextQuiz(kid) {
   st.answered = false;
   if (st.idx >= st.list.length) {
     const pass = kid === "seoyoon" ? st.score >= 7 : true;
-    if (pass) {
+    const alreadyDone = isQuizDoneToday(kid);
+    if (pass && !alreadyDone && !st.isReplay) {
+      setQuizDoneToday(kid);
+      saveQuizList(kid, st.list);
       const prev = getStickers(kid);
       const next = prev + 1;
       setStickers(kid, next);
       renderAll();
       const prevLv = getLevelInfo(prev).lv;
       const nextLv = getLevelInfo(next).lv;
-      if (nextLv > prevLv) showToast(`🎉 퀴즈 클리어! Lv.${nextLv} 레벨업!!`);
-      else showToast("⭐ 퀴즈 클리어! 스티커 +1개 획득!");
+      if (nextLv > prevLv) showToast(`🎉 오늘 퀘스트 완료! Lv.${nextLv} 레벨업!!`);
+      else showToast("⭐ 오늘 퀘스트 완료! 스티커 +1개 획득!");
+    } else if (st.isReplay || alreadyDone) {
+      showToast("복습 완료! (오늘 스티커는 이미 받았어요)");
     }
   }
   renderQuiz(kid);
