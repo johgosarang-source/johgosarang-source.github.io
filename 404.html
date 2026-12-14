@@ -1306,11 +1306,11 @@
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">🎲 서하 6세 퀘스트 (5문제)</h2>
-          <span class="badge">알파벳 · 더하기 빼기 · 기초 영어</span>
+          <span class="badge">파닉스 · 더하기 빼기 · 기초 영어</span>
         </div>
         <div class="subject-pills" id="k2-subjects">
           <button class="pill active" data-subj="all">전체 놀이</button>
-          <button class="pill" data-subj="alpha">알파벳</button>
+          <button class="pill" data-subj="alpha">파닉스</button>
           <button class="pill" data-subj="num">더하기·빼기</button>
           <button class="pill" data-subj="word">기초 영어</button>
         </div>
@@ -1551,10 +1551,34 @@ document.querySelectorAll(".nav-btn").forEach(b => {
 
 // 일간 신문 탭: 신문 파일(news/index.html)이 있으면 그 안에서, 없으면 안내 문구를 보여 줍니다.
 let newsPanelTried = false;
+function selectNewsIssue(item, listEl) {
+  const frame = document.getElementById("newsFrame");
+  const img = document.getElementById("newsArchiveImg");
+  const openBtn = document.getElementById("newsOpenBtn");
+  const badge = document.getElementById("news-issue-badge");
+  if (listEl) {
+    listEl.querySelectorAll(".pill").forEach(p => p.classList.toggle("active", p.dataset.date === item.date));
+  }
+  if (badge) badge.textContent = `${item.issue} · ${item.date.slice(5).replace("-", "/")}`;
+  if (openBtn) openBtn.href = item.file;
+  if (item.file.endsWith(".png") || item.file.endsWith(".jpg")) {
+    frame.style.display = "none";
+    img.src = item.file;
+    img.style.display = "block";
+  } else {
+    img.style.display = "none";
+    frame.style.display = "block";
+    if (!frame.src || !frame.src.endsWith(item.file)) {
+      frame.src = item.file;
+    }
+  }
+}
 function ensureNewsPanel() {
   if (newsPanelTried) return;
   newsPanelTried = true;
   const frame = document.getElementById("newsFrame");
+  const img = document.getElementById("newsArchiveImg");
+  const listEl = document.getElementById("newsArchiveList");
   const fallback = document.getElementById("newsFallback");
   const openBtn = document.getElementById("newsOpenBtn");
   let settled = false;
@@ -1562,6 +1586,8 @@ function ensureNewsPanel() {
     if (settled) return;
     settled = true;
     frame.style.display = "none";
+    if (img) img.style.display = "none";
+    if (listEl) listEl.style.display = "none";
     if (openBtn) openBtn.style.display = "none";
     fallback.classList.add("show");
   };
@@ -1574,6 +1600,23 @@ function ensureNewsPanel() {
         if (openBtn) openBtn.style.display = "";
         fallback.classList.remove("show");
         frame.src = "news/index.html";
+        fetch("news/archive/index.json?t=" + Date.now(), { cache: "no-store" })
+          .then(ar => ar.ok ? ar.json() : [])
+          .then(items => {
+            if (!Array.isArray(items) || !items.length || !listEl) return;
+            listEl.innerHTML = "";
+            items.forEach((item, idx) => {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "pill" + (idx === 0 ? " active" : "");
+              btn.dataset.date = item.date;
+              btn.textContent = item.label || `${item.issue} (${item.date})`;
+              btn.addEventListener("click", () => selectNewsIssue(item, listEl));
+              listEl.appendChild(btn);
+            });
+            listEl.style.display = "flex";
+          })
+          .catch(() => {});
       })
       .catch(showFallback);
   } catch (e) {
@@ -2065,17 +2108,19 @@ const SY_BANK = [
 ];
 
 const K2_BANK = [
-  // 알파벳 (A~I 복습 + J~Z 예습)
-  { subj: "alpha", q: "🍎 Apple(사과)은 어떤 알파벳으로 시작할까요?", opts: ["A", "B", "C"], a: 0, exp: "A is for Apple!" },
-  { subj: "alpha", q: "🐘 Elephant(코끼리)의 첫 글자는 무엇일까요?", opts: ["D", "E", "F"], a: 1, exp: "E is for Elephant!" },
-  { subj: "alpha", q: "🍇 Grape(포도)의 첫 글자는?", opts: ["G", "H", "I"], a: 0, exp: "G is for Grape!" },
-  { subj: "alpha", q: "🍦 Ice cream(아이스크림)의 첫 글자는?", opts: ["G", "H", "I"], a: 2, exp: "I is for Ice cream!" },
-  { subj: "alpha", q: "다음 배울 글자! 🧃 Juice(주스)는 어떤 글자로 시작할까요?", opts: ["J", "K", "L"], a: 0, exp: "J is for Juice! 이제 J부터 배울 차례예요!" },
-  { subj: "alpha", q: "🦁 Lion(사자)의 첫 글자는 무엇일까요?", opts: ["J", "L", "M"], a: 1, exp: "L is for Lion!" },
-  { subj: "alpha", q: "🐵 Monkey(원숭이)의 첫 글자는?", opts: ["M", "N", "O"], a: 0, exp: "M is for Monkey!" },
-  { subj: "alpha", q: "🌈 Rainbow(무지개)의 첫 글자는?", opts: ["P", "Q", "R"], a: 2, exp: "R is for Rainbow!" },
-  { subj: "alpha", q: "🐯 Tiger(호랑이)의 첫 글자는?", opts: ["S", "T", "U"], a: 1, exp: "T is for Tiger!" },
-  { subj: "alpha", q: "🦓 Zebra(얼룩말)의 첫 글자는?", opts: ["X", "Y", "Z"], a: 2, exp: "Z is for Zebra!" },
+  // 알파벳 (파닉스 · 대소문자 짝꿍 · 빈칸 철자 · 순서 맞추기)
+  { subj: "alpha", q: "🐱 '고양이(캣)' 소리는 어떤 알파벳으로 시작할까요?", opts: ["C", "G", "S"], a: 0, exp: "Cat! C는 '크' 소리가 나요." },
+  { subj: "alpha", q: "🐶 '강아지(도그)'에서 빈칸에 들어갈 글자는? D _ G", opts: ["A", "O", "U"], a: 1, exp: "DOG! 가운데는 O예요." },
+  { subj: "alpha", q: "대문자 'B'의 소문자 짝꿍은 무엇일까요?", opts: ["d", "b", "p"], a: 1, exp: "B와 b가 짝꿍이에요! (d는 D의 짝꿍)" },
+  { subj: "alpha", q: "알파벳 순서! H - I - ( ? ) - K 빈칸에 들어갈 글자는?", opts: ["G", "J", "L"], a: 1, exp: "H, I 다음은 J! (J - K - L)" },
+  { subj: "alpha", q: "🚌 '버스' 단어에서 빈칸에 들어갈 모음은? B _ S", opts: ["E", "I", "U"], a: 2, exp: "BUS! 가운데는 U예요." },
+  { subj: "alpha", q: "대문자 'Q'의 소문자 짝꿍은 무엇일까요?", opts: ["p", "q", "g"], a: 1, exp: "Q와 q가 짝꿍이에요!" },
+  { subj: "alpha", q: "☀️ '태양(썬)'처럼 'ㅅ' 소리가 나는 알파벳은?", opts: ["F", "S", "T"], a: 1, exp: "Sun! S는 '스' 소리가 나요." },
+  { subj: "alpha", q: "🐷 '돼지(피그)'에서 빈칸에 들어갈 글자는? P _ G", opts: ["A", "I", "O"], a: 1, exp: "PIG! 가운데는 I예요." },
+  { subj: "alpha", q: "🦁 '사자(라이언)'은 어떤 알파벳으로 시작할까요?", opts: ["L", "R", "N"], a: 0, exp: "Lion! L로 시작해요." },
+  { subj: "alpha", q: "🎩 '모자(햇)' 단어에서 첫 글자 빈칸은? _ A T", opts: ["B", "H", "M"], a: 1, exp: "HAT! '흐' 소리가 나는 H예요." },
+  { subj: "alpha", q: "알파벳 순서! M - N - ( ? ) - P 빈칸에 들어갈 글자는?", opts: ["L", "O", "Q"], a: 1, exp: "M, N 다음은 O! (O - P)" },
+  { subj: "alpha", q: "🐟 '물고기(피시)'처럼 'ㅍ(바람)' 소리가 나는 알파벳은?", opts: ["F", "V", "B"], a: 0, exp: "Fish! F는 윗니로 아랫입술을 살짝 깨물며 '프' 소리를 내요." },
 
   // 더하기 · 빼기 (6세 맞춤)
   { subj: "num", q: "🍎 2 + 3 = ?", opts: ["4", "5", "6"], a: 1, exp: "2에 3을 더하면 5예요!" },
