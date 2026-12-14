@@ -1911,7 +1911,11 @@ function renderLevelBoard(prefix, kid) {
     const isUnlocked = l <= lv;
     const chip = document.createElement("div");
     chip.className = `level-chip ${l < lv ? "unlocked" : l === lv ? "current" : ""}`;
-    chip.innerHTML = `${isUnlocked ? "" : '<span class="level-lock-badge">🔒</span>'}<img src="${lInfo.img}" alt="${lInfo.name}" class="level-chip-img"><div style="font-weight:700;margin-top:2px;">Lv.${l}</div><div style="font-size:11px;opacity:0.95;line-height:1.25;word-break:keep-all;">${lInfo.name}</div>`;
+    if (isUnlocked) {
+      chip.innerHTML = `<img src="${lInfo.img}" alt="${lInfo.name}" class="level-chip-img"><div style="font-weight:700;margin-top:2px;">Lv.${l}</div><div style="font-size:11px;opacity:0.95;line-height:1.25;word-break:keep-all;">${lInfo.name}</div>`;
+    } else {
+      chip.innerHTML = `<div style="height:48px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:4px;">🔒</div><div style="font-weight:700;margin-top:2px;">Lv.${l}</div><div style="font-size:11px;opacity:0.85;line-height:1.25;">달성 시 공개</div>`;
+    }
     chip.addEventListener("click", () => {
       if (isUnlocked) {
         const statusTxt = l === lv ? "현재 도전 중인 레벨이에요!" : "이미 달성한 레벨이에요! 🎉";
