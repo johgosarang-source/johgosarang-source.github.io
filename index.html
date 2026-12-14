@@ -549,8 +549,24 @@
     transition: all 0.2s ease;
   }
   .stud-slot:not(.filled) img.slot-char {
-    opacity: 0.2;
-    filter: grayscale(100%);
+    opacity: 0.45;
+    filter: grayscale(50%);
+  }
+  .level-chip-img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 10px;
+    background: #fff;
+    padding: 2px;
+    margin: 0 auto 4px;
+    display: block;
+  }
+  .level-lock-badge {
+    position: absolute;
+    top: 5px;
+    right: 6px;
+    font-size: 12px;
   }
   .stud-num {
     position: absolute;
@@ -568,14 +584,15 @@
     margin-top: 10px;
   }
   .level-chip {
+    position: relative;
     padding: 9px 6px;
     border-radius: 12px;
     background: var(--surface-2);
     border: 1px solid var(--border);
     font-size: 11.5px;
     text-align: center;
-    opacity: 0.52;
-    filter: grayscale(60%);
+    opacity: 0.72;
+    filter: grayscale(35%);
     cursor: pointer;
     transition: transform 0.12s ease;
   }
@@ -1395,26 +1412,26 @@
 const STICKERS_PER_LEVEL = 10;
 
 const ROBLOX_LEVELS = [
-  { lv: 1, icon: "🟨", name: "뉴비 블로커" },
-  { lv: 2, icon: "🏠", name: "브룩헤이븐 입주민" },
-  { lv: 3, icon: "🐾", name: "입양하세요 펫 집사" },
-  { lv: 4, icon: "🧗", name: "타워 오브 헬 등반가" },
-  { lv: 5, icon: "🕵️", name: "머더 미스터리 탐정" },
-  { lv: 6, icon: "🍕", name: "피자 가게 매니저" },
-  { lv: 7, icon: "⚔️", name: "블록스 프루츠 모험가" },
-  { lv: 8, icon: "🏎️", name: "드라이빙 엠파이어 레이서" },
-  { lv: 9, icon: "💎", name: "배드워즈 다이아 수집가" },
-  { lv: 10, icon: "🛠️", name: "로블록스 스튜디오 빌더" },
-  { lv: 11, icon: "🚀", name: "우주 오비 정복자" },
-  { lv: 12, icon: "🐉", name: "드래곤 어드벤처 조련사" },
-  { lv: 13, icon: "🏰", name: "타이쿤 왕국 성주" },
-  { lv: 14, icon: "⚡", name: "스피드 시뮬레이터 챔프" },
-  { lv: 15, icon: "🌊", name: "자연재해 생존 마스터" },
-  { lv: 16, icon: "🎨", name: "스피드 드로우 아티스트" },
-  { lv: 17, icon: "🛡️", name: "도어즈 용감한 탐험가" },
-  { lv: 18, icon: "🌟", name: "메타버스 슈퍼스타" },
-  { lv: 19, icon: "👑", name: "로블록스 그랜드 마스터" },
-  { lv: 20, icon: "🏆", name: "전설의 로블록스 레전드" }
+  { lv: 1, icon: "🟨", img: "roblox_noob.png", name: "뉴비 블로커" },
+  { lv: 2, icon: "🏠", img: "char_town.png", name: "브룩헤이븐 입주민" },
+  { lv: 3, icon: "🐾", img: "char_pet.png", name: "입양하세요 펫 집사" },
+  { lv: 4, icon: "🧗", img: "char_climber.png", name: "타워 오브 헬 등반가" },
+  { lv: 5, icon: "🕵️", img: "char_detective.png", name: "머더 미스터리 탐정" },
+  { lv: 6, icon: "🍕", img: "char_chef.png", name: "피자 가게 매니저" },
+  { lv: 7, icon: "⚔️", img: "char_knight.png", name: "블록스 프루츠 모험가" },
+  { lv: 8, icon: "🏎️", img: "char_racer.png", name: "드라이빙 엠파이어 레이서" },
+  { lv: 9, icon: "💎", img: "char_diamond.png", name: "배드워즈 다이아 수집가" },
+  { lv: 10, icon: "🛠️", img: "char_builder.png", name: "로블록스 스튜디오 빌더" },
+  { lv: 11, icon: "🚀", img: "char_astro.png", name: "우주 오비 정복자" },
+  { lv: 12, icon: "🐉", img: "char_dragon.png", name: "드래곤 어드벤처 조련사" },
+  { lv: 13, icon: "🏰", img: "char_king.png", name: "타이쿤 왕국 성주" },
+  { lv: 14, icon: "⚡", img: "char_speed.png", name: "스피드 시뮬레이터 챔프" },
+  { lv: 15, icon: "🌊", img: "char_survivor.png", name: "자연재해 생존 마스터" },
+  { lv: 16, icon: "🎨", img: "char_artist.png", name: "스피드 드로우 아티스트" },
+  { lv: 17, icon: "🛡️", img: "char_explorer.png", name: "도어즈 용감한 탐험가" },
+  { lv: 18, icon: "🌟", img: "char_superstar.png", name: "메타버스 슈퍼스타" },
+  { lv: 19, icon: "👑", img: "char_grandmaster.png", name: "로블록스 그랜드 마스터" },
+  { lv: 20, icon: "🏆", img: "char_legend.png", name: "전설의 로블록스 레전드" }
 ];
 
 function getLevelInfo(stickers) {
@@ -1422,7 +1439,7 @@ function getLevelInfo(stickers) {
   const mod = stickers % STICKERS_PER_LEVEL;
   let info = ROBLOX_LEVELS.find(x => x.lv === lv);
   if (!info) {
-    info = { lv, icon: "🌌", name: `울트라 인피니티 마스터 Lv.${lv}` };
+    info = { lv, icon: "🌌", img: "char_legend.png", name: `울트라 인피니티 마스터 Lv.${lv}` };
   }
   return { lv, mod, info };
 }
@@ -1882,7 +1899,7 @@ function renderLevelBoard(prefix, kid) {
     const filled = i < mod;
     slot.className = `stud-slot ${filled ? "filled" : ""}`;
     slot.style.position = "relative";
-    slot.innerHTML = `<img src="roblox_noob.png" alt="캐릭터" class="slot-char"><span class="stud-num">${filled ? "⭐" : i + 1}</span>`;
+    slot.innerHTML = `<img src="${info.img}" alt="캐릭터" class="slot-char"><span class="stud-num">${filled ? "⭐" : i + 1}</span>`;
     board.appendChild(slot);
   }
 
@@ -1890,11 +1907,11 @@ function renderLevelBoard(prefix, kid) {
   road.innerHTML = "";
   const maxShow = Math.max(20, lv + 1);
   for (let l = 1; l <= maxShow; l++) {
-    const lInfo = ROBLOX_LEVELS.find(x => x.lv === l) || { lv: l, icon: "🌌", name: `울트라 Lv.${l}` };
+    const lInfo = ROBLOX_LEVELS.find(x => x.lv === l) || { lv: l, icon: "🌌", img: "char_legend.png", name: `울트라 Lv.${l}` };
     const isUnlocked = l <= lv;
     const chip = document.createElement("div");
     chip.className = `level-chip ${l < lv ? "unlocked" : l === lv ? "current" : ""}`;
-    chip.innerHTML = `<div style="font-size:22px;">${isUnlocked ? lInfo.icon : "🔒"}</div><div style="font-weight:700;margin-top:2px;">Lv.${l}</div><div style="font-size:11px;opacity:0.95;line-height:1.25;word-break:keep-all;">${isUnlocked ? lInfo.name : "잠금"}</div>`;
+    chip.innerHTML = `${isUnlocked ? "" : '<span class="level-lock-badge">🔒</span>'}<img src="${lInfo.img}" alt="${lInfo.name}" class="level-chip-img"><div style="font-weight:700;margin-top:2px;">Lv.${l}</div><div style="font-size:11px;opacity:0.95;line-height:1.25;word-break:keep-all;">${lInfo.name}</div>`;
     chip.addEventListener("click", () => {
       if (isUnlocked) {
         const statusTxt = l === lv ? "현재 도전 중인 레벨이에요!" : "이미 달성한 레벨이에요! 🎉";
