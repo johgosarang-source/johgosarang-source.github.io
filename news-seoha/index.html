@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>서하의 재미있는 신문</title>
+<style>
+  :root {
+    --sky: #0284c7;
+    --sky-deep: #0369a1;
+    --ink: #1e293b;
+    --bg: #f0f9ff;
+    --paper: #ffffff;
+    --line: #bae6fd;
+    --sunny: #fef9c3;
+    --sunny-line: #facc15;
+    --mint: #ecfdf5;
+    --mint-line: #34d399;
+    --pink: #fff1f2;
+    --pink-line: #fb7185;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Jua", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.7;
+    padding: 12px 12px calc(36px + env(safe-area-inset-bottom));
+  }
+  .paper {
+    max-width: 960px;
+    margin: 0 auto;
+    background: var(--paper);
+    border: 2px solid var(--line);
+    border-radius: 20px;
+    box-shadow: 0 8px 28px rgba(2, 132, 199, 0.12);
+    overflow: hidden;
+  }
+  .masthead {
+    padding: 20px 22px 16px;
+    background: linear-gradient(180deg, #e0f2fe 0%, #ffffff 100%);
+    border-bottom: 3px dashed var(--line);
+  }
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--sky-deep);
+    font-weight: 700;
+  }
+  .paper-title {
+    margin: 8px 0 6px;
+    font-size: clamp(28px, 6vw, 42px);
+    color: var(--sky-deep);
+    letter-spacing: -0.01em;
+  }
+  .cheer-box {
+    margin-top: 10px;
+    background: var(--sunny);
+    border: 2px solid var(--sunny-line);
+    border-radius: 14px;
+    padding: 12px 16px;
+    font-size: 17px;
+    color: #713f12;
+  }
+  .mission-line {
+    margin-top: 4px;
+    color: #92400e;
+    font-size: 16px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 740px) {
+    .grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .story:nth-child(odd) {
+      border-right: 2px dashed #e2e8f0;
+    }
+  }
+  .story {
+    padding: 20px 22px;
+    border-bottom: 2px dashed #e2e8f0;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--sky);
+    color: #fff;
+    font-size: 14px;
+    padding: 3px 12px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .story h2 {
+    margin: 0 0 10px;
+    font-size: 23px;
+    line-height: 1.35;
+    color: var(--sky-deep);
+  }
+  .story p {
+    margin: 0;
+    font-size: 18.5px;
+    line-height: 1.75;
+    font-family: "Pretendard", "Jua", sans-serif;
+    font-weight: 600;
+    color: #1e293b;
+  }
+  .photo-wrap {
+    margin-top: 14px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2px solid #e2e8f0;
+    background: #f8fafc;
+  }
+  .photo-wrap img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+  }
+  .bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 20px 22px 24px;
+    background: #f8fafc;
+  }
+  @media (min-width: 740px) {
+    .bottom-grid {
+      grid-template-columns: 1.1fr 1fr;
+    }
+  }
+  .box {
+    border-radius: 16px;
+    padding: 16px 18px;
+    border: 2px solid #cbd5e1;
+    background: #fff;
+  }
+  .box-words {
+    background: var(--mint);
+    border-color: var(--mint-line);
+  }
+  .box-quiz {
+    background: var(--pink);
+    border-color: var(--pink-line);
+  }
+  .box h3 {
+    margin: 0 0 10px;
+    font-size: 20px;
+    color: var(--ink);
+  }
+  .word-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .word-btn {
+    background: #fff;
+    border: 2px solid var(--mint-line);
+    border-radius: 12px;
+    padding: 10px 8px;
+    text-align: center;
+    cursor: pointer;
+    font-family: "Jua", sans-serif;
+    transition: transform 0.1s ease;
+  }
+  .word-btn:active { transform: scale(0.97); }
+  .word-big {
+    display: block;
+    font-size: 26px;
+    color: #065f46;
+  }
+  .word-sub {
+    display: block;
+    font-size: 13.5px;
+    color: #047857;
+    font-family: "Pretendard", sans-serif;
+    font-weight: 600;
+  }
+  .word-done {
+    background: #d1fae5;
+  }
+  .quiz-item {
+    background: #fff;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    border: 1.5px solid #fecdd3;
+  }
+  .quiz-item:last-child { margin-bottom: 0; }
+  .quiz-q {
+    font-size: 16.5px;
+    font-family: "Pretendard", sans-serif;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .ox-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .ox-btn {
+    flex: 1;
+    padding: 8px 0;
+    font-size: 20px;
+    font-family: "Jua", sans-serif;
+    border-radius: 10px;
+    border: 2px solid #fda4af;
+    background: #fff;
+    color: #be123c;
+    cursor: pointer;
+  }
+  .ox-btn.correct {
+    background: #dcfce7;
+    border-color: #22c55e;
+    color: #15803d;
+  }
+  .ox-btn.wrong {
+    background: #fee2e2;
+    border-color: #ef4444;
+    color: #b91c1c;
+  }
+  .quiz-msg {
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #15803d;
+    min-height: 20px;
+  }
+  .footer-friend {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 22px 18px;
+    border-top: 2px dashed var(--line);
+    background: #fff;
+  }
+  .footer-friend img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+  .footer-text {
+    font-size: 17px;
+    color: var(--sky-deep);
+  }
+</style>
+</head>
+<body>
+<div class="paper">
+  <div class="masthead">
+    <div class="meta-row">
+      <span>2026년 12월 17일 목요일 · 제1호</span>
+      <span>6살 서하를 위한 쉬운 어린이 신문</span>
+    </div>
+    <h1 class="paper-title">🐥 서하의 재미있는 신문</h1>
+    <div class="cheer-box">
+      <div><strong>오늘의 응원:</strong> 서하야 안녕! 오늘도 재미있는 이야기 함께 읽어 보자!</div>
+      <div class="mission-line">⭐ 오늘의 미션: 큰 글씨 낱말 4개 손가락으로 짚으며 읽어 보기!</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <article class="story">
+      <span class="badge">🦖 공룡 탐험</span>
+      <h2>깃털이 보송보송 공룡!</h2>
+      <p>옛날에 새처럼 깃털이 난 공룡이 있었대요.<br>땅속에서 돌처럼 단단한 뼈를 찾았어요.</p>
+      <div class="photo-wrap">
+        <img src="pic_dino.jpg" alt="깃털 공룡 화석">
+      </div>
+    </article>
+
+    <article class="story">
+      <span class="badge">🐠 바다 생물</span>
+      <h2>깊은 바다 반짝 물고기!</h2>
+      <p>아주 깊은 바다는 밤처럼 캄캄해요.<br>초롱아귀는 머리 위 불빛을 반짝 켜고 헤엄쳐요!</p>
+      <div class="photo-wrap">
+        <img src="pic_fish.jpg" alt="초롱아귀">
+      </div>
+    </article>
+
+    <article class="story">
+      <span class="badge">🤖 로봇 발명</span>
+      <h2>네 발로 걷는 로봇 강아지!</h2>
+      <p>택배 상자를 등에 싣고 계단을 척척 올라가요.<br>사람 대신 물건을 문 앞까지 배달해 줘요!</p>
+      <div class="photo-wrap">
+        <img src="pic_robot.jpg" alt="로봇 강아지 스팟">
+      </div>
+    </article>
+
+    <article class="story">
+      <span class="badge">🧠 우리 몸</span>
+      <h2>하품은 왜 옮을까?</h2>
+      <p>엄마가 하품하면 서하도 따라 하게 되죠?<br>우리 머리가 남을 따라 하기를 좋아해서 그렇대요!</p>
+      <div class="photo-wrap">
+        <img src="pic_yawn.jpg" alt="하품하는 모습">
+      </div>
+    </article>
+  </div>
+
+  <div class="bottom-grid">
+    <div class="box box-words">
+      <h3>🔤 오늘의 큰 글씨 낱말 (눌러 봐요!)</h3>
+      <div class="word-cards">
+        <button class="word-btn" onclick="readWord(this, '공룡')">
+          <span class="word-big">🦖 공룡</span>
+          <span class="word-sub">옛날 큰 동물</span>
+        </button>
+        <button class="word-btn" onclick="readWord(this, '깃털')">
+          <span class="word-big">🪶 깃털</span>
+          <span class="word-sub">새의 폭신한 털</span>
+        </button>
+        <button class="word-btn" onclick="readWord(this, '로봇')">
+          <span class="word-big">🤖 로봇</span>
+          <span class="word-sub">움직이는 기계</span>
+        </button>
+        <button class="word-btn" onclick="readWord(this, '하품')">
+          <span class="word-big">🥱 하품</span>
+          <span class="word-sub">졸릴 때 아~</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="box box-quiz">
+      <h3>⭕❌ 재미있는 O/X 퀴즈</h3>
+      <div class="quiz-item">
+        <div class="quiz-q">1. 깃털이 난 공룡이 정말 있었어요.</div>
+        <div class="ox-row">
+          <button class="ox-btn" onclick="checkOx(this, true, true, '딩동댕! 옛날에 깃털 공룡이 있었대요!')">⭕</button>
+          <button class="ox-btn" onclick="checkOx(this, false, true, '아쉬워요! 깃털 공룡 화석이 있어요!')">❌</button>
+        </div>
+        <div class="quiz-msg"></div>
+      </div>
+      <div class="quiz-item">
+        <div class="quiz-q">2. 초롱아귀는 불빛이 없어서 캄캄해요.</div>
+        <div class="ox-row">
+          <button class="ox-btn" onclick="checkOx(this, true, false, '아쉬워요! 머리 위 불빛이 반짝여요!')">⭕</button>
+          <button class="ox-btn" onclick="checkOx(this, false, false, '딩동댕! 머리 위 불빛을 반짝 켜고 다녀요!')">❌</button>
+        </div>
+        <div class="quiz-msg"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-friend">
+    <img src="roblox_noob.png" alt="로블록스 친구">
+    <div class="footer-text">
+      <strong>오늘의 착한 말:</strong> "고마워요!"<br>
+      <span style="font-size:15px;color:#475569;">오늘도 즐겁게 읽은 서하 최고! 내일 또 만나요!</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  function readWord(btn, w) {
+    btn.classList.add('word-done');
+    const sub = btn.querySelector('.word-sub');
+    sub.textContent = '⭐ 잘 읽었어요!';
+    try { localStorage.setItem('seoha_word_' + w, '1'); } catch (e) {}
+  }
+  function checkOx(btn, picked, answer, msg) {
+    const item = btn.closest('.quiz-item');
+    item.querySelectorAll('.ox-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+    btn.classList.add(picked === answer ? 'correct' : 'wrong');
+    const m = item.querySelector('.quiz-msg');
+    m.style.color = picked === answer ? '#15803d' : '#be123c';
+    m.textContent = msg;
+  }
+</script>
+</body>
+</html>
