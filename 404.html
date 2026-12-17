@@ -1164,9 +1164,12 @@
           </div>
         </div>
         <ul class="todo-list" id="dash-seoyoon-todos"></ul>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px;">
-          <button class="btn ghost sm" onclick="switchTab('seoyoon')">서윤 퀴즈·과제 가기 →</button>
-          <button class="btn gold sm parent-only" onclick="giveBonus('seoyoon')">⭐ +1</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px;flex-wrap:wrap;">
+          <span class="badge" id="dash-seoyoon-quiz-badge">🧠 퀴즈 대기</span>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button class="btn ghost sm" onclick="switchTab('seoyoon')">서윤 퀴즈·과제 가기 →</button>
+            <button class="btn gold sm parent-only" onclick="giveBonus('seoyoon')">⭐ +1</button>
+          </div>
         </div>
       </div>
 
@@ -1199,9 +1202,12 @@
           </div>
         </div>
         <ul class="todo-list" id="dash-kid2-todos"></ul>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px;">
-          <button class="btn ghost sm" onclick="switchTab('kid2')">서하 놀이·과제 가기 →</button>
-          <button class="btn gold sm parent-only" onclick="giveBonus('kid2')">⭐ +1</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px;flex-wrap:wrap;">
+          <span class="badge" id="dash-kid2-quiz-badge">🎲 퀴즈 대기</span>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button class="btn ghost sm" onclick="switchTab('kid2')">서하 놀이·과제 가기 →</button>
+            <button class="btn gold sm parent-only" onclick="giveBonus('kid2')">⭐ +1</button>
+          </div>
         </div>
       </div>
 
@@ -1273,7 +1279,7 @@
       </div>
       <div id="sy-news-box" style="font-size:13.5px;line-height:1.55;"></div>
       <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-        <button class="btn purple sm" onclick="switchTab('news')">📰 신문 전체 보기 →</button>
+        <button class="btn purple sm" onclick="openKidNews('seoyoon')">📰 신문 전체 보기 →</button>
         <a class="prompt-link" href="prompt:오늘자 서윤이 어린이 일간 신문 열어줘">📰 신문 전체·인쇄물 보기 요청</a>
         <span style="font-size:12px;color:var(--text-muted);">* 신문 앱은 위쪽 '📰 일간 신문' 탭에서도 바로 열 수 있어요</span>
       </div>
@@ -1364,6 +1370,21 @@
 
     <div class="card">
       <div class="card-header">
+        <h2 class="card-title">🐥 오늘의 서하 재미있는 신문</h2>
+        <span class="badge" id="k2-news-date">연동됨</span>
+      </div>
+      <div id="k2-news-box" style="font-size:13.5px;line-height:1.55;">
+        서하(6세)를 위한 큰 글씨·실물 사진 어린이 신문이에요! 공룡, 바다 생물, 로봇, 우리 몸 이야기를 읽어 보아요.
+      </div>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <button class="btn green sm" onclick="openKidNews('kid2')">🐥 서하 신문 전체 보기 →</button>
+        <a class="prompt-link" href="prompt:오늘자 서하 재미있는 신문 열어줘">📰 신문 전체·인쇄물 보기 요청</a>
+        <span style="font-size:12px;color:var(--text-muted);">* 위쪽 '📰 일간 신문' 탭에서도 서윤·서하 신문을 골라 볼 수 있어요</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
         <h2 class="card-title" id="k2-board-title">🎮 서하의 로블록스 레벨</h2>
         <span class="badge gold" id="k2-lv-badge">Lv.1 · ⭐ 0</span>
       </div>
@@ -1386,17 +1407,23 @@
   <section class="tab-panel" id="tab-news">
     <div class="card">
       <div class="card-header">
-        <h2 class="card-title">📰 서윤이의 어린이 일간 신문</h2>
+        <h2 class="card-title" id="news-panel-title">📰 서윤이의 어린이 일간 신문</h2>
         <div class="news-head-actions">
-          <span class="badge" id="news-issue-badge">제2호 · 12/13</span>
+          <span class="badge" id="news-issue-badge">최신호</span>
           <a class="btn ghost sm" id="newsOpenBtn" href="news/index.html" target="_blank" rel="noopener">새 창으로 크게 보기 ↗</a>
         </div>
       </div>
-      <iframe class="news-frame" id="newsFrame" title="서윤이의 어린이 일간 신문" src="about:blank"></iframe>
+      <div class="subject-pills" id="newsKidSwitch" style="margin-bottom:10px;">
+        <button type="button" class="pill active" data-news-kid="seoyoon" onclick="selectNewsKid('seoyoon')">👧 서윤이 신문 (10세)</button>
+        <button type="button" class="pill" data-news-kid="kid2" onclick="selectNewsKid('kid2')">🧒 서하 신문 (6세)</button>
+      </div>
+      <div class="subject-pills" id="newsArchiveList" style="display:none;margin-bottom:10px;"></div>
+      <iframe class="news-frame" id="newsFrame" title="어린이 일간 신문" src="about:blank"></iframe>
+      <img id="newsArchiveImg" src="" alt="지난 호 신문" style="display:none;width:100%;border-radius:12px;border:1px solid var(--border);margin-top:6px;">
       <div class="news-fallback" id="newsFallback">
         <div style="font-size:16px;font-weight:700;color:var(--text);margin-bottom:6px;">📰 신문은 피클 앱에서 열 수 있어요</div>
         지금 보고 있는 화면에는 신문 파일이 함께 들어 있지 않아요.<br>
-        소소에게 <a class="fake-link" href="prompt:오늘자 서윤이 어린이 일간 신문 보여줘">“오늘자 서윤이 어린이 일간 신문 보여줘”</a>라고 말하면 오늘 신문을 바로 열어 드려요.
+        소소에게 <a class="fake-link" href="prompt:오늘자 서윤이·서하 어린이 신문 보여줘">“오늘자 어린이 신문 보여줘”</a>라고 말하면 오늘 신문을 바로 열어 드려요.
       </div>
     </div>
   </section>
@@ -1549,8 +1576,22 @@ document.querySelectorAll(".nav-btn").forEach(b => {
   b.addEventListener("click", () => switchTab(b.dataset.tab));
 });
 
-// 일간 신문 탭: 신문 파일(news/index.html)이 있으면 그 안에서, 없으면 안내 문구를 보여 줍니다.
-let newsPanelTried = false;
+// 일간 신문 탭: 서윤이 신문(news/index.html)과 서하 신문(news-seoha/index.html)을 전환해 보여 줍니다.
+let currentNewsKid = "seoyoon";
+let newsLoadedKid = null;
+
+function openKidNews(kid) {
+  currentNewsKid = kid === "kid2" ? "kid2" : "seoyoon";
+  newsLoadedKid = null;
+  switchTab("news");
+}
+
+function selectNewsKid(kid) {
+  currentNewsKid = kid === "kid2" ? "kid2" : "seoyoon";
+  newsLoadedKid = null;
+  ensureNewsPanel();
+}
+
 function selectNewsIssue(item, listEl) {
   const frame = document.getElementById("newsFrame");
   const img = document.getElementById("newsArchiveImg");
@@ -1573,17 +1614,41 @@ function selectNewsIssue(item, listEl) {
     }
   }
 }
+
 function ensureNewsPanel() {
-  if (newsPanelTried) return;
-  newsPanelTried = true;
+  const kid = currentNewsKid;
+  const switchWrap = document.getElementById("newsKidSwitch");
+  if (switchWrap) {
+    switchWrap.querySelectorAll(".pill").forEach(p => {
+      p.classList.toggle("active", p.dataset.newsKid === kid);
+    });
+  }
+  const titleEl = document.getElementById("news-panel-title");
+  if (titleEl) {
+    const k2Name = getKid2Name();
+    titleEl.textContent = kid === "kid2" ? `🐥 ${k2Name}의 재미있는 신문 (6세)` : "📰 서윤이의 어린이 일간 신문 (10세)";
+  }
+  if (newsLoadedKid === kid) return;
+  newsLoadedKid = kid;
+
+  const baseDir = kid === "kid2" ? "news-seoha" : "news";
+  const indexUrl = `${baseDir}/index.html`;
+  const archiveUrl = `${baseDir}/archive/index.json`;
+
   const frame = document.getElementById("newsFrame");
   const img = document.getElementById("newsArchiveImg");
   const listEl = document.getElementById("newsArchiveList");
   const fallback = document.getElementById("newsFallback");
   const openBtn = document.getElementById("newsOpenBtn");
+  const badge = document.getElementById("news-issue-badge");
+  if (img) img.style.display = "none";
+  if (listEl) listEl.style.display = "none";
+  if (openBtn) openBtn.href = indexUrl;
+  if (badge) badge.textContent = "최신호";
+
   let settled = false;
   const showFallback = () => {
-    if (settled) return;
+    if (settled || currentNewsKid !== kid) return;
     settled = true;
     frame.style.display = "none";
     if (img) img.style.display = "none";
@@ -1592,18 +1657,19 @@ function ensureNewsPanel() {
     fallback.classList.add("show");
   };
   try {
-    fetch("news/index.html", { method: "HEAD", cache: "no-store" })
+    fetch(indexUrl, { method: "HEAD", cache: "no-store" })
       .then(r => {
+        if (currentNewsKid !== kid) return;
         if (!r.ok) throw new Error("HTTP " + r.status);
         settled = true;
         frame.style.display = "block";
         if (openBtn) openBtn.style.display = "";
         fallback.classList.remove("show");
-        frame.src = "news/index.html";
-        fetch("news/archive/index.json?t=" + Date.now(), { cache: "no-store" })
+        frame.src = indexUrl;
+        fetch(archiveUrl + "?t=" + Date.now(), { cache: "no-store" })
           .then(ar => ar.ok ? ar.json() : [])
           .then(items => {
-            if (!Array.isArray(items) || !items.length || !listEl) return;
+            if (currentNewsKid !== kid || !Array.isArray(items) || !items.length || !listEl) return;
             listEl.innerHTML = "";
             items.forEach((item, idx) => {
               const btn = document.createElement("button");
@@ -1614,6 +1680,9 @@ function ensureNewsPanel() {
               btn.addEventListener("click", () => selectNewsIssue(item, listEl));
               listEl.appendChild(btn);
             });
+            if (items[0] && badge) {
+              badge.textContent = `${items[0].issue} · ${items[0].date.slice(5).replace("-", "/")}`;
+            }
             listEl.style.display = "flex";
           })
           .catch(() => {});
@@ -2000,6 +2069,13 @@ function renderAll() {
     document.getElementById(`dash-${kid}-stickers`).textContent = `⭐ ${stickers}`;
     document.getElementById(`dash-${kid}-prog-txt`).textContent = `${doneToday} / ${todayTodos.length} (${pct}%)`;
     document.getElementById(`dash-${kid}-prog-bar`).style.width = `${pct}%`;
+
+    const qBadge = document.getElementById(`dash-${kid}-quiz-badge`);
+    if (qBadge) {
+      const qDone = isQuizDoneToday(kid);
+      qBadge.textContent = qDone ? "🏆 오늘 퀴즈 완료!" : (kid === "seoyoon" ? "🧠 오늘 퀴즈 대기" : "🎲 오늘 퀴즈 대기");
+      qBadge.className = qDone ? "badge gold" : "badge";
+    }
   });
 
   const syToday = getTodos("seoyoon").filter(item => isForDay(item, todayD));
@@ -2176,18 +2252,30 @@ function saveQuizList(kid, list) {
   localStorage.setItem(`${kid}_quiz_list_${todayStr()}`, JSON.stringify(list));
 }
 
+function resetQuizToday(kid) {
+  localStorage.removeItem(`${kid}_quiz_done_${todayStr()}`);
+  localStorage.removeItem(`${kid}_quiz_list_${todayStr()}`);
+  startQuiz(kid, quizState[kid].subj || "all");
+  renderAll();
+  showToast("🔄 오늘 퀘스트가 초기화되었어요!");
+}
+
 function renderQuizDoneScreen(kid) {
   const box = document.getElementById(kid === "seoyoon" ? "sy-quiz-box" : "k2-quiz-box");
+  const label = kid === "seoyoon" ? "👧 서윤" : `🧒 ${getKid2Name()}`;
   box.innerHTML = `
     <div style="text-align:center;padding:14px 4px;">
       <div style="font-size:44px;">🏆</div>
       <h3 style="font-family:'Do Hyeon',sans-serif;font-size:22px;margin:8px 0;">
-        오늘의 퀘스트 완료!
+        ${label} 오늘의 퀘스트 완료!
       </h3>
       <p style="font-size:14px;color:var(--text-muted);margin:0 0 14px;">
         오늘 스티커를 이미 받았어요 ⭐ 내일 새로운 퀘스트가 열려요!
       </p>
-      <button type="button" class="btn ghost" onclick="replaySameQuiz('${kid}')">같은 문제 다시 풀기 (복습)</button>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+        <button type="button" class="btn ghost" onclick="replaySameQuiz('${kid}')">같은 문제 다시 풀기 (복습)</button>
+        <button type="button" class="btn ghost parent-only" onclick="resetQuizToday('${kid}')">🔄 오늘 퀘스트 초기화</button>
+      </div>
     </div>
   `;
 }
@@ -2218,7 +2306,7 @@ function startQuiz(kid, subj) {
 function renderQuiz(kid) {
   const box = document.getElementById(kid === "seoyoon" ? "sy-quiz-box" : "k2-quiz-box");
   const st = quizState[kid];
-  if (st.idx >= st.list.length) {
+  if (st.list.length > 0 && st.idx >= st.list.length) {
     const total = st.list.length;
     const pass = kid === "seoyoon" ? st.score >= 7 : true;
     const doneToday = isQuizDoneToday(kid);
