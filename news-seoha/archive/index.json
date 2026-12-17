@@ -1,8 +1,14 @@
 [
   {
+    "date": "2026-12-18",
+    "issue": "제2호",
+    "label": "🐥 제2호 · 12/18(금) 최신",
+    "file": "news-seoha/index.html"
+  },
+  {
     "date": "2026-12-17",
     "issue": "제1호",
-    "label": "🐥 제1호 · 12/17(목) 최신",
-    "file": "news-seoha/index.html"
+    "label": "제1호 · 12/17(목) 창간호",
+    "file": "news-seoha/archive/2026-12-17.png"
   }
 ]
