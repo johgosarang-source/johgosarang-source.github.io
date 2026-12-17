@@ -111,20 +111,28 @@
     font-weight: 600;
     color: #1e293b;
   }
-  .photo-wrap {
+  .photo-grid {
     margin-top: 14px;
-    border-radius: 14px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .photo-wrap {
+    border-radius: 12px;
     overflow: hidden;
     border: 2px solid #e2e8f0;
-    background: #f8fafc;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
   }
   .photo-wrap img {
     width: 100%;
     height: auto;
-    max-height: 260px;
+    max-height: 190px;
     object-fit: contain;
     display: block;
-    margin: 0 auto;
   }
   .bottom-grid {
     display: grid;
@@ -274,8 +282,9 @@
       <span class="badge">🦖 공룡 탐험</span>
       <h2>깃털이 보송보송 공룡!</h2>
       <p>공룡은 모두 딱딱한 비늘만 있었을까요? 아니에요! 옛날에는 새처럼 폭신폭신한 깃털이 난 공룡도 있었대요. 과학자들이 땅속에서 돌처럼 단단해진 공룡 뼈를 찾았는데, 그 옆에 예쁜 깃털 자국이 남아 있었어요. 그래서 지금 하늘을 나는 새들이 옛날 공룡의 가족이라고 생각한답니다!</p>
-      <div class="photo-wrap">
-        <img src="pic_dino.jpg" alt="깃털 공룡 화석">
+      <div class="photo-grid">
+        <div class="photo-wrap"><img src="pic_dino.jpg" alt="깃털 공룡 화석"></div>
+        <div class="photo-wrap"><img src="pic_dino2.png" alt="깃털 공룡 모습"></div>
       </div>
     </article>
 
@@ -283,8 +292,9 @@
       <span class="badge">🐠 바다 생물</span>
       <h2>깊은 바다 반짝 물고기!</h2>
       <p>아주 깊은 바닷속은 햇빛이 안 들어와서 밤처럼 캄캄해요. 그곳에 사는 '초롱아귀'는 머리 위에 작은 낚싯대 같은 불빛을 달고 다녀요. 깜깜한 바다에서 불빛을 반짝 켜면, 신기해서 다가온 작은 물고기를 꿀꺽 잡을 수 있대요. 몸에 스스로 전등을 달고 다니는 똑똑한 물고기랍니다!</p>
-      <div class="photo-wrap">
-        <img src="pic_fish.jpg" alt="초롱아귀">
+      <div class="photo-grid">
+        <div class="photo-wrap"><img src="pic_fish.jpg" alt="초롱아귀"></div>
+        <div class="photo-wrap"><img src="pic_fish2.jpg" alt="반짝이는 바다 생물"></div>
       </div>
     </article>
 
@@ -292,8 +302,9 @@
       <span class="badge">🤖 로봇 발명</span>
       <h2>네 발로 걷는 로봇 강아지!</h2>
       <p>바퀴 대신 네 발로 걷는 로봇 강아지 '스팟'을 본 적 있나요? 택배 상자를 등에 싣고 계단도 척척 올라가고, 비탈길에서도 넘어지지 않아요. 길을 한 번만 알려 주면 다음부터는 혼자서 집 앞까지 택배를 배달해 줘요. 앞으로 우리 집 앞에서도 로봇 배달부를 만날 수 있을 거예요!</p>
-      <div class="photo-wrap">
-        <img src="pic_robot.jpg" alt="로봇 강아지 스팟">
+      <div class="photo-grid">
+        <div class="photo-wrap"><img src="pic_robot.jpg" alt="로봇 강아지 택배 배달"></div>
+        <div class="photo-wrap"><img src="pic_robot2.jpg" alt="로봇 강아지 스팟"></div>
       </div>
     </article>
 
@@ -301,8 +312,9 @@
       <span class="badge">🧠 우리 몸</span>
       <h2>하품은 왜 옮을까?</h2>
       <p>엄마나 아빠가 크게 하품하는 걸 보면 서하도 모르게 "아~암" 하고 따라 하게 되죠? 우리 머릿속에는 남이 하는 행동을 거울처럼 따라 하는 신기한 버튼이 들어 있대요. 그래서 친한 사람이 하품하면 나도 모르게 같이 하품이 나오는 거예요. 서로 마음을 잘 느낀다는 뜻이라서 참 신기하죠!</p>
-      <div class="photo-wrap">
-        <img src="pic_yawn.jpg" alt="하품하는 모습">
+      <div class="photo-grid">
+        <div class="photo-wrap"><img src="pic_yawn.jpg" alt="하품하는 원숭이"></div>
+        <div class="photo-wrap"><img src="pic_yawn2.jpg" alt="하품하는 아기"></div>
       </div>
     </article>
   </div>
