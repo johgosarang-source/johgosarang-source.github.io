@@ -4,266 +4,339 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>서하의 재미있는 신문</title>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('seoha_news_theme');
+      if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved;
+      else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  })();
+</script>
 <style>
   :root {
-    --sky: #0284c7;
-    --sky-deep: #0369a1;
-    --ink: #1e293b;
-    --bg: #f0f9ff;
+    color-scheme: light;
+    --bg: #eef8ff;
     --paper: #ffffff;
+    --ink: #1e293b;
+    --muted: #475569;
     --line: #bae6fd;
-    --sunny: #fef9c3;
+    --heading: #0369a1;
+    --sky: #0284c7;
+    --sky-light-bg: #e0f2fe;
+    --soft: #f8fafc;
+    --card: #ffffff;
+    --card-line: #cbd5e1;
+    --sunny-bg: #fef9c3;
     --sunny-line: #facc15;
-    --mint: #ecfdf5;
+    --sunny-ink: #713f12;
+    --sunny-accent: #92400e;
+    --mint-bg: #ecfdf5;
     --mint-line: #34d399;
-    --pink: #fff1f2;
+    --mint-ink: #065f46;
+    --mint-sub: #047857;
+    --pink-bg: #fff1f2;
     --pink-line: #fb7185;
+    --pink-ink: #be123c;
+    --violet-bg: #f5f3ff;
+    --violet-line: #c4b5fd;
+    --violet-ink: #6b21a8;
+    --guide-bg: #ffffff;
+    --guide-line: #dbe3ee;
+    --guide-char: #c2cee0;
+    --grid-strong: #0369a1;
+    --fl-line: #7b96b8;
+    --fl-dash: #a8bad2;
+    --fl-guide: #c2cee0;
+    --btn-bg: #ffffff;
+    --btn-ink: #0369a1;
+    --btn-line: #bae6fd;
+    --badge-bg: #0284c7;
+    --badge-ink: #ffffff;
+    --banner-bg: #0369a1;
+    --banner-ink: #ffffff;
+    --ok-bg: #dcfce7;
+    --ok-ink: #166534;
+    --bad-bg: #fee2e2;
+    --bad-ink: #b91c1c;
+    --answers-bg: #ecfdf5;
+    --answers-line: #34d399;
+    --answers-ink: #065f46;
+    --shadow: 0 8px 28px rgba(2, 132, 199, 0.12);
+  }
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0b1220;
+    --paper: #0f172a;
+    --ink: #e2e8f0;
+    --muted: #94a3b8;
+    --line: #1e3a5f;
+    --heading: #7dd3fc;
+    --sky: #38bdf8;
+    --sky-light-bg: #0c2a45;
+    --soft: #111c33;
+    --card: #0f172a;
+    --card-line: #334155;
+    --sunny-bg: #3b2f0b;
+    --sunny-line: #a16207;
+    --sunny-ink: #fde68a;
+    --sunny-accent: #fcd34d;
+    --mint-bg: #052e2b;
+    --mint-line: #0f766e;
+    --mint-ink: #6ee7b7;
+    --mint-sub: #34d399;
+    --pink-bg: #3b0a1f;
+    --pink-line: #9f1239;
+    --pink-ink: #fda4af;
+    --violet-bg: #2e1065;
+    --violet-line: #6d28d9;
+    --violet-ink: #d8b4fe;
+    --guide-bg: #0b1220;
+    --guide-line: #334155;
+    --guide-char: #52627c;
+    --grid-strong: #7dd3fc;
+    --fl-line: #64748b;
+    --fl-dash: #475569;
+    --fl-guide: #52627c;
+    --btn-bg: #1e293b;
+    --btn-ink: #e0f2fe;
+    --btn-line: #334155;
+    --badge-bg: #0284c7;
+    --badge-ink: #ffffff;
+    --banner-bg: #0369a1;
+    --banner-ink: #ffffff;
+    --ok-bg: #14532d;
+    --ok-ink: #bbf7d0;
+    --bad-bg: #7f1d1d;
+    --bad-ink: #fecaca;
+    --answers-bg: #052e2b;
+    --answers-line: #0f766e;
+    --answers-ink: #6ee7b7;
+    --shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
   }
   * { box-sizing: border-box; }
+  html, body { max-width: 100%; overflow-x: hidden; }
   body {
     margin: 0;
     background: var(--bg);
     color: var(--ink);
     font-family: "Jua", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
     line-height: 1.7;
-    padding: 12px 12px calc(36px + env(safe-area-inset-bottom));
+    padding: 0 12px calc(36px + env(safe-area-inset-bottom));
   }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    margin: 0 -12px 10px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  }
+  .topbar-in { max-width: 960px; margin: 0 auto; padding: 8px 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .tb-title { font-size: 13px; font-weight: 800; color: var(--heading); margin-right: auto; white-space: nowrap; }
+  .tb-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tb-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 40px; padding: 6px 10px;
+    font-family: inherit; font-size: 12.5px; font-weight: 800; line-height: 1.2;
+    color: var(--btn-ink); background: var(--btn-bg);
+    border: 1px solid var(--btn-line); border-radius: 10px;
+    text-decoration: none; cursor: pointer; white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tb-btn:active { transform: scale(0.97); }
+  .tb-btn.primary { background: var(--badge-bg); color: var(--badge-ink); border-color: transparent; }
+
   .paper {
     max-width: 960px;
     margin: 0 auto;
     background: var(--paper);
     border: 2px solid var(--line);
     border-radius: 20px;
-    box-shadow: 0 8px 28px rgba(2, 132, 199, 0.12);
+    box-shadow: var(--shadow);
     overflow: hidden;
   }
   .masthead {
-    padding: 20px 22px 16px;
-    background: linear-gradient(180deg, #e0f2fe 0%, #ffffff 100%);
+    padding: 18px 18px 14px;
+    background: linear-gradient(180deg, var(--sky-light-bg) 0%, var(--paper) 100%);
     border-bottom: 3px dashed var(--line);
   }
-  .meta-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    font-size: 14px;
-    color: var(--sky-deep);
-    font-weight: 700;
+  .meta-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px 8px; font-size: 13.5px; color: var(--heading); font-weight: 700; }
+  .paper-title { margin: 6px 0 4px; font-size: clamp(27px, 6.5vw, 42px); color: var(--heading); letter-spacing: -0.01em; line-height: 1.25; }
+  .weather-card {
+    display: flex; align-items: center; gap: 10px;
+    margin-top: 8px; padding: 8px 12px;
+    background: var(--card); border: 2px solid var(--line); border-radius: 14px; color: var(--heading);
   }
-  .paper-title {
-    margin: 8px 0 6px;
-    font-size: clamp(28px, 6vw, 42px);
-    color: var(--sky-deep);
-    letter-spacing: -0.01em;
-  }
+  .weather-icon { flex: 0 0 40px; width: 40px; height: 40px; display: block; }
+  .weather-main { font-size: 14px; font-weight: 700; line-height: 1.45; font-family: "Pretendard", sans-serif; }
+  .weather-main strong { font-weight: 900; }
+  .weather-credit { font-size: 11px; color: var(--muted); line-height: 1.4; font-family: "Pretendard", sans-serif; margin-top: 1px; }
+  .weather-credit a { color: var(--sky); text-decoration: none; }
+  .weather-credit a:hover { text-decoration: underline; }
   .cheer-box {
-    margin-top: 10px;
-    background: var(--sunny);
-    border: 2px solid var(--sunny-line);
-    border-radius: 14px;
-    padding: 12px 16px;
-    font-size: 17px;
-    color: #713f12;
+    margin-top: 10px; background: var(--sunny-bg); border: 2px solid var(--sunny-line);
+    border-radius: 14px; padding: 10px 14px; font-size: 16px; color: var(--sunny-ink);
   }
-  .mission-line {
-    margin-top: 4px;
-    color: #92400e;
-    font-size: 16px;
-  }
-  .grid {
-    display: grid;
-    grid-template-columns: 1fr;
-  }
+  .mission-line { margin-top: 4px; color: var(--sunny-accent); font-size: 15px; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr); }
   @media (min-width: 740px) {
-    .grid {
-      grid-template-columns: 1fr 1fr;
-    }
-    .story:nth-child(odd) {
-      border-right: 2px dashed #e2e8f0;
-    }
+    .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .story:nth-child(odd) { border-right: 2px dashed var(--line); }
   }
-  .story {
-    padding: 20px 22px;
-    border-bottom: 2px dashed #e2e8f0;
-  }
-  .badge {
-    display: inline-block;
-    background: var(--sky);
-    color: #fff;
-    font-size: 14px;
-    padding: 3px 12px;
-    border-radius: 999px;
-    margin-bottom: 8px;
-  }
-  .story h2 {
-    margin: 0 0 10px;
-    font-size: 23px;
-    line-height: 1.35;
-    color: var(--sky-deep);
-  }
-  .story p {
-    margin: 0;
-    font-size: 18.5px;
-    line-height: 1.75;
-    font-family: "Pretendard", "Jua", sans-serif;
-    font-weight: 600;
-    color: #1e293b;
-  }
-  .photo-grid {
-    margin-top: 14px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-  .photo-wrap {
-    border-radius: 12px;
-    overflow: hidden;
-    border: 2px solid #e2e8f0;
-    background: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 4px;
-  }
-  .photo-wrap img {
-    width: 100%;
-    height: auto;
-    max-height: 190px;
-    object-fit: contain;
-    display: block;
-  }
-  .bottom-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
-    padding: 20px 22px 24px;
-    background: #f8fafc;
-  }
-  @media (min-width: 740px) {
-    .bottom-grid {
-      grid-template-columns: 1.1fr 1fr;
-    }
-  }
-  .box {
-    border-radius: 16px;
-    padding: 16px 18px;
-    border: 2px solid #cbd5e1;
-    background: #fff;
-  }
-  .box-words {
-    background: var(--mint);
-    border-color: var(--mint-line);
-  }
-  .box-quiz {
-    background: var(--pink);
-    border-color: var(--pink-line);
-  }
-  .box h3 {
-    margin: 0 0 10px;
-    font-size: 20px;
-    color: var(--ink);
-  }
-  .word-cards {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-  }
+  .story { padding: 18px; border-bottom: 2px dashed var(--line); min-width: 0; }
+  .badge { display: inline-block; background: var(--badge-bg); color: var(--badge-ink); font-size: 13.5px; padding: 3px 12px; border-radius: 999px; margin-bottom: 8px; }
+  .story h2 { margin: 0 0 10px; font-size: clamp(20px, 5vw, 23px); line-height: 1.35; color: var(--heading); word-break: keep-all; }
+  .story p { margin: 0; font-size: 17px; line-height: 1.75; font-family: "Pretendard", "Jua", sans-serif; font-weight: 600; color: var(--ink); word-break: keep-all; }
+  .photo-grid { margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .photo-wrap { border-radius: 12px; overflow: hidden; border: 2px solid var(--line); background: var(--card); display: flex; align-items: center; justify-content: center; padding: 4px; min-width: 0; }
+  .photo-wrap img { width: 100%; max-width: 100%; height: auto; max-height: 190px; object-fit: contain; display: block; }
+  .source { margin-top: 10px; font-size: 12px; line-height: 1.5; color: var(--muted); font-family: "Pretendard", sans-serif; word-break: break-all; }
+  .source a { color: var(--sky); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+
+  /* ---------- 두뇌 놀이 / 따라 쓰기 ---------- */
+  .bottom-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 16px 18px 18px; background: var(--soft); }
+  @media (min-width: 740px) { .bottom-grid { grid-template-columns: 1.1fr 1fr; } }
+  .box { border-radius: 16px; padding: 14px 16px; border: 2px solid var(--card-line); background: var(--card); min-width: 0; }
+  .box-words { background: var(--mint-bg); border-color: var(--mint-line); }
+  .box-quiz { background: var(--pink-bg); border-color: var(--pink-line); }
+  .box h3 { margin: 0 0 10px; font-size: 18px; color: var(--ink); line-height: 1.35; }
+  .word-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  @media (min-width: 560px) { .word-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .word-btn {
-    background: #fff;
-    border: 2px solid var(--mint-line);
-    border-radius: 12px;
-    padding: 10px 8px;
-    text-align: center;
-    cursor: pointer;
-    font-family: "Jua", sans-serif;
-    transition: transform 0.1s ease;
+    background: var(--card); border: 2px solid var(--mint-line); border-radius: 14px;
+    padding: 10px; text-align: left; cursor: pointer; font-family: inherit; color: var(--ink);
+    transition: transform 0.1s ease; width: 100%; min-width: 0;
   }
-  .word-btn:active { transform: scale(0.97); }
-  .word-big {
-    display: block;
-    font-size: 26px;
-    color: #065f46;
+  .word-btn:active { transform: scale(0.98); }
+  .word-title { display: block; font-size: 19px; color: var(--mint-ink); }
+  .word-title small { font-size: 12.5px; color: var(--mint-sub); font-family: "Pretendard", sans-serif; font-weight: 700; margin-left: 4px; }
+  .trace-word { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 6px; }
+  .trace-box {
+    position: relative; width: 44px; height: 44px; flex: 0 0 44px;
+    border: 2px solid var(--mint-line); border-radius: 8px; background: var(--guide-bg);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 26px; font-weight: 900; color: var(--guide-char); line-height: 1;
   }
-  .word-sub {
-    display: block;
-    font-size: 13.5px;
-    color: #047857;
-    font-family: "Pretendard", sans-serif;
-    font-weight: 600;
-  }
-  .word-done {
-    background: #d1fae5;
-  }
-  .quiz-item {
-    background: #fff;
-    border-radius: 12px;
-    padding: 12px 14px;
-    margin-bottom: 10px;
-    border: 1.5px solid #fecdd3;
-  }
+  .trace-box::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px dashed var(--guide-line); }
+  .trace-box::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px dashed var(--guide-line); }
+  .trace-box span { position: relative; z-index: 1; }
+  .word-sub { display: block; font-size: 12.5px; color: var(--mint-sub); font-family: "Pretendard", sans-serif; font-weight: 700; }
+  .word-done { background: var(--ok-bg); }
+  .quiz-item { background: var(--card); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; border: 1.5px solid var(--pink-line); }
   .quiz-item:last-child { margin-bottom: 0; }
-  .quiz-q {
-    font-size: 16.5px;
-    font-family: "Pretendard", sans-serif;
-    font-weight: 700;
-    margin-bottom: 8px;
-  }
-  .ox-row {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-  }
+  .quiz-q { font-size: 16px; font-family: "Pretendard", sans-serif; font-weight: 800; margin-bottom: 8px; line-height: 1.5; color: var(--ink); word-break: keep-all; }
+  .ox-row { display: flex; gap: 10px; align-items: center; }
   .ox-btn {
-    flex: 1;
-    padding: 8px 0;
-    font-size: 20px;
-    font-family: "Jua", sans-serif;
-    border-radius: 10px;
-    border: 2px solid #fda4af;
-    background: #fff;
-    color: #be123c;
-    cursor: pointer;
+    flex: 1; min-height: 48px; padding: 6px 0; font-size: 22px; font-family: inherit;
+    border-radius: 10px; border: 2px solid var(--pink-line); background: var(--card);
+    color: var(--pink-ink); cursor: pointer; -webkit-tap-highlight-color: transparent;
   }
-  .ox-btn.correct {
-    background: #dcfce7;
-    border-color: #22c55e;
-    color: #15803d;
+  .ox-btn.correct { background: var(--ok-bg); border-color: var(--ok-ink); color: var(--ok-ink); }
+  .ox-btn.wrong { background: var(--bad-bg); border-color: var(--bad-ink); color: var(--bad-ink); }
+  .quiz-msg { margin-top: 6px; font-size: 13px; font-weight: 700; color: var(--ok-ink); min-height: 20px; font-family: "Pretendard", sans-serif; }
+
+  .page-banner { display: flex; align-items: center; gap: 10px; padding: 12px 18px; background: var(--banner-bg); color: var(--banner-ink); font-weight: 900; font-size: 16px; }
+  .page-num { display: inline-flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.4); border-radius: 999px; padding: 1px 10px; font-size: 12px; font-weight: 800; }
+  .learn-section { padding: 16px 18px 18px; background: var(--soft); display: flex; flex-direction: column; gap: 14px; }
+  .learn-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  @media (min-width: 740px) { .learn-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  .learn-box { border-radius: 16px; padding: 14px 16px; border: 2px solid var(--card-line); background: var(--card); min-width: 0; }
+  .learn-box h3 { margin: 0 0 8px; font-size: 17px; color: var(--heading); line-height: 1.35; }
+  .learn-box.blue { background: var(--sky-light-bg); border-color: var(--line); }
+  .learn-box.sunny { background: var(--sunny-bg); border-color: var(--sunny-line); }
+  .learn-box.sunny h3 { color: var(--sunny-ink); }
+  .learn-box.violet { background: var(--violet-bg); border-color: var(--violet-line); }
+  .learn-box.violet h3 { color: var(--violet-ink); }
+
+  .trace-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .trace-item { min-width: 0; }
+  .big-trace {
+    position: relative; aspect-ratio: 1 / 1;
+    border: 2px solid var(--grid-strong); border-radius: 14px; background: var(--guide-bg);
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
   }
-  .ox-btn.wrong {
-    background: #fee2e2;
-    border-color: #ef4444;
-    color: #b91c1c;
+  .big-trace::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dashed var(--guide-line); }
+  .big-trace::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 2px dashed var(--guide-line); }
+  .big-trace span { position: relative; z-index: 1; font-size: clamp(72px, 22vw, 120px); font-weight: 900; color: var(--guide-char); line-height: 1; }
+  .trace-label { margin-top: 4px; text-align: center; font-size: 15px; font-weight: 800; color: var(--heading); font-family: "Pretendard", sans-serif; }
+
+  .eng-word { font-size: clamp(36px, 10vw, 46px); font-weight: 900; color: var(--heading); line-height: 1.1; }
+  .eng-meta { margin-top: 4px; font-size: 14px; font-weight: 800; color: var(--sky); font-family: "Pretendard", sans-serif; }
+  .four-line-guide { margin-top: 10px; }
+  .fl-row { position: relative; height: 66px; border-top: 2px solid var(--fl-line); border-bottom: 1px dashed var(--fl-dash); }
+  .fl-row + .fl-row { margin-top: 12px; }
+  .fl-row::before { content: ""; position: absolute; left: 0; right: 0; top: 70%; border-top: 2px solid var(--fl-line); }
+  .fl-guide { position: absolute; left: 10px; top: 70%; transform: translateY(-88%); font-size: clamp(36px, 11vw, 52px); font-weight: 900; color: var(--fl-guide); line-height: 1; white-space: nowrap; pointer-events: none; }
+
+  .pure-word { font-size: clamp(34px, 10vw, 46px); font-weight: 900; color: var(--sunny-accent); line-height: 1.2; }
+  .pure-tag { display: inline-block; vertical-align: middle; margin-left: 8px; font-size: 11px; font-weight: 800; background: var(--sunny-accent); color: var(--card); border-radius: 999px; padding: 2px 9px; font-family: "Pretendard", sans-serif; }
+  .pure-meaning, .pure-example { margin: 6px 0 0; font-size: 15px; color: var(--ink); font-family: "Pretendard", sans-serif; font-weight: 600; line-height: 1.65; }
+  .quote-text { margin: 4px 0 6px; font-size: 17px; font-weight: 800; color: var(--sunny-ink); line-height: 1.55; font-family: "Pretendard", sans-serif; word-break: keep-all; }
+  .quote-origin { margin: 0; font-size: 15px; font-weight: 800; color: var(--ink); font-family: "Pretendard", sans-serif; }
+  .quote-source { margin: 4px 0 0; font-size: 12px; color: var(--muted); font-family: "Pretendard", sans-serif; }
+
+  .nq-item { border: 2px solid var(--violet-line); border-radius: 12px; padding: 12px 14px; background: var(--card); margin-top: 10px; }
+  .nq-q { margin: 0; font-size: 17px; font-weight: 800; color: var(--ink); line-height: 1.45; font-family: "Pretendard", sans-serif; word-break: keep-all; }
+  .nq-hint { margin: 4px 0 8px; font-size: 13px; color: var(--muted); font-family: "Pretendard", sans-serif; }
+  .pill-btn {
+    min-height: 44px; padding: 8px 14px; border-radius: 12px; border: 2px solid var(--btn-line);
+    background: var(--btn-bg); color: var(--btn-ink); font-family: "Pretendard", sans-serif;
+    font-size: 13.5px; font-weight: 800; cursor: pointer; -webkit-tap-highlight-color: transparent;
   }
-  .quiz-msg {
-    margin-top: 6px;
-    font-size: 14px;
-    font-weight: 700;
-    color: #15803d;
-    min-height: 20px;
-  }
-  .footer-friend {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 14px 22px 18px;
-    border-top: 2px dashed var(--line);
-    background: #fff;
-  }
-  .footer-friend img {
-    width: 64px;
-    height: 64px;
-    object-fit: contain;
-    flex-shrink: 0;
-  }
-  .footer-text {
-    font-size: 17px;
-    color: var(--sky-deep);
+  .pill-btn:active { transform: scale(0.97); }
+  .pill-btn.primary { background: var(--badge-bg); color: var(--badge-ink); border-color: transparent; }
+  .nq-answer { margin: 8px 0 0; padding: 8px 10px; border-radius: 8px; background: var(--ok-bg); color: var(--ok-ink); font-size: 15px; font-weight: 800; font-family: "Pretendard", sans-serif; }
+  .hidden { display: none; }
+
+  .answers-card { background: var(--answers-bg); border: 2px solid var(--answers-line); border-radius: 16px; padding: 14px 16px; }
+  .answers-card h3 { margin: 0 0 6px; font-size: 18px; color: var(--answers-ink); }
+  .ans-row { margin: 6px 0; font-size: 14.5px; line-height: 1.6; color: var(--ink); font-family: "Pretendard", sans-serif; font-weight: 600; word-break: keep-all; }
+  .ans-row b { color: var(--answers-ink); }
+  .ans-note { margin: 8px 0 0; font-size: 12px; color: var(--muted); font-family: "Pretendard", sans-serif; }
+
+  .footer-friend { display: flex; align-items: center; gap: 14px; padding: 14px 18px 18px; border-top: 2px dashed var(--line); background: var(--card); }
+  .footer-friend img { width: 64px; height: 64px; object-fit: contain; flex-shrink: 0; }
+  .footer-text { font-size: 16px; color: var(--heading); min-width: 0; }
+  .footer-text small { font-size: 13px; color: var(--muted); font-family: "Pretendard", sans-serif; }
+
+  @media print {
+    :root, html[data-theme="dark"] {
+      --bg: #fff; --paper: #fff; --ink: #1e293b; --muted: #475569; --line: #bae6fd;
+      --heading: #0369a1; --sky: #0284c7; --sky-light-bg: #e0f2fe; --soft: #f8fafc;
+      --card: #fff; --card-line: #cbd5e1; --sunny-bg: #fef9c3; --sunny-line: #facc15;
+      --sunny-ink: #713f12; --sunny-accent: #92400e; --mint-bg: #ecfdf5; --mint-line: #34d399;
+      --mint-ink: #065f46; --mint-sub: #047857; --pink-bg: #fff1f2; --pink-line: #fb7185;
+      --pink-ink: #be123c; --violet-bg: #f5f3ff; --violet-line: #c4b5fd; --violet-ink: #6b21a8;
+      --guide-bg: #fff; --guide-line: #dbe3ee; --guide-char: #c2cee0; --grid-strong: #0369a1;
+      --fl-line: #7b96b8; --fl-dash: #a8bad2; --fl-guide: #c2cee0; --btn-bg: #fff; --btn-ink: #0369a1;
+      --btn-line: #bae6fd; --badge-bg: #0284c7; --badge-ink: #fff; --banner-bg: #0369a1;
+      --banner-ink: #fff; --ok-bg: #dcfce7; --ok-ink: #166534; --bad-bg: #fee2e2; --bad-ink: #b91c1c;
+      --answers-bg: #ecfdf5; --answers-line: #34d399; --answers-ink: #065f46;
+    }
+    .topbar { display: none !important; }
+    body { background: #fff; padding: 0; }
+    .paper { max-width: none; border: none; border-radius: 0; box-shadow: none; }
+    .story, .box, .learn-box, .answers-card { break-inside: avoid; }
+    .learn-section, .bottom-grid { background: #fff; }
   }
 </style>
 </head>
 <body>
+
+<nav class="topbar" aria-label="신문 도구 모음">
+  <div class="topbar-in">
+    <span class="tb-title">🐥 서하 신문 · 제3호</span>
+    <div class="tb-actions">
+      <a class="tb-btn" href="../index.html">🏠 홈</a>
+      <button class="tb-btn" id="themeToggle" type="button" aria-pressed="false">🌙 다크</button>
+      <a class="tb-btn" href="../news/index.html">📰 서윤(10세)</a>
+      <button class="tb-btn primary" type="button" onclick="window.print()">🖨️ 인쇄/PDF</button>
+    </div>
+  </div>
+</nav>
+
 <div class="paper">
   <div class="masthead">
     <div class="meta-row">
@@ -271,9 +344,31 @@
       <span>6살 서하를 위한 쉬운 어린이 신문</span>
     </div>
     <h1 class="paper-title">🐥 서하의 재미있는 신문</h1>
+
+    <div class="weather-card" role="group" aria-label="오늘의 대전 날씨">
+      <svg class="weather-icon" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="23" cy="23" r="11" fill="#fbbf24"/>
+        <g stroke="#fbbf24" stroke-width="3" stroke-linecap="round">
+          <line x1="23" y1="3" x2="23" y2="7"/>
+          <line x1="23" y1="39" x2="23" y2="43"/>
+          <line x1="3" y1="23" x2="7" y2="23"/>
+          <line x1="39" y1="23" x2="43" y2="23"/>
+          <line x1="9" y1="9" x2="12" y2="12"/>
+          <line x1="34" y1="34" x2="37" y2="37"/>
+          <line x1="9" y1="37" x2="12" y2="34"/>
+          <line x1="34" y1="12" x2="37" y2="9"/>
+        </g>
+        <path d="M18 50h30a10 10 0 0 0 0-20 13 13 0 0 0-25-4 11 11 0 0 0-5 24z" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2"/>
+      </svg>
+      <div class="weather-text">
+        <div class="weather-main">대전 <strong>-3℃ ~ 2℃</strong> · 맑음/흐림 · 미세먼지 <strong>좋음</strong></div>
+        <div class="weather-credit">날씨: <a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener noreferrer">&#xF8FF; Weather</a> · <a href="https://www.airkorea.or.kr/" target="_blank" rel="noopener noreferrer">AirKorea · 한국환경공단</a></div>
+      </div>
+    </div>
+
     <div class="cheer-box">
       <div><strong>오늘의 응원:</strong> 서하야 안녕! 신나는 토요일 아침이야, 오늘도 재미있는 이야기 읽어 보자!</div>
-      <div class="mission-line">⭐ 오늘의 미션: 큰 글씨 낱말 4개 손가락으로 짚으며 소리 내어 읽기!</div>
+      <div class="mission-line">⭐ 오늘의 미션: 큰 글씨 낱말 4개 손가락으로 짚으며 소리 내어 읽고, 따라 써 보기!</div>
     </div>
   </div>
 
@@ -286,6 +381,7 @@
         <div class="photo-wrap"><img src="pic_ski1.jpg" alt="하늘을 나는 스키 점프 선수"></div>
         <div class="photo-wrap"><img src="pic_ski2.jpg" alt="V 모양으로 날아가는 스키 점프"></div>
       </div>
+      <div class="source">출처: <a href="https://www.guinnessworldrecords.com/news/2017/3/austrias-stefan-kraft-breaks-world-record-after-landing-253-5m-ski-jump" target="_blank" rel="noopener noreferrer">기네스 세계기록 · 기사 보기 ↗</a></div>
     </article>
 
     <article class="story">
@@ -296,6 +392,7 @@
         <div class="photo-wrap"><img src="pic_dino1.jpg" alt="트리케라톱스 화석"></div>
         <div class="photo-wrap"><img src="pic_dino2.jpg" alt="옆에서 본 트리케라톱스"></div>
       </div>
+      <div class="source">출처: <a href="https://www.nhm.ac.uk/discover/dino-directory/triceratops.html" target="_blank" rel="noopener noreferrer">Natural History Museum · 기사 보기 ↗</a></div>
     </article>
 
     <article class="story">
@@ -306,6 +403,7 @@
         <div class="photo-wrap"><img src="pic_sea1.jpg" alt="문어와 빨판"></div>
         <div class="photo-wrap"><img src="pic_sea2.jpg" alt="아기를 품은 아빠 해마"></div>
       </div>
+      <div class="source">출처: <a href="https://www.nhm.ac.uk/discover/octopuses-keep-surprising-us-here-are-eight-examples-how.html" target="_blank" rel="noopener noreferrer">Natural History Museum · 문어 이야기 ↗</a> · <a href="https://oceanservice.noaa.gov/facts/seahorse.html" target="_blank" rel="noopener noreferrer">NOAA · 해마 ↗</a></div>
     </article>
 
     <article class="story">
@@ -316,28 +414,33 @@
         <div class="photo-wrap"><img src="pic_body1.jpg" alt="물을 마시는 아이"></div>
         <div class="photo-wrap"><img src="pic_body2.jpg" alt="새근새근 자는 아기"></div>
       </div>
+      <div class="source">출처: <a href="https://kidshealth.org/en/parents/hiccup.html" target="_blank" rel="noopener noreferrer">KidsHealth · 딸꾹질 이야기 ↗</a></div>
     </article>
   </div>
 
   <div class="bottom-grid">
     <div class="box box-words">
-      <h3>🔤 오늘의 큰 글씨 낱말 (눌러 봐요!)</h3>
+      <h3>✏️ 오늘의 큰 글씨 낱말 따라 쓰기 (눌러 봐요!)</h3>
       <div class="word-cards">
-        <button class="word-btn" onclick="readWord(this, '스키점프')">
-          <span class="word-big">⛷️ 스키점프</span>
-          <span class="word-sub">하늘 나는 스키</span>
+        <button class="word-btn" type="button" onclick="readWord(this, '스키점프')">
+          <span class="word-title">⛷️ 스키점프 <small>하늘 나는 스키</small></span>
+          <span class="trace-word" aria-hidden="true"><span class="trace-box"><span>스</span></span><span class="trace-box"><span>키</span></span><span class="trace-box"><span>점</span></span><span class="trace-box"><span>프</span></span></span>
+          <span class="word-sub">눌러서 소리 내어 읽어 봐요!</span>
         </button>
-        <button class="word-btn" onclick="readWord(this, '공룡뿔')">
-          <span class="word-big">🦕 공룡뿔</span>
-          <span class="word-sub">뿔이 3개인 공룡</span>
+        <button class="word-btn" type="button" onclick="readWord(this, '공룡뿔')">
+          <span class="word-title">🦕 공룡뿔 <small>뿔이 3개인 공룡</small></span>
+          <span class="trace-word" aria-hidden="true"><span class="trace-box"><span>공</span></span><span class="trace-box"><span>룡</span></span><span class="trace-box"><span>뿔</span></span></span>
+          <span class="word-sub">눌러서 소리 내어 읽어 봐요!</span>
         </button>
-        <button class="word-btn" onclick="readWord(this, '문어')">
-          <span class="word-big">🐙 문어</span>
-          <span class="word-sub">심장 3개 바다친구</span>
+        <button class="word-btn" type="button" onclick="readWord(this, '문어')">
+          <span class="word-title">🐙 문어 <small>심장 3개 바다친구</small></span>
+          <span class="trace-word" aria-hidden="true"><span class="trace-box"><span>문</span></span><span class="trace-box"><span>어</span></span></span>
+          <span class="word-sub">눌러서 소리 내어 읽어 봐요!</span>
         </button>
-        <button class="word-btn" onclick="readWord(this, '딸꾹질')">
-          <span class="word-big">💧 딸꾹질</span>
-          <span class="word-sub">놀란 근육 소리</span>
+        <button class="word-btn" type="button" onclick="readWord(this, '딸꾹질')">
+          <span class="word-title">💧 딸꾹질 <small>놀란 근육 소리</small></span>
+          <span class="trace-word" aria-hidden="true"><span class="trace-box"><span>딸</span></span><span class="trace-box"><span>꾹</span></span><span class="trace-box"><span>질</span></span></span>
+          <span class="word-sub">눌러서 소리 내어 읽어 봐요!</span>
         </button>
       </div>
     </div>
@@ -347,46 +450,140 @@
       <div class="quiz-item">
         <div class="quiz-q">1. 트리케라톱스는 고기를 먹는 무서운 육식 공룡이에요.</div>
         <div class="ox-row">
-          <button class="ox-btn" onclick="checkOx(this, true, false, '아쉬워요! 트리케라톱스는 풀을 먹는 초식 공룡이에요!')">⭕</button>
-          <button class="ox-btn" onclick="checkOx(this, false, false, '딩동댕! 풀과 나뭇잎을 먹는 순한 초식 공룡이에요!')">❌</button>
+          <button class="ox-btn" type="button" onclick="checkOx(this, true, false, '아쉬워요! 트리케라톱스는 풀을 먹는 초식 공룡이에요!')">⭕</button>
+          <button class="ox-btn" type="button" onclick="checkOx(this, false, false, '딩동댕! 풀과 나뭇잎을 먹는 순한 초식 공룡이에요!')">❌</button>
         </div>
         <div class="quiz-msg"></div>
       </div>
       <div class="quiz-item">
         <div class="quiz-q">2. 바닷속 해마는 아빠가 배에 알을 품어 아기를 낳아요.</div>
         <div class="ox-row">
-          <button class="ox-btn" onclick="checkOx(this, true, true, '딩동댕! 아빠 해마가 배 주머니에서 아기를 키워 낳아요!')">⭕</button>
-          <button class="ox-btn" onclick="checkOx(this, false, true, '아쉬워요! 해마는 진짜 아빠가 아기를 낳는답니다!')">❌</button>
+          <button class="ox-btn" type="button" onclick="checkOx(this, true, true, '딩동댕! 아빠 해마가 배 주머니에서 아기를 키워 낳아요!')">⭕</button>
+          <button class="ox-btn" type="button" onclick="checkOx(this, false, true, '아쉬워요! 해마는 진짜 아빠가 아기를 낳는답니다!')">❌</button>
         </div>
         <div class="quiz-msg"></div>
       </div>
     </div>
   </div>
 
+  <!-- ==================== 2쪽 · 교양 한 입 & 두뇌 놀이 ==================== -->
+  <div class="page-banner"><span class="page-num">2쪽</span> 교양 한 입 &amp; 두뇌 놀이</div>
+
+  <section class="learn-section">
+    <div class="learn-grid">
+      <div class="learn-box blue">
+        <h3>🈶 오늘의 한자 따라 쓰기 — 天 · 山</h3>
+        <p style="margin:0 0 10px;font-size:14px;font-family:'Pretendard',sans-serif;font-weight:600;color:var(--ink);">天은 ‘하늘’, 山은 ‘산(뫼)’이에요. 연한 글씨를 따라 써 보세요!</p>
+        <div class="trace-grid">
+          <div class="trace-item"><div class="big-trace"><span>天</span></div><div class="trace-label">天 · 하늘 천</div></div>
+          <div class="trace-item"><div class="big-trace"><span>山</span></div><div class="trace-label">山 · 뫼 산</div></div>
+        </div>
+      </div>
+
+      <div class="learn-box blue">
+        <h3>🔤 오늘의 영어 표현</h3>
+        <div class="eng-word">sky</div>
+        <div class="eng-meta">🔊 발음: 스카이 · 뜻: 하늘</div>
+        <div class="four-line-guide" aria-label="영어 4선 노트 따라 쓰기">
+          <div class="fl-row"><span class="fl-guide">sky</span></div>
+          <div class="fl-row" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="learn-box sunny">
+        <h3>🌸 예쁜 순우리말 사전</h3>
+        <div class="pure-word">여우비<span class="pure-tag">순우리말</span></div>
+        <p class="pure-meaning"><b>뜻:</b> 맑은 날에 잠깐 내리는 비예요.</p>
+        <p class="pure-example"><b>예문:</b> 해가 반짝이는데 여우비가 내려요.</p>
+      </div>
+
+      <div class="learn-box sunny">
+        <h3>💬 오늘의 위인 명언</h3>
+        <blockquote class="quote-text">“혼자서는 적게 할 수 있지만, 함께하면 많은 일을 할 수 있어요.”</blockquote>
+        <div class="quote-origin">— 헬렌 켈러</div>
+        <div class="quote-source">출처: 헬렌 켈러 (Alone we can do so little; together we can do so much.)</div>
+      </div>
+
+      <div class="learn-box violet" style="grid-column:1 / -1;">
+        <h3>🤪 쉬운 넌센스 퀴즈</h3>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:10px;">
+          <div class="nq-item" style="margin-top:0;">
+            <p class="nq-q">1. 가장 빠른 새는?</p>
+            <p class="nq-hint">힌트: 하늘을 날아가는 새를 생각해 봐요!</p>
+            <button class="pill-btn reveal-btn" type="button">정답 보기</button>
+            <p class="nq-answer hidden">날아가는 새!</p>
+          </div>
+          <div class="nq-item" style="margin-top:0;">
+            <p class="nq-q">2. 코끼리를 냉장고에 넣으려면?</p>
+            <p class="nq-hint">힌트: 냉장고 문을 열고…!</p>
+            <button class="pill-btn reveal-btn" type="button">정답 보기</button>
+            <p class="nq-answer hidden">냉장고 문을 열고 코끼리를 넣어요!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="answers-card">
+      <h3>✅ 정답 모음</h3>
+      <div class="ans-row"><b>O / X 퀴즈:</b> 1. X (트리케라톱스는 풀과 나뭇잎을 먹는 초식 공룡이에요!) · 2. O (아빠 해마가 배 주머니에서 아기를 낳아요!)</div>
+      <div class="ans-row"><b>쉬운 넌센스 퀴즈:</b> 1. 날아가는 새 · 2. 냉장고 문을 열고 코끼리를 넣어요!</div>
+      <p class="ans-note">한자·영어·순우리말·낱말은 직접 따라 쓰며 익혀요!</p>
+    </div>
+  </section>
+
   <div class="footer-friend">
     <img src="roblox_noob.png" alt="로블록스 친구">
     <div class="footer-text">
       <strong>오늘의 착한 말:</strong> "사랑해요!"<br>
-      <span style="font-size:15px;color:#475569;">오늘도 즐겁게 읽은 서하 최고! 주말에 또 재미있게 놀자!</span>
+      <small>오늘도 즐겁게 읽은 서하 최고! 다음 신문은 월요일 아침에 만나요!</small>
     </div>
   </div>
 </div>
 
 <script>
-  function readWord(btn, w) {
-    btn.classList.add('word-done');
-    const sub = btn.querySelector('.word-sub');
-    sub.textContent = '⭐ 잘 읽었어요!';
-    try { localStorage.setItem('seoha_word_' + w, '1'); } catch (e) {}
+/* 테마 전환 */
+const rootEl = document.documentElement;
+const themeBtn = document.getElementById('themeToggle');
+function syncThemeBtn() {
+  const dark = rootEl.dataset.theme === 'dark';
+  themeBtn.textContent = dark ? '☀️ 라이트' : '🌙 다크';
+  themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+}
+themeBtn.addEventListener('click', () => {
+  const dark = rootEl.dataset.theme === 'dark';
+  if (dark) {
+    rootEl.dataset.theme = 'light';
+    try { localStorage.setItem('seoha_news_theme', 'light'); } catch (e) {}
+  } else {
+    rootEl.dataset.theme = 'dark';
+    try { localStorage.setItem('seoha_news_theme', 'dark'); } catch (e) {}
   }
-  function checkOx(btn, picked, answer, msg) {
-    const item = btn.closest('.quiz-item');
-    item.querySelectorAll('.ox-btn').forEach(b => b.classList.remove('correct', 'wrong'));
-    btn.classList.add(picked === answer ? 'correct' : 'wrong');
-    const m = item.querySelector('.quiz-msg');
-    m.style.color = picked === answer ? '#15803d' : '#be123c';
-    m.textContent = msg;
-  }
+  syncThemeBtn();
+});
+syncThemeBtn();
+
+function readWord(btn, w) {
+  btn.classList.add('word-done');
+  const sub = btn.querySelector('.word-sub');
+  sub.textContent = '⭐ 잘 읽었어요!';
+  try { localStorage.setItem('seoha_word_' + w, '1'); } catch (e) {}
+}
+function checkOx(btn, picked, answer, msg) {
+  const item = btn.closest('.quiz-item');
+  item.querySelectorAll('.ox-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+  btn.classList.add(picked === answer ? 'correct' : 'wrong');
+  const m = item.querySelector('.quiz-msg');
+  m.style.color = picked === answer ? 'var(--ok-ink)' : 'var(--bad-ink)';
+  m.textContent = msg;
+}
+document.querySelectorAll('.reveal-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.nq-item');
+    const ans = item.querySelector('.nq-answer');
+    const hidden = ans.classList.toggle('hidden');
+    btn.textContent = hidden ? '정답 보기' : '정답 숨기기';
+  });
+});
 </script>
 </body>
 </html>

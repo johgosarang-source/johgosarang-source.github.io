@@ -4,104 +4,239 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>서윤이의 어린이 일간 신문</title>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('seoyoon_news_theme');
+      if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved;
+      else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  })();
+</script>
 <style>
   :root {
-    --navy: #0f294a;
-    --navy-light: #1e4273;
+    color-scheme: light;
+    --bg: #f4f2ec;
+    --paper: #ffffff;
     --ink: #111827;
     --muted: #4b5563;
-    --bg: #f8f7f3;
-    --paper: #ffffff;
     --line: #d6d3c9;
-    --accent: #dbeafe;
+    --heading: #0f294a;
+    --heading-soft: #1e4273;
+    --badge-bg: #0f294a;
+    --badge-ink: #ffffff;
+    --banner-bg: #0f294a;
+    --banner-ink: #ffffff;
+    --soft: #f8fafc;
+    --accent-bg: #eff6ff;
+    --accent-line: #bfdbfe;
+    --accent-ink: #1e3a8a;
+    --card: #ffffff;
+    --card-line: #cbd5e1;
     --word-bg: #fef3c7;
     --word-line: #d97706;
-    --roblox: #2563eb;
+    --word-ink: #92400e;
+    --link: #1d4ed8;
+    --btn-bg: #ffffff;
+    --btn-ink: #0f294a;
+    --btn-line: #cbd5e1;
+    --guide-bg: #ffffff;
+    --guide-line: #dbe3ee;
+    --guide-char: #c2cee0;
+    --grid-strong: #1e3a8a;
+    --fl-line: #7b96b8;
+    --fl-dash: #a8bad2;
+    --fl-guide: #c2cee0;
+    --ok-bg: #dcfce7;
+    --ok-ink: #166534;
+    --bad-bg: #fee2e2;
+    --bad-ink: #b91c1c;
+    --answers-bg: #f0fdf4;
+    --answers-line: #86efac;
+    --answers-ink: #166534;
+    --masthead-from: #f3f6fb;
+    --shadow: 0 8px 28px rgba(15, 41, 74, 0.08);
+  }
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0b1220;
+    --paper: #0f172a;
+    --ink: #e5e7eb;
+    --muted: #94a3b8;
+    --line: #334155;
+    --heading: #bfdbfe;
+    --heading-soft: #93c5fd;
+    --badge-bg: #1d4ed8;
+    --badge-ink: #ffffff;
+    --banner-bg: #1d4ed8;
+    --banner-ink: #ffffff;
+    --soft: #111c33;
+    --accent-bg: #172554;
+    --accent-line: #1e40af;
+    --accent-ink: #bfdbfe;
+    --card: #0f172a;
+    --card-line: #334155;
+    --word-bg: #422006;
+    --word-line: #f59e0b;
+    --word-ink: #fcd34d;
+    --link: #93c5fd;
+    --btn-bg: #1e293b;
+    --btn-ink: #e2e8f0;
+    --btn-line: #475569;
+    --guide-bg: #0b1220;
+    --guide-line: #334155;
+    --guide-char: #52627c;
+    --grid-strong: #93c5fd;
+    --fl-line: #64748b;
+    --fl-dash: #475569;
+    --fl-guide: #52627c;
+    --ok-bg: #14532d;
+    --ok-ink: #bbf7d0;
+    --bad-bg: #7f1d1d;
+    --bad-ink: #fecaca;
+    --answers-bg: #052e16;
+    --answers-line: #166534;
+    --answers-ink: #86efac;
+    --masthead-from: #111c33;
+    --shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
   }
   * { box-sizing: border-box; }
+  html, body { max-width: 100%; overflow-x: hidden; }
   body {
     margin: 0;
     background: var(--bg);
     color: var(--ink);
     font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
     line-height: 1.65;
-    padding: 12px 12px calc(32px + env(safe-area-inset-bottom));
+    padding: 0 12px calc(32px + env(safe-area-inset-bottom));
   }
+  /* ---------- 상단 바 ---------- */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    margin: 0 -12px 10px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  }
+  .topbar-in {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 8px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .tb-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--heading);
+    margin-right: auto;
+    white-space: nowrap;
+  }
+  .tb-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tb-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 6px 10px;
+    font-size: 12.5px;
+    font-weight: 800;
+    font-family: inherit;
+    line-height: 1.2;
+    color: var(--btn-ink);
+    background: var(--btn-bg);
+    border: 1px solid var(--btn-line);
+    border-radius: 10px;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tb-btn:active { transform: scale(0.97); }
+  .tb-btn.primary { background: var(--badge-bg); color: var(--badge-ink); border-color: transparent; }
+
   .paper {
     max-width: 980px;
     margin: 0 auto;
     background: var(--paper);
     border: 1px solid var(--line);
     border-radius: 14px;
-    box-shadow: 0 8px 28px rgba(15, 41, 74, 0.08);
+    box-shadow: var(--shadow);
     overflow: hidden;
   }
   .masthead {
-    padding: 20px 22px 16px;
-    border-bottom: 3px double var(--navy);
-    background: linear-gradient(180deg, #f3f6fb 0%, #ffffff 100%);
+    padding: 18px 18px 14px;
+    border-bottom: 3px double var(--heading);
+    background: linear-gradient(180deg, var(--masthead-from) 0%, var(--paper) 100%);
   }
   .meta-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 8px;
-    font-size: 13px;
-    color: var(--navy-light);
-    font-weight: 700;
+    gap: 4px 8px;
+    font-size: 12.5px;
+    color: var(--heading-soft);
+    font-weight: 800;
   }
   .paper-title {
-    margin: 8px 0 4px;
-    font-size: clamp(26px, 5vw, 38px);
+    margin: 6px 0 4px;
+    font-size: clamp(25px, 6vw, 38px);
     font-weight: 900;
-    color: var(--navy);
+    color: var(--heading);
     letter-spacing: -0.02em;
     font-family: "Do Hyeon", "Jua", "Pretendard", sans-serif;
+    line-height: 1.25;
   }
+  .weather-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: var(--accent-bg);
+    border: 1.5px solid var(--accent-line);
+    border-radius: 12px;
+    color: var(--heading);
+  }
+  .weather-icon { flex: 0 0 40px; width: 40px; height: 40px; display: block; }
+  .weather-main { font-size: 13.5px; font-weight: 700; line-height: 1.45; }
+  .weather-main strong { font-weight: 900; }
+  .weather-credit { font-size: 11px; color: var(--muted); line-height: 1.4; margin-top: 1px; }
+  .weather-credit a { color: var(--link); text-decoration: none; }
+  .weather-credit a:hover { text-decoration: underline; }
   .cheer-banner {
-    margin-top: 12px;
-    background: #eff6ff;
-    border-left: 4px solid var(--navy);
+    margin-top: 10px;
+    background: var(--accent-bg);
+    border-left: 4px solid var(--heading);
     border-radius: 8px;
-    padding: 10px 14px;
-    font-size: 14.5px;
-    color: var(--navy);
+    padding: 10px 12px;
+    font-size: 14px;
+    color: var(--heading);
   }
-  .cheer-banner strong { color: var(--navy); }
-  .mission-line {
-    margin-top: 4px;
-    color: #1e3a8a;
-    font-weight: 700;
-  }
+  .cheer-banner strong { color: var(--heading); }
+  .mission-line { margin-top: 4px; color: var(--accent-ink); font-weight: 700; }
   .hint-bar {
-    padding: 8px 22px;
-    background: #fffbeb;
-    border-bottom: 1px solid #fde68a;
-    font-size: 13px;
-    color: #92400e;
+    padding: 8px 18px;
+    background: var(--word-bg);
+    border-bottom: 1px solid var(--word-line);
+    font-size: 12.5px;
+    color: var(--word-ink);
   }
-  .grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr); }
   @media (min-width: 760px) {
-    .grid {
-      grid-template-columns: 1fr 1fr;
-    }
-    .col-left {
-      border-right: 1px solid var(--line);
-    }
+    .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .col-left { border-right: 1px solid var(--line); }
   }
-  .article {
-    padding: 18px 22px;
-    border-bottom: 1px solid var(--line);
-  }
+  .article { padding: 16px 18px; border-bottom: 1px solid var(--line); min-width: 0; }
   .cat-badge {
     display: inline-block;
-    background: var(--navy);
-    color: #fff;
+    background: var(--badge-bg);
+    color: var(--badge-ink);
     font-size: 11.5px;
     font-weight: 800;
     padding: 2px 9px;
@@ -110,121 +245,222 @@
   }
   .article h2 {
     margin: 0 0 10px;
-    font-size: 19px;
-    line-height: 1.35;
-    color: var(--navy);
+    font-size: clamp(17px, 4.6vw, 19px);
+    line-height: 1.38;
+    color: var(--heading);
     font-weight: 800;
-  }
-  .article p {
-    margin: 0;
-    font-size: 15.5px;
-    color: var(--ink);
     word-break: keep-all;
   }
+  .article p { margin: 0; font-size: 15px; color: var(--ink); word-break: keep-all; }
   .photo-box {
     margin: 12px 0 8px;
     border-radius: 10px;
     overflow: hidden;
-    border: 1px solid #e5e7eb;
-    background: #f9fafb;
+    border: 1px solid var(--card-line);
+    background: var(--soft);
   }
-  .photo-box img {
-    display: block;
-    width: 100%;
-    max-height: 240px;
-    object-fit: cover;
-  }
-  .photo-box img.contain {
-    object-fit: contain;
-    max-height: 260px;
-    background: #fff;
-  }
-  .caption {
-    padding: 6px 10px;
-    font-size: 12px;
-    color: var(--muted);
-    background: #f9fafb;
-    border-top: 1px solid #f1f5f9;
-  }
-  .mini-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 12px;
-    font-size: 13.5px;
-  }
-  .mini-table th, .mini-table td {
-    border: 1px solid #cbd5e1;
-    padding: 6px 8px;
-    text-align: left;
-  }
-  .mini-table th {
-    background: #f1f5f9;
-    color: var(--navy);
-    font-weight: 800;
-  }
+  .photo-box img { display: block; width: 100%; max-width: 100%; height: auto; max-height: 240px; object-fit: cover; }
+  .photo-box img.contain { object-fit: contain; max-height: 260px; background: var(--card); }
+  .caption { padding: 6px 10px; font-size: 11.5px; color: var(--muted); background: var(--soft); border-top: 1px solid var(--line); }
+  .source { margin-top: 10px; font-size: 12px; color: var(--muted); word-break: break-all; }
+  .source a { color: var(--link); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+  .mini-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+  .mini-table th, .mini-table td { border: 1px solid var(--card-line); padding: 6px 8px; text-align: left; }
+  .mini-table th { background: var(--soft); color: var(--heading); font-weight: 800; }
   .dict-word {
     background: var(--word-bg);
     border-bottom: 2px dashed var(--word-line);
     padding: 0 3px;
     border-radius: 4px;
     font-weight: 700;
-    color: #92400e;
+    color: var(--word-ink);
     cursor: pointer;
     display: inline-block;
   }
   .dict-word:active { transform: scale(0.97); }
-  .bottom-strip {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 14px;
-    padding: 18px 22px;
-    background: #f8fafc;
-  }
-  @media (min-width: 760px) {
-    .bottom-strip {
-      grid-template-columns: 1.25fr 1fr;
-    }
-  }
+  .bottom-strip { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 16px 18px; background: var(--soft); }
+  @media (min-width: 760px) { .bottom-strip { grid-template-columns: 1.25fr 1fr; } }
   .box-card {
-    background: #fff;
-    border: 1px solid #cbd5e1;
-    border-radius: 12px;
+    background: var(--card);
+    border: 1.5px solid var(--card-line);
+    border-radius: 14px;
     padding: 14px 16px;
+    min-width: 0;
   }
-  .box-card h3 {
-    margin: 0 0 8px;
-    font-size: 15.5px;
-    color: var(--navy);
-  }
-  .hanja-big {
-    font-size: 21px;
-    font-weight: 800;
-    color: var(--navy);
-    margin-bottom: 4px;
-  }
-  .hanja-detail {
-    font-size: 13.5px;
-    color: #1e40af;
-    font-weight: 700;
-    margin-bottom: 6px;
-  }
-  .roblox-corner {
+  .box-card h3 { margin: 0 0 8px; font-size: 15.5px; color: var(--heading); line-height: 1.35; }
+  .card-sub { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
+  .hanja-big { font-size: 21px; font-weight: 800; color: var(--heading); margin-bottom: 4px; }
+  .hanja-detail { font-size: 13px; color: var(--heading-soft); font-weight: 700; margin-bottom: 6px; }
+  .roblox-corner { display: flex; align-items: center; gap: 14px; background: linear-gradient(135deg, var(--accent-bg) 0%, var(--word-bg) 100%); border: 1.5px solid var(--accent-line); }
+  .roblox-corner img { width: 78px; height: auto; flex-shrink: 0; }
+  .speech { font-size: 13.5px; color: var(--heading); font-weight: 600; }
+
+  /* ---------- 2쪽: 교양 한 입 & 두뇌 놀이 ---------- */
+  .page-banner {
     display: flex;
     align-items: center;
-    gap: 14px;
-    background: linear-gradient(135deg, #eff6ff 0%, #fef9c3 100%);
-    border: 1.5px solid #93c5fd;
+    gap: 10px;
+    padding: 12px 18px;
+    background: var(--banner-bg);
+    color: var(--banner-ink);
+    font-weight: 900;
+    font-size: 16px;
+    letter-spacing: -0.01em;
   }
-  .roblox-corner img {
-    width: 82px;
-    height: auto;
-    flex-shrink: 0;
+  .page-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 999px;
+    padding: 1px 10px;
+    font-size: 12px;
+    font-weight: 800;
   }
-  .speech {
-    font-size: 14px;
-    color: var(--navy);
-    font-weight: 600;
+  .learn-section { padding: 16px 18px 20px; background: var(--soft); display: flex; flex-direction: column; gap: 14px; }
+  .learn-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  @media (min-width: 760px) { .learn-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+
+  .trace-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .trace-item { min-width: 0; }
+  .trace-square {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border: 2px solid var(--grid-strong);
+    border-radius: 10px;
+    background: var(--guide-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
   }
+  .trace-square::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1.5px dashed var(--guide-line); }
+  .trace-square::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1.5px dashed var(--guide-line); }
+  .trace-char {
+    position: relative;
+    z-index: 1;
+    font-size: clamp(30px, 9.5vw, 54px);
+    font-weight: 900;
+    color: var(--guide-char);
+    line-height: 1;
+  }
+  .trace-label { margin-top: 4px; text-align: center; font-size: 12px; color: var(--muted); line-height: 1.3; }
+  .trace-label b { color: var(--heading); }
+  .trace-hint { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
+
+  .eng-phrase { font-size: clamp(28px, 8vw, 38px); font-weight: 900; color: var(--heading); line-height: 1.15; letter-spacing: -0.01em; }
+  .eng-meta { margin-top: 4px; font-size: 13px; font-weight: 700; color: var(--heading-soft); display: flex; flex-wrap: wrap; gap: 4px 12px; }
+  .four-line-guide { margin-top: 10px; }
+  .fl-row {
+    position: relative;
+    height: 70px;
+    border-top: 2px solid var(--fl-line);
+    border-bottom: 1px dashed var(--fl-dash);
+  }
+  .fl-row + .fl-row { margin-top: 12px; }
+  .fl-row::before { content: ""; position: absolute; left: 0; right: 0; top: 70%; border-top: 2px solid var(--fl-line); }
+  .fl-guide {
+    position: absolute;
+    left: 10px;
+    top: 70%;
+    transform: translateY(-88%);
+    font-size: clamp(34px, 10vw, 50px);
+    font-weight: 900;
+    color: var(--fl-guide);
+    line-height: 1;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .pure-word { font-size: clamp(32px, 9vw, 42px); font-weight: 900; color: var(--answers-ink); line-height: 1.2; }
+  .pure-tag { display: inline-block; vertical-align: middle; margin-left: 8px; font-size: 11px; font-weight: 800; background: var(--answers-ink); color: var(--paper); border-radius: 999px; padding: 2px 9px; }
+  .pure-meaning, .pure-example { margin: 6px 0 0; font-size: 13.5px; color: var(--ink); }
+  .pure-meaning b, .pure-example b { color: var(--heading); }
+  .quote-text { margin: 4px 0 6px; font-size: clamp(16px, 4.8vw, 19px); font-weight: 800; color: var(--word-ink); line-height: 1.5; word-break: keep-all; }
+  .quote-origin { margin: 0; font-size: 13.5px; font-weight: 800; color: var(--heading-soft); }
+  .quote-source { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+
+  .cross-wrap { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+  .cross-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(100%, 256px); flex: 0 0 auto; }
+  .cross-box { position: relative; aspect-ratio: 1 / 1; border: 2px solid var(--grid-strong); background: var(--card); margin: 0 -1px -1px 0; }
+  .cross-box.blocked { border-color: transparent; background: transparent; }
+  .cross-num { position: absolute; top: 1px; left: 3px; z-index: 2; font-size: 10px; font-weight: 900; color: var(--link); line-height: 1; pointer-events: none; }
+  .cross-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: transparent;
+    text-align: center;
+    padding: 12px 0 0;
+    font-family: inherit;
+    font-size: clamp(18px, 5.5vw, 22px);
+    font-weight: 900;
+    color: var(--ink);
+    border-radius: 0;
+  }
+  .cross-input:focus { outline: 2px solid var(--link); outline-offset: -2px; background: var(--accent-bg); }
+  .cross-input.ok { background: var(--ok-bg); color: var(--ok-ink); }
+  .cross-input.bad { background: var(--bad-bg); color: var(--bad-ink); }
+  .clues { flex: 1 1 190px; min-width: 0; font-size: 13px; line-height: 1.55; }
+  .clue-title { margin: 4px 0 3px; font-size: 13px; font-weight: 900; color: var(--heading); }
+  .clue-list { margin: 0 0 6px; padding-left: 18px; }
+  .clue-list li { margin: 2px 0; word-break: keep-all; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .pill-btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--btn-line);
+    background: var(--btn-bg);
+    color: var(--btn-ink);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pill-btn:active { transform: scale(0.97); }
+  .pill-btn.primary { background: var(--badge-bg); color: var(--badge-ink); border-color: transparent; }
+  .cross-msg { margin: 6px 0 0; min-height: 18px; font-size: 13px; font-weight: 800; color: var(--ok-ink); }
+
+  .nq-item { border: 1.5px solid var(--card-line); border-radius: 12px; padding: 12px 14px; margin-top: 10px; }
+  .nq-q { margin: 0; font-size: 15px; font-weight: 800; color: var(--ink); line-height: 1.45; }
+  .nq-hint { margin: 4px 0 8px; font-size: 12.5px; color: var(--muted); }
+  .nq-answer { margin: 8px 0 0; padding: 8px 10px; border-radius: 8px; background: var(--ok-bg); color: var(--ok-ink); font-size: 14.5px; font-weight: 800; }
+  .hidden { display: none; }
+
+  .dict-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  @media (min-width: 640px) { .dict-list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .dict-chip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    min-height: 44px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1.5px solid var(--word-line);
+    background: var(--word-bg);
+    color: var(--word-ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: left;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .dict-chip:active { transform: scale(0.97); }
+  .dict-chip small { font-weight: 600; font-size: 11px; opacity: 0.8; }
+  .answers-card { background: var(--answers-bg); border: 1.5px solid var(--answers-line); border-radius: 14px; padding: 14px 16px; }
+  .answers-card h3 { margin: 0 0 6px; font-size: 15.5px; color: var(--answers-ink); }
+  .ans-row { margin: 6px 0; font-size: 13px; line-height: 1.6; color: var(--ink); word-break: keep-all; }
+  .ans-row b { color: var(--answers-ink); }
+  .ans-note { margin: 8px 0 0; font-size: 11.5px; color: var(--muted); }
+
+  /* ---------- 모달 ---------- */
   .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -239,32 +475,16 @@
   .modal-card {
     width: 100%;
     max-width: 460px;
-    background: #fff;
+    background: var(--card);
+    color: var(--ink);
+    border: 1px solid var(--card-line);
     border-radius: 16px;
     padding: 18px 20px calc(18px + env(safe-area-inset-bottom));
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
   }
-  .modal-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 8px;
-  }
-  .modal-title {
-    font-size: 19px;
-    font-weight: 800;
-    color: var(--navy);
-  }
-  .close-btn {
-    border: none;
-    background: #f1f5f9;
-    color: #334155;
-    border-radius: 999px;
-    width: 30px;
-    height: 30px;
-    font-size: 16px;
-    cursor: pointer;
-  }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .modal-title { font-size: 19px; font-weight: 800; color: var(--heading); }
+  .close-btn { border: none; background: var(--soft); color: var(--ink); border-radius: 999px; width: 34px; height: 34px; font-size: 16px; cursor: pointer; }
   .dict-link {
     display: inline-block;
     margin-top: 12px;
@@ -276,9 +496,42 @@
     font-size: 13.5px;
     font-weight: 700;
   }
+
+  @media print {
+    :root, html[data-theme="dark"] {
+      --bg: #fff; --paper: #fff; --ink: #111827; --muted: #4b5563; --line: #d6d3c9;
+      --heading: #0f294a; --heading-soft: #1e4273; --badge-bg: #0f294a; --badge-ink: #fff;
+      --banner-bg: #0f294a; --banner-ink: #fff; --soft: #f8fafc; --accent-bg: #eff6ff;
+      --accent-line: #bfdbfe; --accent-ink: #1e3a8a; --card: #fff; --card-line: #cbd5e1;
+      --word-bg: #fef3c7; --word-line: #d97706; --word-ink: #92400e; --link: #1d4ed8;
+      --btn-bg: #fff; --btn-ink: #0f294a; --btn-line: #cbd5e1; --guide-bg: #fff;
+      --guide-line: #dbe3ee; --guide-char: #c2cee0; --grid-strong: #1e3a8a; --fl-line: #7b96b8;
+      --fl-dash: #a8bad2; --fl-guide: #c2cee0; --ok-bg: #dcfce7; --ok-ink: #166534;
+      --bad-bg: #fee2e2; --bad-ink: #b91c1c; --answers-bg: #f0fdf4; --answers-line: #86efac;
+      --answers-ink: #166534; --masthead-from: #f3f6fb;
+    }
+    .topbar, .modal-backdrop { display: none !important; }
+    body { background: #fff; padding: 0; }
+    .paper { max-width: none; border: none; border-radius: 0; box-shadow: none; }
+    .article, .box-card, .answers-card { break-inside: avoid; }
+    .learn-section, .bottom-strip { background: #fff; }
+  }
 </style>
 </head>
 <body>
+
+<nav class="topbar" aria-label="신문 도구 모음">
+  <div class="topbar-in">
+    <span class="tb-title">📰 서윤 신문 · 제8호</span>
+    <div class="tb-actions">
+      <a class="tb-btn" href="../index.html">🏠 홈</a>
+      <button class="tb-btn" id="themeToggle" type="button" aria-pressed="false">🌙 다크</button>
+      <a class="tb-btn" href="../news-seoha/index.html">🧒 서하(6세)</a>
+      <button class="tb-btn primary" type="button" onclick="window.print()">🖨️ 인쇄/PDF</button>
+    </div>
+  </div>
+</nav>
+
 <div class="paper">
   <header class="masthead">
     <div class="meta-row">
@@ -286,6 +539,28 @@
       <span>초등 어린이를 위한 맞춤 일간 신문</span>
     </div>
     <h1 class="paper-title">서윤이의 어린이 일간 신문</h1>
+
+    <div class="weather-card" role="group" aria-label="오늘의 대전 날씨">
+      <svg class="weather-icon" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="23" cy="23" r="11" fill="#fbbf24"/>
+        <g stroke="#fbbf24" stroke-width="3" stroke-linecap="round">
+          <line x1="23" y1="3" x2="23" y2="7"/>
+          <line x1="23" y1="39" x2="23" y2="43"/>
+          <line x1="3" y1="23" x2="7" y2="23"/>
+          <line x1="39" y1="23" x2="43" y2="23"/>
+          <line x1="9" y1="9" x2="12" y2="12"/>
+          <line x1="34" y1="34" x2="37" y2="37"/>
+          <line x1="9" y1="37" x2="12" y2="34"/>
+          <line x1="34" y1="12" x2="37" y2="9"/>
+        </g>
+        <path d="M18 50h30a10 10 0 0 0 0-20 13 13 0 0 0-25-4 11 11 0 0 0-5 24z" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2"/>
+      </svg>
+      <div class="weather-text">
+        <div class="weather-main">대전 <strong>-3℃ ~ 2℃</strong> · 맑음/흐림 · 미세먼지 <strong>좋음</strong></div>
+        <div class="weather-credit">날씨: <a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener noreferrer">&#xF8FF; Weather</a> · <a href="https://www.airkorea.or.kr/" target="_blank" rel="noopener noreferrer">AirKorea · 한국환경공단</a></div>
+      </div>
+    </div>
+
     <div class="cheer-banner">
       <div><strong>오늘의 응원:</strong> 서윤아, 신나는 토요일 아침이야! 오늘도 신문 읽고 세상 이야기와 새 단어를 쏙쏙 익혀 보자!</div>
       <div class="mission-line">오늘의 작은 미션: 경제 그래프에서 가장 비싼 케이크와 가장 싼 케이크의 가격 차이를 찾아 말해 보기!</div>
@@ -308,6 +583,7 @@
         <p>
           지난 9월 말부터 우리나라 주요 은행과 금융회사 37곳이 <span class="dict-word" data-word="해킹">해킹</span> 공격을 받아 약 47만 건의 개인정보가 빠져나간 사실이 알려졌어요. 최근 우리은행에서도 AI를 이용해 <span class="dict-word" data-word="2차 인증">2차 인증</span>을 뚫은 해킹으로 1만 4,175명의 이름과 전화번호 등이 유출됐어요. 다행히 주민등록번호와 계좌 비밀번호 같은 핵심 금융정보는 빠져나가지 않았지만, 금융당국은 22일 긴급 회의를 열어 보안 대책을 세우기로 했답니다. 비밀번호를 주기적으로 바꾸고 모르는 문자 링크는 누르지 않는 습관이 중요해요.
         </p>
+        <div class="source">원문: <a href="https://www.yna.co.kr/view/AKR20261217145451002" target="_blank" rel="noopener noreferrer">연합뉴스 · 기사 보기 ↗</a></div>
       </article>
 
       <article class="article">
@@ -320,6 +596,7 @@
         <p>
           크리스마스를 앞두고 호텔의 <span class="dict-word" data-word="프리미엄">프리미엄</span> 케이크가 최고 60만 원에 달해 화제가 되고 있어요. 신라호텔은 60만 원, 워커힐은 55만 원짜리 특별 케이크를 내놓은 반면, 동네 빵집과 마트·편의점에서는 1만~4만 원대 알뜰 케이크를 선보였어요. 세븐일레븐 1만 2,900원, 이마트 1만 6,980원, GS25 1만 8,800원 제품과 비교하면 최고가와 최저가가 약 46배나 차이 난답니다. <span class="dict-word" data-word="원재료">원재료</span> 가격이 오르면서 화려한 특별 케이크와 실속형 케이크의 선택 폭이 크게 넓어졌어요.
         </p>
+        <div class="source">원문: <a href="https://www.mk.co.kr/news/business/12234820" target="_blank" rel="noopener noreferrer">매일경제 · 기사 보기 ↗</a> (그래프: 각 사·언론 보도)</div>
       </article>
 
       <article class="article">
@@ -332,6 +609,7 @@
         <p>
           미국 펜실베이니아 주립대 연구팀이 지구에서 가장 튼튼한 <span class="dict-word" data-word="미생물">미생물</span>로 꼽히는 ‘물곰’ 약 6,000마리로 우주 생존 실험을 진행했어요. 물곰이 견딜 수 있는 방사선 양(6,000그레이)을 화성 환경과 비교해 보니, 흙이나 바위 아래에서 <span class="dict-word" data-word="자외선">자외선</span>만 피하면 무려 1,000년 이상 버틸 수 있다는 계산이 나왔어요. 그 절반의 방사선량이라면 최대 3만 9,000년도 견딜 수 있다고 해요. 이번 연구는 앞으로 우주인이 화성에 갈 때 생명체를 어떻게 보호할지 설계하는 데 큰 도움이 된답니다.
         </p>
+        <div class="source">원문: <a href="https://www.sciencedaily.com/releases/2026/12/261215010450.htm" target="_blank" rel="noopener noreferrer">ScienceDaily · 기사 보기 ↗</a></div>
       </article>
     </div>
 
@@ -346,6 +624,7 @@
         <p>
           서울 국립중앙박물관에서 18일부터 내년 3월 31일까지 ‘마리 앙투아네트 스타일’ 특별전이 열려요. 영국 빅토리아 앨버트 박물관과 함께 준비한 이번 전시에서는 화려한 <span class="dict-word" data-word="초상화">초상화</span>와 보석·드레스·가구 등 190여 점의 소장품을 만날 수 있어요. 전시실은 3부로 나뉘어 왕비의 패션이 어떻게 오늘날 문화와 예술로 이어졌는지 한눈에 보여 준답니다. 관람료는 어린이 4,000원, 청소년 6,000원, 성인 8,000원이라 겨울방학 나들이로 들르기 좋아요.
         </p>
+        <div class="source">원문: <a href="https://www.yna.co.kr/view/AKR20261217038151005" target="_blank" rel="noopener noreferrer">연합뉴스 · 기사 보기 ↗</a></div>
       </article>
 
       <article class="article">
@@ -358,6 +637,7 @@
         <p>
           국가유산청이 경남 함안을 경주·부여·공주·익산·고령에 이어 우리나라 여섯 번째 <span class="dict-word" data-word="고도">고도</span>(옛 도읍지)로 지정했어요. 함안은 약 1,500년 전 철기 문화가 꽃피었던 ‘아라가야’의 중심지로, 둘레 2.4km의 옛 성터와 유네스코 세계유산인 말이산 <span class="dict-word" data-word="고분">고분</span>군이 잘 남아 있어요. 이곳에서는 봉황이 장식된 금동관과 말 갑옷, 사람 모양 토기 같은 귀한 유물이 많이 발견됐답니다. 이번 지정으로 아라가야의 역사를 보존하고 가꾸는 사업이 더욱 활발해질 거예요.
         </p>
+        <div class="source">원문: <a href="https://www.yna.co.kr/view/AKR20261218090900005" target="_blank" rel="noopener noreferrer">연합뉴스 · 기사 보기 ↗</a></div>
       </article>
 
       <article class="article">
@@ -372,39 +652,25 @@
         </p>
         <table class="mini-table">
           <thead>
-            <tr>
-              <th>여자프로농구 (12/18)</th>
-              <th>1~4Q</th>
-              <th>연장</th>
-              <th>합계</th>
-            </tr>
+            <tr><th>여자프로농구 (12/18)</th><th>1~4Q</th><th>연장</th><th>합계</th></tr>
           </thead>
           <tbody>
-            <tr>
-              <td>하나은행 (승)</td>
-              <td>73</td>
-              <td>13</td>
-              <td><strong>86</strong></td>
-            </tr>
-            <tr>
-              <td>삼성생명</td>
-              <td>73</td>
-              <td>8</td>
-              <td>81</td>
-            </tr>
+            <tr><td>하나은행 (승)</td><td>73</td><td>13</td><td><strong>86</strong></td></tr>
+            <tr><td>삼성생명</td><td>73</td><td>8</td><td>81</td></tr>
           </tbody>
         </table>
+        <div class="source">원문: <a href="https://www.yna.co.kr/view/AKR20261218175500007" target="_blank" rel="noopener noreferrer">연합뉴스 · 기사 보기 ↗</a></div>
       </article>
     </div>
   </div>
 
   <section class="bottom-strip">
     <div class="box-card">
-      <h3>오늘의 사자성어 & 속담</h3>
+      <h3>오늘의 사자성어 &amp; 속담</h3>
       <div class="hanja-big">有備無患 (유비무환)</div>
       <div class="hanja-detail">有 있을 유 · 備 갖출 비 · 無 없을 무 · 患 근심 환</div>
       <div style="font-size:14px;margin-bottom:10px;">미리 준비가 되어 있으면 걱정할 일이 없다는 뜻이에요.</div>
-      <div style="border-top:1px dashed #cbd5e1;padding-top:10px;font-size:14px;">
+      <div style="border-top:1px dashed var(--card-line);padding-top:10px;font-size:14px;">
         <strong>오늘의 속담 — 천 리 길도 한 걸음부터:</strong> 아무리 큰일이라도 작은 첫걸음부터 차근차근 시작해야 이룰 수 있다는 말이에요.
       </div>
     </div>
@@ -412,8 +678,165 @@
     <div class="box-card roblox-corner">
       <img src="roblox_noob.png" alt="로블록스 친구">
       <div class="speech">
-        “서윤아! 토요일 신문도 끝까지 다 읽었네! 모르는 단어는 꼭 톡 눌러서 뜻도 보고 가자!”
+        “서윤아! 토요일 신문도 끝까지 다 읽었네! 모르는 단어는 꼭 톡 눌러서 뜻도 보고 가자! 다음 신문은 월요일 아침에 만나!”
       </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2쪽 · 교양 한 입 & 두뇌 놀이 ==================== -->
+  <div class="page-banner"><span class="page-num">2쪽</span> 교양 한 입 &amp; 두뇌 놀이</div>
+
+  <section class="learn-section">
+    <div class="learn-grid">
+      <!-- 한자 네모 칸 따라 쓰기 -->
+      <div class="box-card">
+        <h3>🈶 오늘의 한자 — 有備無患 (유비무환)</h3>
+        <p class="card-sub">미리 준비가 되어 있으면 걱정할 일이 없어요.</p>
+        <div class="trace-grid">
+          <div class="trace-item"><div class="trace-square"><span class="trace-char">有</span></div><div class="trace-label"><b>有</b> 있을 유</div></div>
+          <div class="trace-item"><div class="trace-square"><span class="trace-char">備</span></div><div class="trace-label"><b>備</b> 갖출 비</div></div>
+          <div class="trace-item"><div class="trace-square"><span class="trace-char">無</span></div><div class="trace-label"><b>無</b> 없을 무</div></div>
+          <div class="trace-item"><div class="trace-square"><span class="trace-char">患</span></div><div class="trace-label"><b>患</b> 근심 환</div></div>
+        </div>
+        <p class="trace-hint">연한 글씨를 따라 써 보세요. 인쇄하거나 화면에 대고 손가락으로 써도 좋아요!</p>
+      </div>
+
+      <!-- 영어 표현 4선 노트 -->
+      <div class="box-card">
+        <h3>🔤 오늘의 영어 표현</h3>
+        <div class="eng-phrase">Be prepared!</div>
+        <div class="eng-meta">
+          <span>🔊 발음: 비 프리페어드</span>
+          <span>뜻: 미리 준비해!</span>
+        </div>
+        <div class="four-line-guide" aria-label="영어 4선 노트 따라 쓰기">
+          <div class="fl-row"><span class="fl-guide">Be prepared!</span></div>
+          <div class="fl-row" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- 순우리말 사전 -->
+      <div class="box-card">
+        <h3>🌸 예쁜 순우리말 사전</h3>
+        <div class="pure-word">윤슬<span class="pure-tag">순우리말</span></div>
+        <p class="pure-meaning"><b>뜻:</b> 햇빛이나 달빛에 반짝반짝 비치는 물결이에요.</p>
+        <p class="pure-example"><b>예문:</b> 겨울 바다의 윤슬이 반짝반짝 빛났어요.</p>
+      </div>
+
+      <!-- 위인 명언 -->
+      <div class="box-card">
+        <h3>💬 오늘의 위인 명언</h3>
+        <blockquote class="quote-text">“배우고 때때로 익히니, 어찌 기쁘지 아니한가.”</blockquote>
+        <div class="quote-origin">學而時習之 不亦說乎 — 공자</div>
+        <div class="quote-source">출처: 《논어》 학이편</div>
+      </div>
+
+      <!-- 가로세로 낱말퍼즐 -->
+      <div class="box-card">
+        <h3>🧩 가로세로 낱말퍼즐</h3>
+        <div class="cross-wrap">
+          <div class="cross-grid" id="crossGrid">
+            <div class="cross-box"><span class="cross-num">1</span><input class="cross-input" type="text" maxlength="1" autocomplete="off" autocapitalize="off" spellcheck="false" data-ans="연" aria-label="1번 가로 첫째 칸"></div>
+            <div class="cross-box"><input class="cross-input" type="text" maxlength="1" autocomplete="off" autocapitalize="off" spellcheck="false" data-ans="장" aria-label="1번 가로 둘째 칸"></div>
+            <div class="cross-box"><span class="cross-num">2</span><input class="cross-input" type="text" maxlength="1" autocomplete="off" autocapitalize="off" spellcheck="false" data-ans="전" aria-label="2번 세로 첫째 칸, 1번 가로 셋째 칸"></div>
+            <div class="cross-box blocked" aria-hidden="true"></div>
+
+            <div class="cross-box blocked" aria-hidden="true"></div>
+            <div class="cross-box blocked" aria-hidden="true"></div>
+            <div class="cross-box"><span class="cross-num">3</span><input class="cross-input" type="text" maxlength="1" autocomplete="off" autocapitalize="off" spellcheck="false" data-ans="시" aria-label="3번 가로 첫째 칸, 2번 세로 둘째 칸"></div>
+            <div class="cross-box"><span class="cross-num">4</span><input class="cross-input" type="text" maxlength="1" autocomplete="off" autocapitalize="off" spellcheck="false" data-ans="사" aria-label="4번 세로 첫째 칸, 3번 가로 둘째 칸"></div>
+
+            <div class="cross-box blocked" aria-hidden="true"></div>
+            <div class="cross-box blocked" aria-hidden="true"></div>
+            <div class="cross-box blocked" aria-hidden="true"></div>
+            <div class="cross-box"><input class="cross-input" type="text" maxlength="1" autocomplete="off" autocapitalize="off" spellcheck="false" data-ans="전" aria-label="4번 세로 둘째 칸"></div>
+
+            <div class="cross-box blocked" aria-hidden="true"></div>
+            <div class="cross-box"><span class="cross-num">5</span><input class="cross-input" type="text" maxlength="1" autocomplete="off" autocapitalize="off" spellcheck="false" data-ans="신" aria-label="5번 가로 첫째 칸"></div>
+            <div class="cross-box"><span class="cross-num">6</span><input class="cross-input" type="text" maxlength="1" autocomplete="off" autocapitalize="off" spellcheck="false" data-ans="문" aria-label="6번 세로 첫째 칸, 5번 가로 둘째 칸"></div>
+            <div class="cross-box blocked" aria-hidden="true"></div>
+
+            <div class="cross-box blocked" aria-hidden="true"></div>
+            <div class="cross-box blocked" aria-hidden="true"></div>
+            <div class="cross-box"><input class="cross-input" type="text" maxlength="1" autocomplete="off" autocapitalize="off" spellcheck="false" data-ans="화" aria-label="6번 세로 둘째 칸"></div>
+            <div class="cross-box blocked" aria-hidden="true"></div>
+
+            <div class="cross-box"><span class="cross-num">7</span><input class="cross-input" type="text" maxlength="1" autocomplete="off" autocapitalize="off" spellcheck="false" data-ans="고" aria-label="7번 가로 첫째 칸, 7번 세로 첫째 칸"></div>
+            <div class="cross-box"><input class="cross-input" type="text" maxlength="1" autocomplete="off" autocapitalize="off" spellcheck="false" data-ans="도" aria-label="7번 가로 둘째 칸"></div>
+            <div class="cross-box blocked" aria-hidden="true"></div>
+            <div class="cross-box blocked" aria-hidden="true"></div>
+
+            <div class="cross-box"><input class="cross-input" type="text" maxlength="1" autocomplete="off" autocapitalize="off" spellcheck="false" data-ans="분" aria-label="7번 세로 둘째 칸"></div>
+            <div class="cross-box blocked" aria-hidden="true"></div>
+            <div class="cross-box blocked" aria-hidden="true"></div>
+            <div class="cross-box blocked" aria-hidden="true"></div>
+          </div>
+          <div class="clues">
+            <div class="clue-title">가로 →</div>
+            <ol class="clue-list">
+              <li value="1">경기에서 점수가 같을 때, 이긴 팀을 가리려고 더 하는 경기</li>
+              <li value="3">사회에서 일어난 중요한 일을 알려 주는 기사 분야</li>
+              <li value="5">세상 소식을 기사로 담아 매일 아침 받아 보는 것</li>
+              <li value="7">옛날 나라의 수도였던 도시</li>
+            </ol>
+            <div class="clue-title">세로 ↓</div>
+            <ol class="clue-list">
+              <li value="2">물건이나 그림을 사람들에게 보여 주는 것</li>
+              <li value="4">모르는 낱말의 뜻을 찾아볼 때 보는 책</li>
+              <li value="6">그림·음악·연극처럼 사람들이 즐기는 것</li>
+              <li value="7">옛날 왕이나 높은 사람의 무덤</li>
+            </ol>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="pill-btn primary" id="checkCross" type="button">정답 확인</button>
+          <button class="pill-btn" id="revealCross" type="button">정답 보기</button>
+        </div>
+        <p class="cross-msg" id="crossMsg" aria-live="polite"></p>
+      </div>
+
+      <!-- 넌센스 퀴즈 -->
+      <div class="box-card">
+        <h3>🤪 넌센스 퀴즈</h3>
+        <div class="nq-item">
+          <p class="nq-q">1. 세상에서 가장 뜨거운 과일은?</p>
+          <p class="nq-hint">힌트: 숫자 ‘1000’을 생각해 봐요!</p>
+          <button class="pill-btn reveal-btn" type="button" data-answer="천도복숭아">정답 보기</button>
+          <p class="nq-answer hidden">천도복숭아 (천 도 = 1000℃!)</p>
+        </div>
+        <div class="nq-item">
+          <p class="nq-q">2. 소가 웃으면?</p>
+          <p class="nq-hint">힌트: 소가 웃는 소리를 상상해 봐요!</p>
+          <button class="pill-btn reveal-btn" type="button" data-answer="우하하">정답 보기</button>
+          <p class="nq-answer hidden">우하하!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 미니 사전 -->
+    <div class="box-card">
+      <h3>📖 어려운 단어 미니 사전 (10개)</h3>
+      <div class="dict-list">
+        <button class="dict-chip" type="button" data-word="해킹">해킹 <small>보기</small></button>
+        <button class="dict-chip" type="button" data-word="2차 인증">2차 인증 <small>보기</small></button>
+        <button class="dict-chip" type="button" data-word="프리미엄">프리미엄 <small>보기</small></button>
+        <button class="dict-chip" type="button" data-word="원재료">원재료 <small>보기</small></button>
+        <button class="dict-chip" type="button" data-word="미생물">미생물 <small>보기</small></button>
+        <button class="dict-chip" type="button" data-word="자외선">자외선 <small>보기</small></button>
+        <button class="dict-chip" type="button" data-word="초상화">초상화 <small>보기</small></button>
+        <button class="dict-chip" type="button" data-word="고도">고도 <small>보기</small></button>
+        <button class="dict-chip" type="button" data-word="고분">고분 <small>보기</small></button>
+        <button class="dict-chip" type="button" data-word="연장전">연장전 <small>보기</small></button>
+      </div>
+    </div>
+
+    <!-- 정답 모음 -->
+    <div class="answers-card">
+      <h3>✅ 정답 모음</h3>
+      <div class="ans-row"><b>가로세로 낱말퍼즐 · 가로:</b> 1 연장전 · 3 시사 · 5 신문 · 7 고도</div>
+      <div class="ans-row"><b>가로세로 낱말퍼즐 · 세로:</b> 2 전시 · 4 사전 · 6 문화 · 7 고분</div>
+      <div class="ans-row"><b>넌센스 퀴즈:</b> 1 천도복숭아 · 2 우하하</div>
+      <p class="ans-note">한자·영어·순우리말은 직접 써 보며 익혀요!</p>
     </div>
   </section>
 </div>
@@ -422,9 +845,9 @@
   <div class="modal-card">
     <div class="modal-head">
       <div class="modal-title" id="modalWord">단어</div>
-      <button class="close-btn" id="closeModal">✕</button>
+      <button class="close-btn" id="closeModal" type="button" aria-label="닫기">✕</button>
     </div>
-    <div id="modalDesc" style="font-size:15px;color:#1f2937;line-height:1.6;"></div>
+    <div id="modalDesc" style="font-size:15px;color:var(--ink);line-height:1.6;"></div>
     <a class="dict-link" id="modalLink" href="https://ko.dict.naver.com/" target="_blank" rel="noopener noreferrer">네이버 국어사전에서 더 보기</a>
   </div>
 </div>
@@ -443,24 +866,93 @@ const DICT = {
   "연장전": "정해진 경기 시간 안에 승부가 나지 않았을 때, 이긴 팀을 가리기 위해 추가로 하는 경기예요."
 };
 
-const modal = document.getElementById("dictModal");
-const modalWord = document.getElementById("modalWord");
-const modalDesc = document.getElementById("modalDesc");
-const modalLink = document.getElementById("modalLink");
+/* 테마 전환 */
+const rootEl = document.documentElement;
+const themeBtn = document.getElementById('themeToggle');
+function syncThemeBtn() {
+  const dark = rootEl.dataset.theme === 'dark';
+  themeBtn.textContent = dark ? '☀️ 라이트' : '🌙 다크';
+  themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+}
+themeBtn.addEventListener('click', () => {
+  const dark = rootEl.dataset.theme === 'dark';
+  if (dark) {
+    rootEl.dataset.theme = 'light';
+    try { localStorage.setItem('seoyoon_news_theme', 'light'); } catch (e) {}
+  } else {
+    rootEl.dataset.theme = 'dark';
+    try { localStorage.setItem('seoyoon_news_theme', 'dark'); } catch (e) {}
+  }
+  syncThemeBtn();
+});
+syncThemeBtn();
 
-document.querySelectorAll(".dict-word").forEach(el => {
-  el.addEventListener("click", () => {
-    const w = el.dataset.word;
-    modalWord.textContent = w;
-    modalDesc.textContent = DICT[w] || "국어사전에서 뜻을 확인해 보세요!";
-    modalLink.href = "https://ko.dict.naver.com/#/search?query=" + encodeURIComponent(w);
-    modal.classList.add("open");
+/* 미니 사전 팝업 */
+const modal = document.getElementById('dictModal');
+const modalWord = document.getElementById('modalWord');
+const modalDesc = document.getElementById('modalDesc');
+const modalLink = document.getElementById('modalLink');
+function openWord(w) {
+  modalWord.textContent = w;
+  modalDesc.textContent = DICT[w] || '국어사전에서 뜻을 확인해 보세요!';
+  modalLink.href = 'https://ko.dict.naver.com/#/search?query=' + encodeURIComponent(w);
+  modal.classList.add('open');
+}
+document.querySelectorAll('.dict-word, .dict-chip').forEach(el => {
+  el.addEventListener('click', () => openWord(el.dataset.word));
+});
+document.getElementById('closeModal').addEventListener('click', () => modal.classList.remove('open'));
+modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+
+/* 가로세로 낱말퍼즐 */
+const crossInputs = Array.from(document.querySelectorAll('.cross-input'));
+const crossMsg = document.getElementById('crossMsg');
+crossInputs.forEach((inp, idx) => {
+  inp.addEventListener('input', () => {
+    inp.classList.remove('ok', 'bad');
+    const v = inp.value.trim();
+    if (v && idx + 1 < crossInputs.length) {
+      // 같은 줄의 다음 칸으로 (있으면) 이동
+      const next = crossInputs[idx + 1];
+      const r1 = inp.getBoundingClientRect(), r2 = next.getBoundingClientRect();
+      if (Math.abs(r1.top - r2.top) < 6) next.focus();
+    }
+  });
+  inp.addEventListener('keydown', (e) => {
+    if (e.key === 'Backspace' && !inp.value && idx > 0) crossInputs[idx - 1].focus();
   });
 });
+document.getElementById('checkCross').addEventListener('click', () => {
+  let filled = 0, correct = 0;
+  crossInputs.forEach(inp => {
+    const v = inp.value.trim();
+    inp.classList.remove('ok', 'bad');
+    if (!v) return;
+    filled++;
+    if (v === inp.dataset.ans) { inp.classList.add('ok'); correct++; }
+    else { inp.classList.add('bad'); }
+  });
+  if (filled === 0) crossMsg.textContent = '빈칸에 낱말을 써 보세요!';
+  else if (correct === crossInputs.length) crossMsg.textContent = '🎉 퍼즐 완성! 모두 맞았어요!';
+  else crossMsg.textContent = `${crossInputs.length}칸 중 ${correct}칸 맞았어요! 틀린 칸을 다시 살펴봐요.`;
+});
+document.getElementById('revealCross').addEventListener('click', () => {
+  crossInputs.forEach(inp => {
+    inp.value = inp.dataset.ans;
+    inp.classList.remove('bad');
+    inp.classList.add('ok');
+  });
+  crossMsg.textContent = '정답을 채웠어요! 스스로 다시 풀어 봐요.';
+});
 
-document.getElementById("closeModal").addEventListener("click", () => modal.classList.remove("open"));
-modal.addEventListener("click", (e) => {
-  if (e.target === modal) modal.classList.remove("open");
+/* 넌센스 퀴즈 정답 보기 */
+document.querySelectorAll('.reveal-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.nq-item');
+    const ans = item.querySelector('.nq-answer');
+    const hidden = ans.classList.toggle('hidden');
+    btn.textContent = hidden ? '정답 보기' : '정답 숨기기';
+  });
 });
 </script>
 </body>
