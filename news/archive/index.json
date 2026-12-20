@@ -1,9 +1,15 @@
 [
   {
+    "date": "2026-12-21",
+    "issue": "제9호",
+    "label": "📰 제9호 · 12/21(월) 최신",
+    "file": "news/index.html"
+  },
+  {
     "date": "2026-12-19",
     "issue": "제8호",
-    "label": "📰 제8호 · 12/19(토) 최신",
-    "file": "news/index.html"
+    "label": "제8호 · 12/19(토)",
+    "file": "news/archive/2026-12-19.png"
   },
   {
     "date": "2026-12-18",
