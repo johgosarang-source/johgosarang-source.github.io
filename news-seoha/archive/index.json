@@ -1,9 +1,15 @@
 [
   {
+    "date": "2027-01-01",
+    "issue": "제13호",
+    "label": "🐥 제13호 · 1/1(금) 최신",
+    "file": "news-seoha/index.html"
+  },
+  {
     "date": "2026-12-31",
     "issue": "제12호",
-    "label": "🐥 제12호 · 12/31(목) 최신",
-    "file": "news-seoha/index.html"
+    "label": "🐥 제12호 · 12/31(목)",
+    "file": "news-seoha/archive/2026-12-31.png"
   },
   {
     "date": "2026-12-30",
